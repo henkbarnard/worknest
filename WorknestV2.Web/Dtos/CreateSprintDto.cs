@@ -1,0 +1,14 @@
+namespace WorknestV2.Web.Dtos;
+
+/// <summary>
+/// Create sprint request data transfer object
+/// </summary>
+public class CreateSprintDto
+{
+    public string Name { get; set; }
+    public string Description { get; set; }
+    public int ProjectId { get; set; }
+    public int DurationDays { get; set; }
+    public DateTime StartDate { get; set; }
+    public string Status { get; set; }
+}
