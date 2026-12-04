@@ -1,0 +1,169 @@
+@page "/sprints/{id:int}"
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+<div class="sprint-detail-container">
+    @if (isLoading)
+    {
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading sprint...</p>
+        </div>
+    }
+    else if (sprint == null)
+    {
+        <div class="empty-state">
+            <p>Sprint not found.</p>
+            <a href="/sprints">Back to Sprints</a>
+        </div>
+    }
+    else
+    {
+        <div class="sprint-detail-header">
+            <h1>@sprint.Name</h1>
+            <div class="detail-actions">
+                <a href="@($"/sprints/{sprint.Id}/edit")" class="btn-primary">Edit</a>
+                <button class="btn-danger" @onclick="DeleteAndGoBack">Delete</button>
+                <a href="/sprints" class="btn-secondary">Back</a>
+            </div>
+        </div>
+
+        <div class="sprint-detail-content">
+            <div class="detail-section">
+                <div class="detail-row">
+                    <div class="detail-label">ID:</div>
+                    <div class="detail-value">@sprint.Id</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Name:</div>
+                    <div class="detail-value">@sprint.Name</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Description:</div>
+                    <div class="detail-value">@(sprint.Description ?? "N/A")</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Status:</div>
+                    <div class="detail-value">
+                        <span class="status-badge @GetStatusClass(sprint.Status)">@sprint.Status</span>
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Duration:</div>
+                    <div class="detail-value">@sprint.DurationDays days</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Start Date:</div>
+                    <div class="detail-value">@sprint.StartDate.ToString("yyyy-MM-dd")</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">End Date:</div>
+                    <div class="detail-value">@sprint.EndDate.ToString("yyyy-MM-dd")</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Project ID:</div>
+                    <div class="detail-value">@sprint.ProjectId</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Ticket Count:</div>
+                    <div class="detail-value">@sprint.TicketCount</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Created At:</div>
+                    <div class="detail-value">@sprint.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss")</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Updated At:</div>
+                    <div class="detail-value">@sprint.UpdatedAt.ToString("yyyy-MM-dd HH:mm:ss")</div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-error">
+            @errorMessage
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private SprintDto sprint;
+    private bool isLoading = false;
+    private string errorMessage = "";
+
+    public class SprintDto
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public int ProjectId { get; set; }
+        public int DurationDays { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public string Status { get; set; }
+        public int TicketCount { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSprint();
+    }
+
+    private async Task LoadSprint()
+    {
+        isLoading = true;
+        errorMessage = "";
+
+        try
+        {
+            // TODO: Replace with actual API call once HttpClient is configured
+            sprint = null;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error loading sprint: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task DeleteAndGoBack()
+    {
+        if (await JSRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this sprint?"))
+        {
+            // TODO: Call API to delete sprint
+            Navigation.NavigateTo("/sprints");
+        }
+    }
+
+    private string GetStatusClass(string status)
+    {
+        return status?.ToLower() switch
+        {
+            "planned" => "status-planned",
+            "active" => "status-active",
+            "completed" => "status-completed",
+            _ => ""
+        };
+    }
+}

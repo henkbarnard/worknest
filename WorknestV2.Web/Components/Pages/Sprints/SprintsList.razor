@@ -1,0 +1,127 @@
+@page "/sprints"
+@rendermode InteractiveServer
+@inject IJSRuntime JSRuntime
+
+<div class="sprints-container">
+    <div class="sprints-header">
+        <h1>Sprints</h1>
+        <a href="/sprints/create" class="btn-primary">+ New Sprint</a>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading sprints...</p>
+        </div>
+    }
+    else if (sprints == null || sprints.Count == 0)
+    {
+        <div class="empty-state">
+            <p>No sprints found. <a href="/sprints/create">Create a new sprint</a></p>
+        </div>
+    }
+    else
+    {
+        <div class="sprints-list">
+            <div class="sprints-table-header">
+                <div class="sprint-row">
+                    <div class="sprint-name">Name</div>
+                    <div class="sprint-status">Status</div>
+                    <div class="sprint-duration">Duration</div>
+                    <div class="sprint-tickets">Tickets</div>
+                    <div class="sprint-dates">Start - End Date</div>
+                    <div class="sprint-actions">Actions</div>
+                </div>
+            </div>
+
+            @foreach (var sprint in sprints)
+            {
+                <div class="sprint-row">
+                    <div class="sprint-name">
+                        <a href="@($"/sprints/{sprint.Id}")">@sprint.Name</a>
+                    </div>
+                    <div class="sprint-status">
+                        <span class="status-badge @GetStatusClass(sprint.Status)">@sprint.Status</span>
+                    </div>
+                    <div class="sprint-duration">@sprint.DurationDays days</div>
+                    <div class="sprint-tickets">@sprint.TicketCount</div>
+                    <div class="sprint-dates">@sprint.StartDate.ToString("yyyy-MM-dd") - @sprint.EndDate.ToString("yyyy-MM-dd")</div>
+                    <div class="sprint-actions">
+                        <a href="@($"/sprints/{sprint.Id}/edit")" class="btn-link">Edit</a>
+                        <button class="btn-link btn-delete" @onclick="@(() => DeleteSprint(sprint.Id))">Delete</button>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-error">
+            @errorMessage
+        </div>
+    }
+</div>
+
+@code {
+    private List<SprintListItemDto> sprints = new();
+    private bool isLoading = false;
+    private string errorMessage = "";
+
+    public class SprintListItemDto
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Status { get; set; }
+        public int DurationDays { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public int TicketCount { get; set; }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSprints();
+    }
+
+    private async Task LoadSprints()
+    {
+        isLoading = true;
+        errorMessage = "";
+
+        try
+        {
+            // TODO: Replace with actual API call once HttpClient is configured
+            sprints = new List<SprintListItemDto>();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error loading sprints: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task DeleteSprint(int id)
+    {
+        if (await JSRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this sprint?"))
+        {
+            // TODO: Call API to delete sprint
+            await LoadSprints();
+        }
+    }
+
+    private string GetStatusClass(string status)
+    {
+        return status?.ToLower() switch
+        {
+            "planned" => "status-planned",
+            "active" => "status-active",
+            "completed" => "status-completed",
+            _ => ""
+        };
+    }
+}

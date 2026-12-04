@@ -1,0 +1,284 @@
+@page "/tickets/create"
+@page "/tickets/{id:int}/edit"
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+
+<div class="ticket-form-container">
+    <h1>@(Id == 0 ? "Create Ticket" : "Edit Ticket")</h1>
+
+    @if (isLoading)
+    {
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    }
+    else
+    {
+        <EditForm Model="formModel" OnValidSubmit="HandleSubmit">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="form-group">
+                <label for="title">Title <span class="required">*</span></label>
+                <InputText id="title" class="form-control" @bind-Value="formModel.Title" placeholder="Ticket title" />
+                <ValidationMessage For="@(() => formModel.Title)" />
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <InputTextArea id="description" class="form-control" @bind-Value="formModel.Description" placeholder="Ticket description" rows="4" />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sprint">Sprint <span class="required">*</span></label>
+                    <InputSelect id="sprint" class="form-control" @bind-Value="formModel.SprintId">
+                        <option value="">-- Select Sprint --</option>
+                        <option value="1">Sprint 1</option>
+                        <option value="2">Sprint 2</option>
+                    </InputSelect>
+                    <ValidationMessage For="@(() => formModel.SprintId)" />
+                </div>
+
+                <div class="form-group">
+                    <label for="project">Project</label>
+                    <InputSelect id="project" class="form-control" @bind-Value="formModel.ProjectId">
+                        <option value="">-- Select Project --</option>
+                        <option value="1">Project 1</option>
+                        <option value="2">Project 2</option>
+                    </InputSelect>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="owner">Owner <span class="required">*</span></label>
+                    <InputSelect id="owner" class="form-control" @bind-Value="formModel.OwnerId">
+                        <option value="">-- Select Owner --</option>
+                        <option value="user1">John Doe</option>
+                        <option value="user2">Jane Smith</option>
+                    </InputSelect>
+                    <ValidationMessage For="@(() => formModel.OwnerId)" />
+                </div>
+
+                <div class="form-group">
+                    <label for="reporter">Reporter <span class="required">*</span></label>
+                    <InputSelect id="reporter" class="form-control" @bind-Value="formModel.ReporterId">
+                        <option value="">-- Select Reporter --</option>
+                        <option value="user1">John Doe</option>
+                        <option value="user2">Jane Smith</option>
+                    </InputSelect>
+                    <ValidationMessage For="@(() => formModel.ReporterId)" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="assignee">Assignee</label>
+                    <InputSelect id="assignee" class="form-control" @bind-Value="formModel.AssigneeId">
+                        <option value="">-- Select Assignee --</option>
+                        <option value="user1">John Doe</option>
+                        <option value="user2">Jane Smith</option>
+                    </InputSelect>
+                </div>
+
+                <div class="form-group">
+                    <label for="developer">Developer</label>
+                    <InputSelect id="developer" class="form-control" @bind-Value="formModel.DeveloperId">
+                        <option value="">-- Select Developer --</option>
+                        <option value="user1">John Doe</option>
+                        <option value="user2">Jane Smith</option>
+                    </InputSelect>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <InputSelect id="status" class="form-control" @bind-Value="formModel.StatusKey">
+                        <option value="">-- Select Status --</option>
+                        <option value="todo">To Do</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="in-review">In Review</option>
+                        <option value="done">Done</option>
+                    </InputSelect>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">Priority</label>
+                    <InputSelect id="priority" class="form-control" @bind-Value="formModel.PriorityKey">
+                        <option value="">-- Select Priority --</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="critical">Critical</option>
+                    </InputSelect>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="severity">Severity</label>
+                    <InputSelect id="severity" class="form-control" @bind-Value="formModel.SeverityKey">
+                        <option value="">-- Select Severity --</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="critical">Critical</option>
+                    </InputSelect>
+                </div>
+
+                <div class="form-group">
+                    <label for="storyPoints">Story Points</label>
+                    <InputSelect id="storyPoints" class="form-control" @bind-Value="formModel.StoryPoints">
+                        <option value="">-- Select Points --</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="5">5</option>
+                        <option value="8">8</option>
+                    </InputSelect>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="environment">Environment</label>
+                <InputSelect id="environment" class="form-control" @bind-Value="formModel.EnvironmentKey">
+                    <option value="">-- Select Environment --</option>
+                    <option value="dev">Development</option>
+                    <option value="staging">Staging</option>
+                    <option value="prod">Production</option>
+                </InputSelect>
+            </div>
+
+            <div class="form-group">
+                <label for="releaseDate">Release Date</label>
+                <InputDate id="releaseDate" class="form-control" @bind-Value="formModel.ReleaseDate" />
+            </div>
+
+            <div class="form-group">
+                <label for="businessBenefit">Business Benefit</label>
+                <InputTextArea id="businessBenefit" class="form-control" @bind-Value="formModel.BusinessBenefit" placeholder="Describe the business benefit" rows="3" />
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" disabled="@isSubmitting">
+                    @(isSubmitting ? "Saving..." : (Id == 0 ? "Create Ticket" : "Update Ticket"))
+                </button>
+                <a href="/tickets" class="btn-secondary">Cancel</a>
+            </div>
+        </EditForm>
+    }
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-error">
+            @errorMessage
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private TicketFormModel formModel = new();
+    private bool isLoading = false;
+    private bool isSubmitting = false;
+    private string errorMessage = "";
+
+    public class TicketFormModel
+    {
+        [Required(ErrorMessage = "Title is required")]
+        [StringLength(255, MinimumLength = 1, ErrorMessage = "Title must be between 1 and 255 characters")]
+        public string Title { get; set; } = "";
+
+        public string Description { get; set; } = "";
+
+        [Required(ErrorMessage = "Sprint is required")]
+        public int SprintId { get; set; }
+
+        public int ProjectId { get; set; }
+
+        [Required(ErrorMessage = "Owner is required")]
+        public string OwnerId { get; set; } = "";
+
+        [Required(ErrorMessage = "Reporter is required")]
+        public string ReporterId { get; set; } = "";
+
+        public string AssigneeId { get; set; } = "";
+
+        public string DeveloperId { get; set; } = "";
+
+        public string StatusKey { get; set; } = "";
+
+        public string PriorityKey { get; set; } = "";
+
+        public string SeverityKey { get; set; } = "";
+
+        public int? StoryPoints { get; set; }
+
+        public string EnvironmentKey { get; set; } = "";
+
+        public string BusinessBenefit { get; set; } = "";
+
+        public DateTime? ReleaseDate { get; set; }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Id != 0)
+        {
+            await LoadTicket();
+        }
+    }
+
+    private async Task LoadTicket()
+    {
+        isLoading = true;
+        errorMessage = "";
+
+        try
+        {
+            // TODO: Replace with actual API call once HttpClient is configured
+            formModel = new TicketFormModel();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error loading ticket: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task HandleSubmit()
+    {
+        isSubmitting = true;
+        errorMessage = "";
+
+        try
+        {
+            if (Id == 0)
+            {
+                // TODO: Call API to create ticket
+            }
+            else
+            {
+                // TODO: Call API to update ticket
+            }
+
+            Navigation.NavigateTo("/tickets");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error saving ticket: {ex.Message}";
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+}

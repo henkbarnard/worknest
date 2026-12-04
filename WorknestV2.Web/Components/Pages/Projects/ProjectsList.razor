@@ -1,0 +1,119 @@
+@page "/projects"
+@rendermode InteractiveServer
+@inject IJSRuntime JSRuntime
+
+<div class="projects-container">
+    <div class="projects-header">
+        <h1>Projects</h1>
+        <a href="/projects/create" class="btn-primary">+ New Project</a>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading projects...</p>
+        </div>
+    }
+    else if (projects == null || projects.Count == 0)
+    {
+        <div class="empty-state">
+            <p>No projects found. <a href="/projects/create">Create a new project</a></p>
+        </div>
+    }
+    else
+    {
+        <div class="projects-grid">
+            @foreach (var project in projects)
+            {
+                <div class="project-card">
+                    <div class="card-header">
+                        <h3>
+                            <a href="@($"/projects/{project.Id}")">@project.Name</a>
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="description">@(project.Description ?? "No description")</p>
+                        <div class="meta-row">
+                            <span class="meta-item">
+                                <span class="label">Owner:</span>
+                                <span class="value">@project.OwnerDisplayName</span>
+                            </span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="meta-item">
+                                <span class="label">Sprints:</span>
+                                <span class="value">@project.SprintCount</span>
+                            </span>
+                            <span class="meta-item">
+                                <span class="label">Tickets:</span>
+                                <span class="value">@project.TicketCount</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="@($"/projects/{project.Id}/edit")" class="btn-link">Edit</a>
+                        <button class="btn-link btn-delete" @onclick="@(() => DeleteProject(project.Id))">Delete</button>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-error">
+            @errorMessage
+        </div>
+    }
+</div>
+
+@code {
+    private List<ProjectListItemDto> projects = new();
+    private bool isLoading = false;
+    private string errorMessage = "";
+
+    public class ProjectListItemDto
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public string OwnerDisplayName { get; set; }
+        public int SprintCount { get; set; }
+        public int TicketCount { get; set; }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProjects();
+    }
+
+    private async Task LoadProjects()
+    {
+        isLoading = true;
+        errorMessage = "";
+
+        try
+        {
+            // TODO: Replace with actual API call once HttpClient is configured
+            projects = new List<ProjectListItemDto>();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error loading projects: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task DeleteProject(int id)
+    {
+        if (await JSRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this project?"))
+        {
+            // TODO: Call API to delete project
+            await LoadProjects();
+        }
+    }
+}

@@ -1,0 +1,181 @@
+@page "/sprints/create"
+@page "/sprints/{id:int}/edit"
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+
+<div class="sprint-form-container">
+    <h1>@(Id == 0 ? "Create Sprint" : "Edit Sprint")</h1>
+
+    @if (isLoading)
+    {
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    }
+    else
+    {
+        <EditForm Model="formModel" OnValidSubmit="HandleSubmit">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="form-group">
+                <label for="name">Name <span class="required">*</span></label>
+                <InputText id="name" class="form-control" @bind-Value="formModel.Name" placeholder="Sprint name" />
+                <ValidationMessage For="@(() => formModel.Name)" />
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <InputTextArea id="description" class="form-control" @bind-Value="formModel.Description" placeholder="Sprint description" rows="3" />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="project">Project <span class="required">*</span></label>
+                    <InputSelect id="project" class="form-control" @bind-Value="formModel.ProjectId">
+                        <option value="">-- Select Project --</option>
+                        <option value="1">Project 1</option>
+                        <option value="2">Project 2</option>
+                    </InputSelect>
+                    <ValidationMessage For="@(() => formModel.ProjectId)" />
+                </div>
+
+                <div class="form-group">
+                    <label for="durationDays">Duration (days) <span class="required">*</span></label>
+                    <InputNumber id="durationDays" class="form-control" @bind-Value="formModel.DurationDays" min="1" />
+                    <ValidationMessage For="@(() => formModel.DurationDays)" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="startDate">Start Date <span class="required">*</span></label>
+                    <InputDate id="startDate" class="form-control" @bind-Value="formModel.StartDate" />
+                    <ValidationMessage For="@(() => formModel.StartDate)" />
+                </div>
+
+                <div class="form-group">
+                    <label for="endDate">End Date</label>
+                    <InputDate id="endDate" class="form-control" @bind-Value="formModel.EndDate" disabled />
+                    <small>Auto-calculated from start date and duration</small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status <span class="required">*</span></label>
+                <InputSelect id="status" class="form-control" @bind-Value="formModel.Status">
+                    <option value="">-- Select Status --</option>
+                    <option value="Planned">Planned</option>
+                    <option value="Active">Active</option>
+                    <option value="Completed">Completed</option>
+                </InputSelect>
+                <ValidationMessage For="@(() => formModel.Status)" />
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" disabled="@isSubmitting">
+                    @(isSubmitting ? "Saving..." : (Id == 0 ? "Create Sprint" : "Update Sprint"))
+                </button>
+                <a href="/sprints" class="btn-secondary">Cancel</a>
+            </div>
+        </EditForm>
+    }
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-error">
+            @errorMessage
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private SprintFormModel formModel = new();
+    private bool isLoading = false;
+    private bool isSubmitting = false;
+    private string errorMessage = "";
+
+    public class SprintFormModel
+    {
+        [Required(ErrorMessage = "Name is required")]
+        [StringLength(255, MinimumLength = 1, ErrorMessage = "Name must be between 1 and 255 characters")]
+        public string Name { get; set; } = "";
+
+        public string Description { get; set; } = "";
+
+        [Required(ErrorMessage = "Project is required")]
+        public int ProjectId { get; set; }
+
+        [Required(ErrorMessage = "Duration is required")]
+        [Range(1, 365, ErrorMessage = "Duration must be between 1 and 365 days")]
+        public int DurationDays { get; set; } = 14;
+
+        [Required(ErrorMessage = "Start date is required")]
+        public DateTime? StartDate { get; set; }
+
+        public DateTime? EndDate { get; set; }
+
+        [Required(ErrorMessage = "Status is required")]
+        public string Status { get; set; } = "Planned";
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Id != 0)
+        {
+            await LoadSprint();
+        }
+    }
+
+    private async Task LoadSprint()
+    {
+        isLoading = true;
+        errorMessage = "";
+
+        try
+        {
+            // TODO: Replace with actual API call once HttpClient is configured
+            formModel = new SprintFormModel();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error loading sprint: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task HandleSubmit()
+    {
+        isSubmitting = true;
+        errorMessage = "";
+
+        try
+        {
+            if (Id == 0)
+            {
+                // TODO: Call API to create sprint
+            }
+            else
+            {
+                // TODO: Call API to update sprint
+            }
+
+            Navigation.NavigateTo("/sprints");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error saving sprint: {ex.Message}";
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+}

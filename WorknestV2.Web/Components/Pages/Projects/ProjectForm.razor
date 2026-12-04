@@ -1,0 +1,123 @@
+@page "/projects/create"
+@page "/projects/{id:int}/edit"
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+
+<div class="project-form-container">
+    <h1>@(Id == 0 ? "Create Project" : "Edit Project")</h1>
+
+    @if (isLoading)
+    {
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    }
+    else
+    {
+        <EditForm Model="formModel" OnValidSubmit="HandleSubmit">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="form-group">
+                <label for="name">Name <span class="required">*</span></label>
+                <InputText id="name" class="form-control" @bind-Value="formModel.Name" placeholder="Project name" />
+                <ValidationMessage For="@(() => formModel.Name)" />
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <InputTextArea id="description" class="form-control" @bind-Value="formModel.Description" placeholder="Project description" rows="4" />
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" disabled="@isSubmitting">
+                    @(isSubmitting ? "Saving..." : (Id == 0 ? "Create Project" : "Update Project"))
+                </button>
+                <a href="/projects" class="btn-secondary">Cancel</a>
+            </div>
+        </EditForm>
+    }
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-error">
+            @errorMessage
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private ProjectFormModel formModel = new();
+    private bool isLoading = false;
+    private bool isSubmitting = false;
+    private string errorMessage = "";
+
+    public class ProjectFormModel
+    {
+        [Required(ErrorMessage = "Name is required")]
+        [StringLength(255, MinimumLength = 1, ErrorMessage = "Name must be between 1 and 255 characters")]
+        public string Name { get; set; } = "";
+
+        public string Description { get; set; } = "";
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Id != 0)
+        {
+            await LoadProject();
+        }
+    }
+
+    private async Task LoadProject()
+    {
+        isLoading = true;
+        errorMessage = "";
+
+        try
+        {
+            // TODO: Replace with actual API call once HttpClient is configured
+            formModel = new ProjectFormModel();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error loading project: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task HandleSubmit()
+    {
+        isSubmitting = true;
+        errorMessage = "";
+
+        try
+        {
+            if (Id == 0)
+            {
+                // TODO: Call API to create project
+            }
+            else
+            {
+                // TODO: Call API to update project
+            }
+
+            Navigation.NavigateTo("/projects");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error saving project: {ex.Message}";
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+}

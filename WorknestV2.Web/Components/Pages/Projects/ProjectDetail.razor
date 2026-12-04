@@ -1,0 +1,138 @@
+@page "/projects/{id:int}"
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+<div class="project-detail-container">
+    @if (isLoading)
+    {
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading project...</p>
+        </div>
+    }
+    else if (project == null)
+    {
+        <div class="empty-state">
+            <p>Project not found.</p>
+            <a href="/projects">Back to Projects</a>
+        </div>
+    }
+    else
+    {
+        <div class="project-detail-header">
+            <h1>@project.Name</h1>
+            <div class="detail-actions">
+                <a href="@($"/projects/{project.Id}/edit")" class="btn-primary">Edit</a>
+                <button class="btn-danger" @onclick="DeleteAndGoBack">Delete</button>
+                <a href="/projects" class="btn-secondary">Back</a>
+            </div>
+        </div>
+
+        <div class="project-detail-content">
+            <div class="detail-section">
+                <div class="detail-row">
+                    <div class="detail-label">ID:</div>
+                    <div class="detail-value">@project.Id</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Name:</div>
+                    <div class="detail-value">@project.Name</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Description:</div>
+                    <div class="detail-value">@(project.Description ?? "N/A")</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Owner:</div>
+                    <div class="detail-value">@project.OwnerDisplayName</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Sprint Count:</div>
+                    <div class="detail-value">@project.SprintCount</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Ticket Count:</div>
+                    <div class="detail-value">@project.TicketCount</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Created At:</div>
+                    <div class="detail-value">@project.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss")</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Updated At:</div>
+                    <div class="detail-value">@project.UpdatedAt.ToString("yyyy-MM-dd HH:mm:ss")</div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-error">
+            @errorMessage
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private ProjectDto project;
+    private bool isLoading = false;
+    private string errorMessage = "";
+
+    public class ProjectDto
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public string OwnerDisplayName { get; set; }
+        public int SprintCount { get; set; }
+        public int TicketCount { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProject();
+    }
+
+    private async Task LoadProject()
+    {
+        isLoading = true;
+        errorMessage = "";
+
+        try
+        {
+            // TODO: Replace with actual API call once HttpClient is configured
+            project = null;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error loading project: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task DeleteAndGoBack()
+    {
+        if (await JSRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this project?"))
+        {
+            // TODO: Call API to delete project
+            Navigation.NavigateTo("/projects");
+        }
+    }
+}
