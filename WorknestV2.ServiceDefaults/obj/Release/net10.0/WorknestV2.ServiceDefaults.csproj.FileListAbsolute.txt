@@ -1,0 +1,13 @@
+C:\Users\hrb\source\repos\WorknestV2\WorknestV2.ServiceDefaults\bin\Release\net10.0\WorknestV2.ServiceDefaults.deps.json
+C:\Users\hrb\source\repos\WorknestV2\WorknestV2.ServiceDefaults\bin\Release\net10.0\WorknestV2.ServiceDefaults.dll
+C:\Users\hrb\source\repos\WorknestV2\WorknestV2.ServiceDefaults\bin\Release\net10.0\WorknestV2.ServiceDefaults.pdb
+C:\Users\hrb\source\repos\WorknestV2\WorknestV2.ServiceDefaults\obj\Release\net10.0\WorknestV2.ServiceDefaults.csproj.AssemblyReference.cache
+C:\Users\hrb\source\repos\WorknestV2\WorknestV2.ServiceDefaults\obj\Release\net10.0\WorknestV2.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hrb\source\repos\WorknestV2\WorknestV2.ServiceDefaults\obj\Release\net10.0\WorknestV2.ServiceDefaults.AssemblyInfoInputs.cache
+C:\Users\hrb\source\repos\WorknestV2\WorknestV2.ServiceDefaults\obj\Release\net10.0\WorknestV2.ServiceDefaults.AssemblyInfo.cs
+C:\Users\hrb\source\repos\WorknestV2\WorknestV2.ServiceDefaults\obj\Release\net10.0\WorknestV2.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\Users\hrb\source\repos\WorknestV2\WorknestV2.ServiceDefaults\obj\Release\net10.0\WorknestV2.ServiceDefaults.dll
+C:\Users\hrb\source\repos\WorknestV2\WorknestV2.ServiceDefaults\obj\Release\net10.0\refint\WorknestV2.ServiceDefaults.dll
+C:\Users\hrb\source\repos\WorknestV2\WorknestV2.ServiceDefaults\obj\Release\net10.0\WorknestV2.ServiceDefaults.pdb
+C:\Users\hrb\source\repos\WorknestV2\WorknestV2.ServiceDefaults\obj\Release\net10.0\ref\WorknestV2.ServiceDefaults.dll
+C:\Users\hrb\source\repos\WorknestV2\WorknestV2.ServiceDefaults\obj\Release\net10.0\Worknest.F4F2C288.Up2Date
