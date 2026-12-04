@@ -19,6 +19,9 @@ builder.Services.AddHttpClient<WeatherApiClient>(client =>
         client.BaseAddress = new("https+http://apiservice");
     });
 
+// Add health checks for monitoring
+builder.Services.AddHealthChecks();
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -38,6 +41,9 @@ app.MapStaticAssets();
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
+
+// Map health checks endpoint
+app.MapHealthChecks("/health");
 
 app.MapDefaultEndpoints();
 

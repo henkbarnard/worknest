@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using MediatR;
 using WorknestV2.ApiService.Shared.Data;
 using WorknestV2.ApiService.Shared.Entities;
@@ -31,6 +32,35 @@ builder.Services.AddMediatR(typeof(Program));
 // Add logging
 builder.Services.AddLogging();
 
+// Add health checks
+builder.Services.AddHealthChecks()
+    .AddCheck("database", () =>
+    {
+        try
+        {
+            using var scope = builder.Services.BuildServiceProvider().CreateScope();
+            var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            return context.Database.CanConnect() ? HealthCheckResult.Healthy() : HealthCheckResult.Unhealthy();
+        }
+        catch (Exception)
+        {
+            return HealthCheckResult.Unhealthy();
+        }
+    })
+    .AddCheck("mediator", () =>
+    {
+        try
+        {
+            using var scope = builder.Services.BuildServiceProvider().CreateScope();
+            var mediator = scope.ServiceProvider.GetService<IMediator>();
+            return mediator != null ? HealthCheckResult.Healthy() : HealthCheckResult.Unhealthy();
+        }
+        catch (Exception)
+        {
+            return HealthCheckResult.Unhealthy();
+        }
+    });
+
 // Add controllers
 builder.Services.AddControllers();
 
@@ -61,6 +91,9 @@ using (var scope = app.Services.CreateScope())
 
 // Map controllers
 app.MapControllers();
+
+// Map health checks endpoint
+app.MapHealthChecks("/health");
 
 // Default health check endpoint
 app.MapGet("/", () => "API service is running. Use /api/* endpoints for data.");
