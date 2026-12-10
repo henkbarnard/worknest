@@ -4,6 +4,11 @@ using WorknestV2.Web.Dtos;
 namespace WorknestV2.Web.Services;
 
 /// <summary>
+/// Paginated response returned by GET api/projects
+/// </summary>
+public record PaginatedProjectsResponse(List<ProjectListItemDto> Items, int TotalCount, int PageNumber, int PageSize);
+
+/// <summary>
 /// Service for Project API operations
 /// </summary>
 public interface IProjectService
@@ -54,8 +59,8 @@ public class ProjectService : IProjectService
             var response = await _httpClient.GetAsync("api/projects");
             if (response.IsSuccessStatusCode)
             {
-                var projects = await response.Content.ReadFromJsonAsync<IEnumerable<ProjectListItemDto>>();
-                return Result<IEnumerable<ProjectListItemDto>>.Success(projects);
+                var page = await response.Content.ReadFromJsonAsync<PaginatedProjectsResponse>();
+                return Result<IEnumerable<ProjectListItemDto>>.Success(page?.Items ?? []);
             }
 
             var errorContent = await response.Content.ReadAsStringAsync();

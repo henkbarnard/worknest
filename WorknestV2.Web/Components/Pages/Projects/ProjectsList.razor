@@ -1,6 +1,9 @@
 @page "/projects"
 @rendermode InteractiveServer
+@using WorknestV2.Web.Dtos
+@using WorknestV2.Web.Services
 @inject IJSRuntime JSRuntime
+@inject IProjectService ProjectService
 
 <div class="projects-container">
     <div class="projects-header">
@@ -73,16 +76,6 @@
     private bool isLoading = false;
     private string errorMessage = "";
 
-    public class ProjectListItemDto
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string Description { get; set; }
-        public string OwnerDisplayName { get; set; }
-        public int SprintCount { get; set; }
-        public int TicketCount { get; set; }
-    }
-
     protected override async Task OnInitializedAsync()
     {
         await LoadProjects();
@@ -93,19 +86,17 @@
         isLoading = true;
         errorMessage = "";
 
-        try
+        var result = await ProjectService.ListProjectsAsync();
+        if (result.IsSuccess)
         {
-            // TODO: Replace with actual API call once HttpClient is configured
-            projects = new List<ProjectListItemDto>();
+            projects = result.Data?.ToList() ?? new();
         }
-        catch (Exception ex)
+        else
         {
-            errorMessage = $"Error loading projects: {ex.Message}";
+            errorMessage = $"Error loading projects: {result.Error}";
         }
-        finally
-        {
-            isLoading = false;
-        }
+
+        isLoading = false;
     }
 
     private async Task DeleteProject(int id)
@@ -113,6 +104,13 @@
         if (await JSRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this project?"))
         {
             // TODO: Call API to delete project
+            var result = await ProjectService.DeleteProjectAsync(id);
+
+            if (!result.IsSuccess)
+            {
+                errorMessage = $"Error deleting project: {result.Error}";
+            }
+
             await LoadProjects();
         }
     }

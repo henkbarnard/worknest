@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Projects.Queries.ListProjects;
 
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Projects.Dto;
 using WorknestV2.ApiService.Shared.Data;
@@ -9,7 +8,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for ListProjectsQuery
 /// </summary>
-public class ListProjectsHandler : IRequestHandler<ListProjectsQuery, Result<PaginatedResultDto<ProjectDto>>>
+public class ListProjectsHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<ListProjectsHandler> _logger;
@@ -26,7 +25,7 @@ public class ListProjectsHandler : IRequestHandler<ListProjectsQuery, Result<Pag
     {
         try
         {
-            var query = _context.Projects.Where(p => !p.IsDeleted);
+            var query = _context.Projects.Where(p => !p.DeletedAt.HasValue);
 
             var totalCount = await query.CountAsync(cancellationToken);
 
@@ -47,6 +46,7 @@ public class ListProjectsHandler : IRequestHandler<ListProjectsQuery, Result<Pag
                     TicketCount: 0,
                     CreatedAt: p.CreatedAt,
                     UpdatedAt: p.UpdatedAt,
+                    DeletedAt: p.DeletedAt,
                     RowVersion: p.RowVersion
                 ))
                 .ToListAsync(cancellationToken);

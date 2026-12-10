@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Controllers;
 
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WorknestV2.ApiService.Features.Tickets.Commands.CreateTicket;
 using WorknestV2.ApiService.Features.Tickets.Commands.DeleteTicket;
@@ -18,20 +17,38 @@ using WorknestV2.ApiService.Shared.Results;
 [Route("api/[controller]")]
 public class TicketsController : ControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly CreateTicketHandler _createTicketHandler;
+    private readonly GetTicketByIdHandler _getTicketByIdHandler;
+    private readonly ListTicketsHandler _listTicketsHandler;
+    private readonly UpdateTicketHandler _updateTicketHandler;
+    private readonly DeleteTicketHandler _deleteTicketHandler;
+    private readonly GetSprintBoardHandler _getSprintBoardHandler;
 
-    public TicketsController(IMediator mediator)
+    public TicketsController(
+        CreateTicketHandler createTicketHandler,
+        GetTicketByIdHandler getTicketByIdHandler,
+        ListTicketsHandler listTicketsHandler,
+        UpdateTicketHandler updateTicketHandler,
+        DeleteTicketHandler deleteTicketHandler,
+        GetSprintBoardHandler getSprintBoardHandler)
     {
-        _mediator = mediator;
+        _createTicketHandler = createTicketHandler;
+        _getTicketByIdHandler = getTicketByIdHandler;
+        _listTicketsHandler = listTicketsHandler;
+        _updateTicketHandler = updateTicketHandler;
+        _deleteTicketHandler = deleteTicketHandler;
+        _getSprintBoardHandler = getSprintBoardHandler;
     }
 
     /// <summary>
     /// Create a new ticket
     /// </summary>
     [HttpPost]
-    public async Task<ActionResult<TicketDto>> CreateTicket([FromBody] CreateTicketCommand command)
+    public async Task<ActionResult<TicketDto>> CreateTicket(
+        [FromBody] CreateTicketCommand command,
+        CancellationToken cancellationToken)
     {
-        var result = await _mediator.Send(command);
+        var result = await _createTicketHandler.Handle(command, cancellationToken);
         return result.IsSuccess
             ? CreatedAtAction(nameof(GetTicket), new { id = result.Data!.Id }, result.Data)
             : BadRequest(result.ErrorMessage);
@@ -41,9 +58,9 @@ public class TicketsController : ControllerBase
     /// Get a ticket by ID
     /// </summary>
     [HttpGet("{id}")]
-    public async Task<ActionResult<TicketDto>> GetTicket(int id)
+    public async Task<ActionResult<TicketDto>> GetTicket(int id, CancellationToken cancellationToken)
     {
-        var result = await _mediator.Send(new GetTicketByIdQuery(id));
+        var result = await _getTicketByIdHandler.Handle(new GetTicketByIdQuery(id), cancellationToken);
         return result.IsSuccess ? Ok(result.Data) : NotFound(result.ErrorMessage);
     }
 
@@ -59,10 +76,11 @@ public class TicketsController : ControllerBase
         [FromQuery] string? statusKey = null,
         [FromQuery] string? assigneeId = null,
         [FromQuery] string? ownerId = null,
-        [FromQuery] string? searchTerm = null)
+        [FromQuery] string? searchTerm = null,
+        CancellationToken cancellationToken = default)
     {
         var query = new ListTicketsQuery(pageNumber, pageSize, sprintId, projectId, statusKey, assigneeId, ownerId, searchTerm);
-        var result = await _mediator.Send(query);
+        var result = await _listTicketsHandler.Handle(query, cancellationToken);
         return result.IsSuccess ? Ok(result.Data) : BadRequest(result.ErrorMessage);
     }
 
@@ -70,10 +88,13 @@ public class TicketsController : ControllerBase
     /// Update a ticket
     /// </summary>
     [HttpPut("{id}")]
-    public async Task<ActionResult<TicketDto>> UpdateTicket(int id, [FromBody] UpdateTicketCommand command)
+    public async Task<ActionResult<TicketDto>> UpdateTicket(
+        int id,
+        [FromBody] UpdateTicketCommand command,
+        CancellationToken cancellationToken)
     {
         var updatedCommand = command with { Id = id };
-        var result = await _mediator.Send(updatedCommand);
+        var result = await _updateTicketHandler.Handle(updatedCommand, cancellationToken);
         return result.IsSuccess ? Ok(result.Data) : BadRequest(result.ErrorMessage);
     }
 
@@ -81,9 +102,9 @@ public class TicketsController : ControllerBase
     /// Delete (archive) a ticket
     /// </summary>
     [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteTicket(int id)
+    public async Task<IActionResult> DeleteTicket(int id, CancellationToken cancellationToken)
     {
-        var result = await _mediator.Send(new DeleteTicketCommand(id));
+        var result = await _deleteTicketHandler.Handle(new DeleteTicketCommand(id), cancellationToken);
         return result.IsSuccess ? NoContent() : BadRequest(result.ErrorMessage);
     }
 
@@ -91,9 +112,9 @@ public class TicketsController : ControllerBase
     /// Get sprint board (Kanban view with swim lanes)
     /// </summary>
     [HttpGet("board/sprint/{sprintId}")]
-    public async Task<ActionResult<TicketBoardDto>> GetSprintBoard(int sprintId)
+    public async Task<ActionResult<TicketBoardDto>> GetSprintBoard(int sprintId, CancellationToken cancellationToken)
     {
-        var result = await _mediator.Send(new GetSprintBoardQuery(sprintId));
+        var result = await _getSprintBoardHandler.Handle(new GetSprintBoardQuery(sprintId), cancellationToken);
         return result.IsSuccess ? Ok(result.Data) : NotFound(result.ErrorMessage);
     }
 }

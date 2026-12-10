@@ -1,5 +1,6 @@
 using WorknestV2.Web;
 using WorknestV2.Web.Components;
+using WorknestV2.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,21 @@ builder.Services.AddHttpClient<WeatherApiClient>(client =>
     {
         // This URL uses "https+http://" to indicate HTTPS is preferred over HTTP.
         // Learn more about service discovery scheme resolution at https://aka.ms/dotnet/sdschemes.
+        client.BaseAddress = new("https+http://apiservice");
+    });
+
+builder.Services.AddHttpClient<IProjectService, ProjectService>(client =>
+    {
+        client.BaseAddress = new("https+http://apiservice");
+    });
+
+builder.Services.AddHttpClient<IUserService, UserService>(client =>
+    {
+        client.BaseAddress = new("https+http://apiservice");
+    });
+
+builder.Services.AddHttpClient<ITicketService, TicketService>(client =>
+    {
         client.BaseAddress = new("https+http://apiservice");
     });
 
@@ -43,7 +59,7 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
 // Map health checks endpoint
-app.MapHealthChecks("/health");
+//app.MapHealthChecks("/health");
 
 app.MapDefaultEndpoints();
 

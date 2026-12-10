@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Configuration.Commands.UpdateConfiguration;
 
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Configuration.Dto;
 using WorknestV2.ApiService.Shared.Data;
@@ -10,7 +9,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for UpdateConfigurationCommand
 /// </summary>
-public class UpdateConfigurationHandler : IRequestHandler<UpdateConfigurationCommand, Result<ProjectConfigurationDto>>
+public class UpdateConfigurationHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<UpdateConfigurationHandler> _logger;

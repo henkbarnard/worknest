@@ -73,7 +73,7 @@ public class TicketEntityConfiguration : IEntityTypeConfiguration<Ticket>
         builder.HasOne(t => t.Assignee)
             .WithMany(u => u.AssignedTickets)
             .HasForeignKey(t => t.AssigneeId)
-            .OnDelete(DeleteBehavior.SetNull);
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(t => t.Reporter)
             .WithMany(u => u.ReportedTickets)
@@ -83,7 +83,7 @@ public class TicketEntityConfiguration : IEntityTypeConfiguration<Ticket>
         builder.HasOne(t => t.Developer)
             .WithMany()
             .HasForeignKey(t => t.DeveloperId)
-            .OnDelete(DeleteBehavior.SetNull);
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasMany(t => t.Comments)
             .WithOne(c => c.Ticket)

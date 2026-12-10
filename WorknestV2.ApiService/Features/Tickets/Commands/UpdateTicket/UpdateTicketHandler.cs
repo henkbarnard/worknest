@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Tickets.Commands.UpdateTicket;
 
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 using WorknestV2.ApiService.Features.Tickets.Dto;
@@ -10,7 +9,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for UpdateTicketCommand
 /// </summary>
-public class UpdateTicketHandler : IRequestHandler<UpdateTicketCommand, Result<TicketDto>>
+public class UpdateTicketHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<UpdateTicketHandler> _logger;
@@ -26,7 +25,7 @@ public class UpdateTicketHandler : IRequestHandler<UpdateTicketCommand, Result<T
         try
         {
             var ticket = await _context.Tickets
-                .FirstOrDefaultAsync(t => t.Id == request.Id && !t.IsDeleted, cancellationToken);
+                .FirstOrDefaultAsync(t => t.Id == request.Id && !t.DeletedAt.HasValue, cancellationToken);
 
             if (ticket == null)
             {
@@ -91,7 +90,7 @@ public class UpdateTicketHandler : IRequestHandler<UpdateTicketCommand, Result<T
     private async Task<TicketDto> MapToDto(Shared.Entities.Ticket ticket, CancellationToken cancellationToken)
     {
         var commentCount = await _context.TicketComments
-            .CountAsync(c => c.TicketId == ticket.Id && !c.IsDeleted, cancellationToken);
+            .CountAsync(c => c.TicketId == ticket.Id && !c.DeletedAt.HasValue, cancellationToken);
 
         var acceptanceCriteria = ticket.AcceptanceCriteriaJson != null
             ? JsonSerializer.Deserialize<string[]>(ticket.AcceptanceCriteriaJson)

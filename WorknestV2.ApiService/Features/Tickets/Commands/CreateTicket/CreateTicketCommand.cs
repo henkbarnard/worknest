@@ -1,9 +1,5 @@
 namespace WorknestV2.ApiService.Features.Tickets.Commands.CreateTicket;
 
-using MediatR;
-using WorknestV2.ApiService.Features.Tickets.Dto;
-using WorknestV2.ApiService.Shared.Results;
-
 /// <summary>
 /// Command to create a new Ticket
 /// </summary>
@@ -23,4 +19,4 @@ public record CreateTicketCommand(
     string[]? AcceptanceCriteria = null,
     string? BusinessBenefit = null,
     DateTime? ReleaseDate = null
-) : IRequest<Result<TicketDto>>;
+);

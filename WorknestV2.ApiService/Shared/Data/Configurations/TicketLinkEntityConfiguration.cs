@@ -32,7 +32,7 @@ public class TicketLinkEntityConfiguration : IEntityTypeConfiguration<TicketLink
         builder.HasOne(l => l.TargetTicket)
             .WithMany(t => t.LinksTo)
             .HasForeignKey(l => l.TargetTicketId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Restrict);
 
         // Indexes
         builder.HasIndex(l => l.SourceTicketId);

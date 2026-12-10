@@ -11,5 +11,6 @@ public record TicketListItemDto(
     int? StoryPoints,
     string? PriorityKey,
     DateTime CreatedAt,
-    string? EnvironmentKey
+    string? EnvironmentKey,
+    DateTime? DeletedAt
 );

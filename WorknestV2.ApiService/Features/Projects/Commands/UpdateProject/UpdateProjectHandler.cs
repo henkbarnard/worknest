@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Projects.Commands.UpdateProject;
 
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Projects.Dto;
 using WorknestV2.ApiService.Shared.Data;
@@ -9,7 +8,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for UpdateProjectCommand
 /// </summary>
-public class UpdateProjectHandler : IRequestHandler<UpdateProjectCommand, Result<ProjectDto>>
+public class UpdateProjectHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<UpdateProjectHandler> _logger;
@@ -25,7 +24,7 @@ public class UpdateProjectHandler : IRequestHandler<UpdateProjectCommand, Result
         try
         {
             var project = await _context.Projects
-                .FirstOrDefaultAsync(p => p.Id == request.Id && !p.IsDeleted, cancellationToken);
+                .FirstOrDefaultAsync(p => p.Id == request.Id && !p.DeletedAt.HasValue, cancellationToken);
 
             if (project == null)
             {
@@ -64,6 +63,7 @@ public class UpdateProjectHandler : IRequestHandler<UpdateProjectCommand, Result
             TicketCount: 0,
             CreatedAt: project.CreatedAt,
             UpdatedAt: project.UpdatedAt,
+            DeletedAt: project.DeletedAt,
             RowVersion: project.RowVersion
         );
     }

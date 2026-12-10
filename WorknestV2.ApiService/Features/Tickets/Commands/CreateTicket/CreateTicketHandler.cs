@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Tickets.Commands.CreateTicket;
 
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 using WorknestV2.ApiService.Features.Tickets.Dto;
@@ -11,7 +10,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for CreateTicketCommand
 /// </summary>
-public class CreateTicketHandler : IRequestHandler<CreateTicketCommand, Result<TicketDto>>
+public class CreateTicketHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<CreateTicketHandler> _logger;

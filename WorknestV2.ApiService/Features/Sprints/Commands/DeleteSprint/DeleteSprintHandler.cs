@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Sprints.Commands.DeleteSprint;
 
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Shared.Data;
 using WorknestV2.ApiService.Shared.Results;
@@ -8,7 +7,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for DeleteSprintCommand
 /// </summary>
-public class DeleteSprintHandler : IRequestHandler<DeleteSprintCommand, Result>
+public class DeleteSprintHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<DeleteSprintHandler> _logger;

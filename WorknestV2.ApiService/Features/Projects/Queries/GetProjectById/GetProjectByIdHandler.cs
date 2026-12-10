@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Projects.Queries.GetProjectById;
 
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Projects.Dto;
 using WorknestV2.ApiService.Shared.Data;
@@ -9,7 +8,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for GetProjectByIdQuery
 /// </summary>
-public class GetProjectByIdHandler : IRequestHandler<GetProjectByIdQuery, Result<ProjectDto>>
+public class GetProjectByIdHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<GetProjectByIdHandler> _logger;
@@ -42,6 +41,7 @@ public class GetProjectByIdHandler : IRequestHandler<GetProjectByIdQuery, Result
                 TicketCount: 0,
                 CreatedAt: project.CreatedAt,
                 UpdatedAt: project.UpdatedAt,
+                DeletedAt: project.DeletedAt,
                 RowVersion: project.RowVersion
             );
 

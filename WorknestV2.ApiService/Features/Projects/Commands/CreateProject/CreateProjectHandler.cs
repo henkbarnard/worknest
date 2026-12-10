@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Projects.Commands.CreateProject;
 
-using MediatR;
 using WorknestV2.ApiService.Features.Projects.Dto;
 using WorknestV2.ApiService.Shared.Data;
 using WorknestV2.ApiService.Shared.Entities;
@@ -9,7 +8,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for CreateProjectCommand
 /// </summary>
-public class CreateProjectHandler : IRequestHandler<CreateProjectCommand, Result<ProjectDto>>
+public class CreateProjectHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<CreateProjectHandler> _logger;
@@ -57,6 +56,7 @@ public class CreateProjectHandler : IRequestHandler<CreateProjectCommand, Result
             TicketCount: 0,
             CreatedAt: project.CreatedAt,
             UpdatedAt: project.UpdatedAt,
+            DeletedAt: project.DeletedAt,
             RowVersion: project.RowVersion
         );
     }

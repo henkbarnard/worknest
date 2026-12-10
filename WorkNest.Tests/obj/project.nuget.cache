@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "WVlh2/BRpY8=",
+  "dgSpecHash": "WSKpNXN6oug=",
   "success": true,
   "projectFilePath": "C:\\Users\\hrb\\source\\repos\\WorkNestV2\\WorkNest.Tests\\WorkNest.Tests.csproj",
   "expectedPackageFiles": [
@@ -108,8 +108,8 @@
     "C:\\Users\\hrb\\.nuget\\packages\\system.io.hashing\\10.0.15\\system.io.hashing.10.0.15.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\system.threading.ratelimiting\\8.0.0\\system.threading.ratelimiting.8.0.0.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\yamldotnet\\18.1.0\\yamldotnet.18.1.0.nupkg.sha512",
-    "C:\\Users\\hrb\\.nuget\\packages\\microsoft.netcore.app.ref\\10.0.15\\microsoft.netcore.app.ref.10.0.15.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\10.0.15\\microsoft.windowsdesktop.app.ref.10.0.15.nupkg.sha512",
+    "C:\\Users\\hrb\\.nuget\\packages\\microsoft.netcore.app.ref\\10.0.15\\microsoft.netcore.app.ref.10.0.15.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\10.0.15\\microsoft.aspnetcore.app.ref.10.0.15.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\10.0.15\\microsoft.netcore.app.host.win-x64.10.0.15.nupkg.sha512"
   ],

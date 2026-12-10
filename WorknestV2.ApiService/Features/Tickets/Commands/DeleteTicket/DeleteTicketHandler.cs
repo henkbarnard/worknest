@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Tickets.Commands.DeleteTicket;
 
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Shared.Data;
 using WorknestV2.ApiService.Shared.Results;
@@ -8,7 +7,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for DeleteTicketCommand
 /// </summary>
-public class DeleteTicketHandler : IRequestHandler<DeleteTicketCommand, Result>
+public class DeleteTicketHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<DeleteTicketHandler> _logger;

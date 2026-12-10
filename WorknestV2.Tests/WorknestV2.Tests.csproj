@@ -15,10 +15,12 @@
 
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.Testing" Version="17.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
     <PackageReference Include="MSTest" Version="4.4.0" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\WorknestV2.ApiService\WorknestV2.ApiService.csproj" />
     <ProjectReference Include="..\WorknestV2.AppHost\WorknestV2.AppHost.csproj" />
   </ItemGroup>
 

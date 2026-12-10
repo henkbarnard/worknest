@@ -56,7 +56,6 @@ C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\scopedcss\
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\scopedcss\bundle\WorknestV2.Web.styles.css
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\scopedcss\projectbundle\WorknestV2.Web.bundle.scp.css
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\compressed\gluiohp6nn-{0}-tchfgznwy8-tchfgznwy8.gz
-C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\compressed\ijcosqq7ao-{0}-f5muwlm6hx-f5muwlm6hx.gz
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\compressed\n07530ah23-{0}-t1cqhe9u97-t1cqhe9u97.gz
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\compressed\2em2dxptql-{0}-c2jlpeoesf-c2jlpeoesf.gz
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\compressed\74wrx7ik6u-{0}-sejl45xvog-sejl45xvog.gz
@@ -120,3 +119,4 @@ C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\WorknestV2
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\WorknestV2.Web.genruntimeconfig.cache
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\ref\WorknestV2.Web.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\compressed\em0buurdb7-{0}-j9unq2ulqa-j9unq2ulqa.gz
+C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\compressed\ijcosqq7ao-{0}-s31r15oce1-s31r15oce1.gz

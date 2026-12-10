@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.8.0.0
+# Visual Studio Version 18
+VisualStudioVersion = 18.10.12306.391 oobstable
 MinimumVisualStudioVersion = 17.8.0.0
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WorknestV2.AppHost", "WorknestV2.AppHost\WorknestV2.AppHost.csproj", "{EE45F0E2-EC94-4DF9-B80B-8A4941C64A1B}"
 EndProject
@@ -12,8 +12,6 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WorknestV2.Tests", "WorknestV2.Tests\WorknestV2.Tests.csproj", "{F27E90B7-7D93-4632-8FE6-60ED41E3FD9D}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WorknestV2.Web", "WorknestV2.Web\WorknestV2.Web.csproj", "{EBAA21A4-1B2D-4C21-869E-D4D0BE160889}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkNest.Tests", "WorkNest.Tests\WorkNest.Tests.csproj", "{918CF377-FC2A-475E-B56B-693933485646}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -85,18 +83,6 @@ Global
 		{EBAA21A4-1B2D-4C21-869E-D4D0BE160889}.Release|x64.Build.0 = Release|Any CPU
 		{EBAA21A4-1B2D-4C21-869E-D4D0BE160889}.Release|x86.ActiveCfg = Release|Any CPU
 		{EBAA21A4-1B2D-4C21-869E-D4D0BE160889}.Release|x86.Build.0 = Release|Any CPU
-		{918CF377-FC2A-475E-B56B-693933485646}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{918CF377-FC2A-475E-B56B-693933485646}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{918CF377-FC2A-475E-B56B-693933485646}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{918CF377-FC2A-475E-B56B-693933485646}.Debug|x64.Build.0 = Debug|Any CPU
-		{918CF377-FC2A-475E-B56B-693933485646}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{918CF377-FC2A-475E-B56B-693933485646}.Debug|x86.Build.0 = Debug|Any CPU
-		{918CF377-FC2A-475E-B56B-693933485646}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{918CF377-FC2A-475E-B56B-693933485646}.Release|Any CPU.Build.0 = Release|Any CPU
-		{918CF377-FC2A-475E-B56B-693933485646}.Release|x64.ActiveCfg = Release|Any CPU
-		{918CF377-FC2A-475E-B56B-693933485646}.Release|x64.Build.0 = Release|Any CPU
-		{918CF377-FC2A-475E-B56B-693933485646}.Release|x86.ActiveCfg = Release|Any CPU
-		{918CF377-FC2A-475E-B56B-693933485646}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

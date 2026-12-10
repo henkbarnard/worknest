@@ -1,7 +1,23 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using MediatR;
+using WorknestV2.ApiService.Features.Configuration.Commands.UpdateConfiguration;
+using WorknestV2.ApiService.Features.Configuration.Queries.GetConfiguration;
+using WorknestV2.ApiService.Features.Projects.Commands.CreateProject;
+using WorknestV2.ApiService.Features.Projects.Commands.UpdateProject;
+using WorknestV2.ApiService.Features.Projects.Queries.GetProjectById;
+using WorknestV2.ApiService.Features.Projects.Queries.ListProjects;
+using WorknestV2.ApiService.Features.Sprints.Commands.CreateSprint;
+using WorknestV2.ApiService.Features.Sprints.Commands.DeleteSprint;
+using WorknestV2.ApiService.Features.Sprints.Commands.UpdateSprint;
+using WorknestV2.ApiService.Features.Sprints.Queries.GetSprintById;
+using WorknestV2.ApiService.Features.Sprints.Queries.ListSprints;
+using WorknestV2.ApiService.Features.Tickets.Commands.CreateTicket;
+using WorknestV2.ApiService.Features.Tickets.Commands.DeleteTicket;
+using WorknestV2.ApiService.Features.Tickets.Commands.UpdateTicket;
+using WorknestV2.ApiService.Features.Tickets.Queries.GetSprintBoard;
+using WorknestV2.ApiService.Features.Tickets.Queries.GetTicketById;
+using WorknestV2.ApiService.Features.Tickets.Queries.ListTickets;
 using WorknestV2.ApiService.Shared.Data;
 using WorknestV2.ApiService.Shared.Entities;
 
@@ -15,6 +31,7 @@ builder.Services.AddProblemDetails();
 
 // Add OpenAPI/Swagger
 builder.Services.AddOpenApi();
+builder.Services.AddSwaggerGen();
 
 // Add database context
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
@@ -26,8 +43,6 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
-// Add MediatR for CQRS pattern
-builder.Services.AddMediatR(typeof(Program));
 
 // Add logging
 builder.Services.AddLogging();
@@ -46,20 +61,26 @@ builder.Services.AddHealthChecks()
         {
             return HealthCheckResult.Unhealthy();
         }
-    })
-    .AddCheck("mediator", () =>
-    {
-        try
-        {
-            using var scope = builder.Services.BuildServiceProvider().CreateScope();
-            var mediator = scope.ServiceProvider.GetService<IMediator>();
-            return mediator != null ? HealthCheckResult.Healthy() : HealthCheckResult.Unhealthy();
-        }
-        catch (Exception)
-        {
-            return HealthCheckResult.Unhealthy();
-        }
     });
+
+// Add feature handlers
+builder.Services.AddScoped<CreateProjectHandler>();
+builder.Services.AddScoped<UpdateProjectHandler>();
+builder.Services.AddScoped<GetProjectByIdHandler>();
+builder.Services.AddScoped<ListProjectsHandler>();
+builder.Services.AddScoped<CreateSprintHandler>();
+builder.Services.AddScoped<UpdateSprintHandler>();
+builder.Services.AddScoped<DeleteSprintHandler>();
+builder.Services.AddScoped<GetSprintByIdHandler>();
+builder.Services.AddScoped<ListSprintsHandler>();
+builder.Services.AddScoped<CreateTicketHandler>();
+builder.Services.AddScoped<UpdateTicketHandler>();
+builder.Services.AddScoped<DeleteTicketHandler>();
+builder.Services.AddScoped<GetTicketByIdHandler>();
+builder.Services.AddScoped<ListTicketsHandler>();
+builder.Services.AddScoped<GetSprintBoardHandler>();
+builder.Services.AddScoped<GetConfigurationHandler>();
+builder.Services.AddScoped<UpdateConfigurationHandler>();
 
 // Add controllers
 builder.Services.AddControllers();
@@ -72,6 +93,8 @@ app.UseExceptionHandler();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 // Initialize seed data
@@ -92,12 +115,8 @@ using (var scope = app.Services.CreateScope())
 // Map controllers
 app.MapControllers();
 
-// Map health checks endpoint
-app.MapHealthChecks("/health");
-
-// Default health check endpoint
-app.MapGet("/", () => "API service is running. Use /api/* endpoints for data.");
-
 app.MapDefaultEndpoints();
 
 app.Run();
+
+public partial class ApiEntryPoint { }

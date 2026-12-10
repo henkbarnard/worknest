@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Sprints.Queries.GetSprintById;
 
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Sprints.Dto;
 using WorknestV2.ApiService.Shared.Data;
@@ -9,7 +8,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for GetSprintByIdQuery
 /// </summary>
-public class GetSprintByIdHandler : IRequestHandler<GetSprintByIdQuery, Result<SprintDto>>
+public class GetSprintByIdHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<GetSprintByIdHandler> _logger;

@@ -1,7 +1,11 @@
 @page "/projects/create"
 @page "/projects/{id:int}/edit"
 @rendermode InteractiveServer
+@using WorknestV2.Web.Dtos
+@using WorknestV2.Web.Services
 @inject NavigationManager Navigation
+@inject IProjectService ProjectService
+@inject IUserService UserService
 
 <div class="project-form-container">
     <h1>@(Id == 0 ? "Create Project" : "Edit Project")</h1>
@@ -30,6 +34,18 @@
                 <InputTextArea id="description" class="form-control" @bind-Value="formModel.Description" placeholder="Project description" rows="4" />
             </div>
 
+            <div class="form-group">
+                <label for="owner">Owner <span class="required">*</span></label>
+                <InputSelect id="owner" class="form-control" @bind-Value="formModel.OwnerId">
+                    <option value="">-- Select an owner --</option>
+                    @foreach (var user in users)
+                    {
+                        <option value="@user.Id">@user.DisplayName</option>
+                    }
+                </InputSelect>
+                <ValidationMessage For="@(() => formModel.OwnerId)" />
+            </div>
+
             <div class="form-actions">
                 <button type="submit" class="btn-primary" disabled="@isSubmitting">
                     @(isSubmitting ? "Saving..." : (Id == 0 ? "Create Project" : "Update Project"))
@@ -52,6 +68,7 @@
     public int Id { get; set; }
 
     private ProjectFormModel formModel = new();
+    private List<UserListItemDto> users = new();
     private bool isLoading = false;
     private bool isSubmitting = false;
     private string errorMessage = "";
@@ -63,13 +80,31 @@
         public string Name { get; set; } = "";
 
         public string Description { get; set; } = "";
+
+        [Required(ErrorMessage = "Owner is required")]
+        public string OwnerId { get; set; } = "";
     }
 
     protected override async Task OnInitializedAsync()
     {
+        await LoadUsers();
+
         if (Id != 0)
         {
             await LoadProject();
+        }
+    }
+
+    private async Task LoadUsers()
+    {
+        var result = await UserService.ListUsersAsync();
+        if (result.IsSuccess)
+        {
+            users = result.Data.ToList();
+        }
+        else
+        {
+            errorMessage = $"Error loading users: {result.Error}";
         }
     }
 
@@ -102,11 +137,32 @@
         {
             if (Id == 0)
             {
-                // TODO: Call API to create project
+                var result = await ProjectService.CreateProjectAsync(new CreateProjectDto
+                {
+                    Name = formModel.Name,
+                    Description = formModel.Description,
+                    OwnerId = formModel.OwnerId
+                });
+
+                if (!result.IsSuccess)
+                {
+                    errorMessage = $"Error saving project: {result.Error}";
+                    return;
+                }
             }
             else
             {
-                // TODO: Call API to update project
+                var result = await ProjectService.UpdateProjectAsync(Id, new UpdateProjectDto
+                {
+                    Name = formModel.Name,
+                    Description = formModel.Description
+                });
+
+                if (!result.IsSuccess)
+                {
+                    errorMessage = $"Error saving project: {result.Error}";
+                    return;
+                }
             }
 
             Navigation.NavigateTo("/projects");

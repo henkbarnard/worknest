@@ -54,7 +54,6 @@ C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\obj\Debug\net10.0\jsm
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\obj\Debug\net10.0\scopedcss\scopedcss.cache
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\obj\Debug\net10.0\scopedcss\bundle\WorknestV2.ApiService.styles.css
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\obj\Debug\net10.0\compressed\er0yaj3xtk-{0}-tchfgznwy8-tchfgznwy8.gz
-C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\obj\Debug\net10.0\compressed\9vnn9vjd5r-{0}-wpx8uugvpp-wpx8uugvpp.gz
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\obj\Debug\net10.0\compressed\h0xqudjjm6-{0}-v1vy2to33n-v1vy2to33n.gz
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\obj\Debug\net10.0\compressed\34i0t612n5-{0}-ysew0n4kjn-ysew0n4kjn.gz
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\obj\Debug\net10.0\staticwebassets.build.json
@@ -71,9 +70,6 @@ C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\obj\Debug\net10.0\ref
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\Azure.Core.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\Azure.Identity.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\Humanizer.dll
-C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\MediatR.dll
-C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\MediatR.Contracts.dll
-C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\MediatR.Extensions.Microsoft.DependencyInjection.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
@@ -206,3 +202,7 @@ C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\run
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\runtimes\win\lib\net9.0\System.Windows.Extensions.dll
+C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\obj\Debug\net10.0\compressed\9vnn9vjd5r-{0}-lpzgl5o12v-lpzgl5o12v.gz

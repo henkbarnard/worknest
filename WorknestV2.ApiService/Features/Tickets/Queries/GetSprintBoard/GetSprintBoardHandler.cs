@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Tickets.Queries.GetSprintBoard;
 
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Tickets.Dto;
 using WorknestV2.ApiService.Shared.Data;
@@ -9,7 +8,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for GetSprintBoardQuery
 /// </summary>
-public class GetSprintBoardHandler : IRequestHandler<GetSprintBoardQuery, Result<TicketBoardDto>>
+public class GetSprintBoardHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<GetSprintBoardHandler> _logger;

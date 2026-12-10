@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Sprints.Commands.CreateSprint;
 
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Sprints.Dto;
 using WorknestV2.ApiService.Shared.Data;
@@ -10,7 +9,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for CreateSprintCommand
 /// </summary>
-public class CreateSprintHandler : IRequestHandler<CreateSprintCommand, Result<SprintDto>>
+public class CreateSprintHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<CreateSprintHandler> _logger;

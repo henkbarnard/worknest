@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Controllers;
 
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using WorknestV2.ApiService.Features.Projects.Commands.CreateProject;
 using WorknestV2.ApiService.Features.Projects.Commands.UpdateProject;
@@ -16,20 +15,32 @@ using WorknestV2.ApiService.Shared.Results;
 [Route("api/[controller]")]
 public class ProjectsController : ControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly CreateProjectHandler _createProjectHandler;
+    private readonly GetProjectByIdHandler _getProjectByIdHandler;
+    private readonly ListProjectsHandler _listProjectsHandler;
+    private readonly UpdateProjectHandler _updateProjectHandler;
 
-    public ProjectsController(IMediator mediator)
+    public ProjectsController(
+        CreateProjectHandler createProjectHandler,
+        GetProjectByIdHandler getProjectByIdHandler,
+        ListProjectsHandler listProjectsHandler,
+        UpdateProjectHandler updateProjectHandler)
     {
-        _mediator = mediator;
+        _createProjectHandler = createProjectHandler;
+        _getProjectByIdHandler = getProjectByIdHandler;
+        _listProjectsHandler = listProjectsHandler;
+        _updateProjectHandler = updateProjectHandler;
     }
 
     /// <summary>
     /// Create a new project
     /// </summary>
     [HttpPost]
-    public async Task<ActionResult<ProjectDto>> CreateProject([FromBody] CreateProjectCommand command)
+    public async Task<ActionResult<ProjectDto>> CreateProject(
+        [FromBody] CreateProjectCommand command,
+        CancellationToken cancellationToken)
     {
-        var result = await _mediator.Send(command);
+        var result = await _createProjectHandler.Handle(command, cancellationToken);
         return result.IsSuccess
             ? CreatedAtAction(nameof(GetProject), new { id = result.Data!.Id }, result.Data)
             : BadRequest(result.ErrorMessage);
@@ -39,9 +50,9 @@ public class ProjectsController : ControllerBase
     /// Get a project by ID
     /// </summary>
     [HttpGet("{id}")]
-    public async Task<ActionResult<ProjectDto>> GetProject(int id)
+    public async Task<ActionResult<ProjectDto>> GetProject(int id, CancellationToken cancellationToken)
     {
-        var result = await _mediator.Send(new GetProjectByIdQuery(id));
+        var result = await _getProjectByIdHandler.Handle(new GetProjectByIdQuery(id), cancellationToken);
         return result.IsSuccess ? Ok(result.Data) : NotFound(result.ErrorMessage);
     }
 
@@ -51,10 +62,11 @@ public class ProjectsController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<PaginatedResultDto<ProjectDto>>> ListProjects(
         [FromQuery] int pageNumber = 1,
-        [FromQuery] int pageSize = 20)
+        [FromQuery] int pageSize = 20,
+        CancellationToken cancellationToken = default)
     {
         var query = new ListProjectsQuery(pageNumber, pageSize);
-        var result = await _mediator.Send(query);
+        var result = await _listProjectsHandler.Handle(query, cancellationToken);
         return result.IsSuccess ? Ok(result.Data) : BadRequest(result.ErrorMessage);
     }
 
@@ -62,10 +74,13 @@ public class ProjectsController : ControllerBase
     /// Update a project
     /// </summary>
     [HttpPut("{id}")]
-    public async Task<ActionResult<ProjectDto>> UpdateProject(int id, [FromBody] UpdateProjectCommand command)
+    public async Task<ActionResult<ProjectDto>> UpdateProject(
+        int id,
+        [FromBody] UpdateProjectCommand command,
+        CancellationToken cancellationToken)
     {
         var updatedCommand = command with { Id = id };
-        var result = await _mediator.Send(updatedCommand);
+        var result = await _updateProjectHandler.Handle(updatedCommand, cancellationToken);
         return result.IsSuccess ? Ok(result.Data) : BadRequest(result.ErrorMessage);
     }
 }

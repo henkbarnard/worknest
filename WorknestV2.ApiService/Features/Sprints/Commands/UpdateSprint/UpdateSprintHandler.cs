@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Sprints.Commands.UpdateSprint;
 
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Sprints.Dto;
 using WorknestV2.ApiService.Shared.Data;
@@ -9,7 +8,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for UpdateSprintCommand
 /// </summary>
-public class UpdateSprintHandler : IRequestHandler<UpdateSprintCommand, Result<SprintDto>>
+public class UpdateSprintHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<UpdateSprintHandler> _logger;

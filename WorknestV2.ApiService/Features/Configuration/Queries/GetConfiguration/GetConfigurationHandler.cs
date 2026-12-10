@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Configuration.Queries.GetConfiguration;
 
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Configuration.Dto;
 using WorknestV2.ApiService.Shared.Data;
@@ -9,7 +8,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for GetConfigurationQuery
 /// </summary>
-public class GetConfigurationHandler : IRequestHandler<GetConfigurationQuery, Result<ProjectConfigurationDto>>
+public class GetConfigurationHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<GetConfigurationHandler> _logger;

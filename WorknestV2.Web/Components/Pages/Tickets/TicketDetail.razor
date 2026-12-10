@@ -2,6 +2,9 @@
 @rendermode InteractiveServer
 @inject NavigationManager Navigation
 @inject IJSRuntime JSRuntime
+@inject ITicketService TicketService
+@using WorknestV2.Web.Dtos
+@using WorknestV2.Web.Services
 
 <div class="ticket-detail-container">
     @if (isLoading)
@@ -162,34 +165,6 @@
     private bool isLoading = false;
     private string errorMessage = "";
 
-    public class TicketDto
-    {
-        public int Id { get; set; }
-        public string Title { get; set; }
-        public string Description { get; set; }
-        public int SprintId { get; set; }
-        public int ProjectId { get; set; }
-        public string OwnerId { get; set; }
-        public string OwnerDisplayName { get; set; }
-        public string AssigneeId { get; set; }
-        public string AssigneeDisplayName { get; set; }
-        public string ReporterId { get; set; }
-        public string ReporterDisplayName { get; set; }
-        public string DeveloperId { get; set; }
-        public string DeveloperDisplayName { get; set; }
-        public string StatusKey { get; set; }
-        public string PriorityKey { get; set; }
-        public string SeverityKey { get; set; }
-        public int? StoryPoints { get; set; }
-        public string EnvironmentKey { get; set; }
-        public string[] AcceptanceCriteria { get; set; }
-        public string BusinessBenefit { get; set; }
-        public DateTime? ReleaseDate { get; set; }
-        public DateTime CreatedAt { get; set; }
-        public DateTime UpdatedAt { get; set; }
-        public int CommentCount { get; set; }
-    }
-
     protected override async Task OnInitializedAsync()
     {
         await LoadTicket();
@@ -202,8 +177,21 @@
 
         try
         {
-            // TODO: Replace with actual API call once HttpClient is configured
-            ticket = null;
+            var result = await TicketService.GetTicketAsync(Id);
+
+            if (result.IsSuccess)
+            {
+                ticket = result.Data;
+            }
+            else
+            {
+                ticket = null;
+
+                if (!string.Equals(result.Error, "Ticket not found", StringComparison.OrdinalIgnoreCase))
+                {
+                    errorMessage = $"Error loading ticket: {result.Error}";
+                }
+            }
         }
         catch (Exception ex)
         {

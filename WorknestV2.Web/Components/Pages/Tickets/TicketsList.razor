@@ -2,7 +2,9 @@
 @rendermode InteractiveServer
 @inject NavigationManager Navigation
 @inject IJSRuntime JSRuntime
-@using System.Web
+@inject ITicketService TicketService
+@using WorknestV2.Web.Dtos
+@using WorknestV2.Web.Services
 
 <div class="tickets-container">
     <div class="tickets-header">
@@ -119,15 +121,6 @@
     private string selectedStatusFilter = "";
     private string selectedAssigneeFilter = "";
 
-    public class TicketListItemDto
-    {
-        public int Id { get; set; }
-        public string Title { get; set; }
-        public string AssigneeDisplayName { get; set; }
-        public string StatusKey { get; set; }
-        public int? StoryPoints { get; set; }
-    }
-
     protected override async Task OnInitializedAsync()
     {
         await LoadTickets();
@@ -140,10 +133,22 @@
 
         try
         {
-            // TODO: Replace with actual API call once HttpClient is configured
-            // For now, return empty list
-            tickets = new List<TicketListItemDto>();
-            totalPages = 1;
+            var result = await TicketService.ListTicketsAsync(
+                string.IsNullOrEmpty(selectedStatusFilter) ? null : selectedStatusFilter,
+                currentPage,
+                pageSize);
+
+            if (result.IsSuccess)
+            {
+                tickets = result.Data.Items;
+                totalPages = Math.Max(result.Data.TotalPages, 1);
+            }
+            else
+            {
+                tickets = new List<TicketListItemDto>();
+                totalPages = 1;
+                errorMessage = $"Error loading tickets: {result.Error}";
+            }
         }
         catch (Exception ex)
         {

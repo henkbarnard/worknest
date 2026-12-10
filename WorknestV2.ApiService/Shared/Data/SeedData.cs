@@ -1,6 +1,7 @@
 namespace WorknestV2.ApiService.Shared.Data;
 
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 using WorknestV2.ApiService.Shared.Entities;
 
@@ -18,7 +19,6 @@ public static class SeedData
         var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
-        // Ensure database is created
         await dbContext.Database.EnsureCreatedAsync();
 
         // Check if data already seeded

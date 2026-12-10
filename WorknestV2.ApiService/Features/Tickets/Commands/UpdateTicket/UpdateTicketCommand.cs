@@ -1,9 +1,5 @@
 namespace WorknestV2.ApiService.Features.Tickets.Commands.UpdateTicket;
 
-using MediatR;
-using WorknestV2.ApiService.Features.Tickets.Dto;
-using WorknestV2.ApiService.Shared.Results;
-
 /// <summary>
 /// Command to update an existing Ticket
 /// </summary>
@@ -22,4 +18,4 @@ public record UpdateTicketCommand(
     string? BusinessBenefit = null,
     DateTime? ReleaseDate = null,
     byte[]? RowVersion = null
-) : IRequest<Result<TicketDto>>;
+);

@@ -12,5 +12,6 @@ public record ProjectDto(
     int TicketCount,
     DateTime CreatedAt,
     DateTime UpdatedAt,
+    DateTime? DeletedAt,
     byte[] RowVersion
 );

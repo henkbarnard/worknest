@@ -1,6 +1,5 @@
 namespace WorknestV2.ApiService.Features.Tickets.Queries.ListTickets;
 
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Tickets.Dto;
 using WorknestV2.ApiService.Shared.Data;
@@ -9,7 +8,7 @@ using WorknestV2.ApiService.Shared.Results;
 /// <summary>
 /// Handler for ListTicketsQuery
 /// </summary>
-public class ListTicketsHandler : IRequestHandler<ListTicketsQuery, Result<PaginatedResultDto<TicketListItemDto>>>
+public class ListTicketsHandler
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<ListTicketsHandler> _logger;
@@ -28,7 +27,7 @@ public class ListTicketsHandler : IRequestHandler<ListTicketsQuery, Result<Pagin
         {
             var query = _context.Tickets
                 .Include(t => t.Assignee)
-                .Where(t => !t.IsDeleted);
+                .Where(t => !t.DeletedAt.HasValue);
 
             if (request.SprintId.HasValue)
                 query = query.Where(t => t.SprintId == request.SprintId.Value);
@@ -68,7 +67,8 @@ public class ListTicketsHandler : IRequestHandler<ListTicketsQuery, Result<Pagin
                     StoryPoints: t.StoryPoints,
                     PriorityKey: t.PriorityKey,
                     CreatedAt: t.CreatedAt,
-                    EnvironmentKey: t.EnvironmentKey
+                    EnvironmentKey: t.EnvironmentKey,
+                    DeletedAt: t.DeletedAt
                 ))
                 .ToListAsync(cancellationToken);
 
