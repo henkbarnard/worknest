@@ -1,31 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\hrb\\source\\repos\\WorkNestV2\\WorknestV2.AppHost\\WorknestV2.AppHost.csproj": {}
+    "C:\\repos\\New folder\\worknest\\WorknestV2.AppHost\\WorknestV2.AppHost.csproj": {}
   },
   "projects": {
-    "C:\\Users\\hrb\\source\\repos\\WorkNestV2\\WorknestV2.AppHost\\WorknestV2.AppHost.csproj": {
+    "C:\\repos\\New folder\\worknest\\WorknestV2.AppHost\\WorknestV2.AppHost.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\hrb\\source\\repos\\WorkNestV2\\WorknestV2.AppHost\\WorknestV2.AppHost.csproj",
+        "projectUniqueName": "C:\\repos\\New folder\\worknest\\WorknestV2.AppHost\\WorknestV2.AppHost.csproj",
         "projectName": "WorknestV2.AppHost",
-        "projectPath": "C:\\Users\\hrb\\source\\repos\\WorkNestV2\\WorknestV2.AppHost\\WorknestV2.AppHost.csproj",
-        "packagesPath": "C:\\Users\\hrb\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\hrb\\source\\repos\\WorkNestV2\\WorknestV2.AppHost\\obj\\",
+        "projectPath": "C:\\repos\\New folder\\worknest\\WorknestV2.AppHost\\WorknestV2.AppHost.csproj",
+        "packagesPath": "C:\\Users\\barna\\.nuget\\packages\\",
+        "outputPath": "C:\\repos\\New folder\\worknest\\WorknestV2.AppHost\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\hrb\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\barna\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {

@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This is a **Blazor Server** app using **.NET 10**, **Vertical Slice Architecture**, a **CQRS**, **.NET Identity**, and **EF Core InMemory** database. The domain centers around a **Backlog and sprint planning system** with full CRUD operations. 
+This is a **Blazor Server** app using **.NET 10**, **Vertical Slice Architecture**, a **CQRS**, **.NET Identity**, and **EF Sql Express** database. The domain centers around a **Backlog tikcets and sprint planning system** with full CRUD operations. 
 
 ## Architecture Conventions
 
@@ -24,20 +24,6 @@ Every single type MUST be in its own file. Never combine multiple classes, recor
 - **Entities** — `{Entity}.cs` (e.g., `Bug.cs`)
 - **Interfaces** — `I{Name}.cs`
 - **Result types** — `Result.cs`, `ResultT.cs`
-
-### CQRS with Custom Mediator
-
-- Commands represent write operations and implement `IRequest<Result<T>>` or `IRequest<Result>`
-- Queries represent read operations and implement `IRequest<Result<T>>`
-- Handlers implement `IRequestHandler<TRequest, TResponse>`
-
-
-### Result Pattern
-
-- All handler return types MUST be wrapped in `Result` or `Result<T>`
-- Use `Result.Success()` / `Result.Success<T>(value)` for successful operations
-- Use `Result.Failure(error)` / `Result.Failure<T>(error)` for failures
-- Blazor pages inspect `Result.IsSuccess` and `Result.Error` to determine UI behavior
 
 ### Dependency Injection
 
@@ -78,7 +64,7 @@ Do NOT add XML comments to:
 
 ## Database
 
-- Uses EF Core InMemory provider (configured in `Program.cs`)
+- Uses Sql express (configured in `Program.cs`)
 - `SeedData.InitializeAsync()` populates sample data on startup
 - `ApplicationDbContext` extends `IdentityDbContext<ApplicationUser>`
 - Add new `DbSet<T>` properties for new entities

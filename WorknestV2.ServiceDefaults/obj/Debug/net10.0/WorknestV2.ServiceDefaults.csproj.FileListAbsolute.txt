@@ -11,3 +11,17 @@ C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ServiceDefaults\obj\Debug\net10.
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ServiceDefaults\obj\Debug\net10.0\WorknestV2.ServiceDefaults.pdb
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ServiceDefaults\obj\Debug\net10.0\ref\WorknestV2.ServiceDefaults.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ServiceDefaults\obj\Debug\net10.0\Worknest.F4F2C288.Up2Date
+C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\bin\Debug\net10.0\WorknestV2.ServiceDefaults.deps.json
+C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\bin\Debug\net10.0\WorknestV2.ServiceDefaults.dll
+C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\bin\Debug\net10.0\WorknestV2.ServiceDefaults.pdb
+C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\WorknestV2.ServiceDefaults.csproj.AssemblyReference.cache
+C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\WorknestV2.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\WorknestV2.ServiceDefaults.AssemblyInfoInputs.cache
+C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\WorknestV2.ServiceDefaults.AssemblyInfo.cs
+C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\WorknestV2.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\WorknestV2.ServiceDefaults.sourcelink.json
+C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\WorknestV2.ServiceDefaults.dll
+C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\refint\WorknestV2.ServiceDefaults.dll
+C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\WorknestV2.ServiceDefaults.pdb
+C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\ref\WorknestV2.ServiceDefaults.dll
+C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\Worknest.F4F2C288.Up2Date

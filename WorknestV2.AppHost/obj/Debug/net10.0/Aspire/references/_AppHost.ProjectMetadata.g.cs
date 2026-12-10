@@ -17,5 +17,5 @@ public class WorknestV2_AppHost
     /// <summary>
     /// The path to the Aspire Host project.
     /// </summary>
-    public static string ProjectPath => """C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.AppHost""";
+    public static string ProjectPath => """C:\repos\New folder\worknest\WorknestV2.AppHost""";
 }
