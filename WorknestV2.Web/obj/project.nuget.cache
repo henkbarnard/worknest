@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "LhYTIpkD8Dg=",
+  "dgSpecHash": "zvvPqg8Wfmo=",
   "success": true,
   "projectFilePath": "C:\\Users\\hrb\\source\\repos\\WorkNestV2\\WorknestV2.Web\\WorknestV2.Web.csproj",
   "expectedPackageFiles": [
@@ -27,8 +27,8 @@
     "C:\\Users\\hrb\\.nuget\\packages\\polly.core\\8.4.2\\polly.core.8.4.2.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\polly.extensions\\8.4.2\\polly.extensions.8.4.2.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\polly.ratelimiting\\8.4.2\\polly.ratelimiting.8.4.2.nupkg.sha512",
-    "C:\\Users\\hrb\\.nuget\\packages\\microsoft.netcore.app.ref\\10.0.15\\microsoft.netcore.app.ref.10.0.15.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\10.0.15\\microsoft.windowsdesktop.app.ref.10.0.15.nupkg.sha512",
+    "C:\\Users\\hrb\\.nuget\\packages\\microsoft.netcore.app.ref\\10.0.15\\microsoft.netcore.app.ref.10.0.15.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\10.0.15\\microsoft.aspnetcore.app.ref.10.0.15.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\10.0.15\\microsoft.netcore.app.host.win-x64.10.0.15.nupkg.sha512"
   ],

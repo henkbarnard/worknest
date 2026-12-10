@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WorknestV2.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e18b5748e1880f5f0271c46bbb6f42a075ec94bc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c3d0880e2bb19ae3efaca5ff6fbe4394a4fe406f")]
 [assembly: System.Reflection.AssemblyProductAttribute("WorknestV2.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WorknestV2.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

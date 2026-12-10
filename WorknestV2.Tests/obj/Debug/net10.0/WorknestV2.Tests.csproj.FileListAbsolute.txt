@@ -882,3 +882,4 @@ C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Tests\bin\Debug\net10.0\Worknest
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Tests\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Tests\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Tests\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Tests\obj\Debug\net10.0\WorknestV2.Tests.sourcelink.json

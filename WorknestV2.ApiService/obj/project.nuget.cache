@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "lesp6hH5bbM=",
+  "dgSpecHash": "9ZLFPdHvAxc=",
   "success": true,
   "projectFilePath": "C:\\Users\\hrb\\source\\repos\\WorkNestV2\\WorknestV2.ApiService\\WorknestV2.ApiService.csproj",
   "expectedPackageFiles": [
@@ -89,12 +89,24 @@
     "C:\\Users\\hrb\\.nuget\\packages\\system.security.cryptography.protecteddata\\9.0.4\\system.security.cryptography.protecteddata.9.0.4.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\system.security.permissions\\9.0.0\\system.security.permissions.9.0.0.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\system.windows.extensions\\9.0.0\\system.windows.extensions.9.0.0.nupkg.sha512",
-    "C:\\Users\\hrb\\.nuget\\packages\\microsoft.netcore.app.ref\\10.0.15\\microsoft.netcore.app.ref.10.0.15.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\10.0.15\\microsoft.windowsdesktop.app.ref.10.0.15.nupkg.sha512",
+    "C:\\Users\\hrb\\.nuget\\packages\\microsoft.netcore.app.ref\\10.0.15\\microsoft.netcore.app.ref.10.0.15.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\10.0.15\\microsoft.aspnetcore.app.ref.10.0.15.nupkg.sha512",
     "C:\\Users\\hrb\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\10.0.15\\microsoft.netcore.app.host.win-x64.10.0.15.nupkg.sha512"
   ],
   "logs": [
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc",
+      "projectPath": "C:\\Users\\hrb\\source\\repos\\WorkNestV2\\WorknestV2.ApiService\\WorknestV2.ApiService.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\hrb\\source\\repos\\WorkNestV2\\WorknestV2.ApiService\\WorknestV2.ApiService.csproj",
+      "libraryId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
     {
       "code": "NU1902",
       "level": "Warning",

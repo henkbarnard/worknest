@@ -120,3 +120,5 @@ C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\WorknestV2
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\ref\WorknestV2.Web.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\compressed\em0buurdb7-{0}-j9unq2ulqa-j9unq2ulqa.gz
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\compressed\ijcosqq7ao-{0}-s31r15oce1-s31r15oce1.gz
+C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\WorknestV2.Web.sourcelink.json
+C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
