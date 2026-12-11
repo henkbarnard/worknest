@@ -206,20 +206,93 @@ C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\Swa
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ApiService\obj\Debug\net10.0\compressed\9vnn9vjd5r-{0}-lpzgl5o12v-lpzgl5o12v.gz
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\appsettings.Development.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\appsettings.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ApiService.staticwebassets.runtime.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ApiService.staticwebassets.endpoints.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ApiService.deps.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ApiService.runtimeconfig.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ApiService.runtimeconfig.dev.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ApiService.dll
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ApiService.pdb
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\apibuild\appsettings.Development.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\apibuild\appsettings.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\apibuild\WorknestV2.ApiService.staticwebassets.runtime.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\apibuild\WorknestV2.ApiService.staticwebassets.endpoints.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\apibuild\WorknestV2.ApiService.exe
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\apibuild\WorknestV2.ApiService.deps.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\apibuild\WorknestV2.ApiService.runtimeconfig.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\apibuild\WorknestV2.ApiService.runtimeconfig.dev.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\apibuild\WorknestV2.ApiService.dll
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\apibuild\WorknestV2.ApiService.pdb
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\appsettings.Development.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\appsettings.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.ApiService.staticwebassets.runtime.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.ApiService.staticwebassets.endpoints.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.ApiService.exe
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.ApiService.deps.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.ApiService.runtimeconfig.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.ApiService.runtimeconfig.dev.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.ApiService.dll
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.ApiService.pdb
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\appsettings.Development.json
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\appsettings.json
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ApiService.staticwebassets.runtime.json
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ApiService.staticwebassets.endpoints.json
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ApiService.exe
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ApiService.deps.json
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ApiService.runtimeconfig.json
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ApiService.runtimeconfig.dev.json
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ApiService.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ApiService.pdb
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Azure.Core.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Azure.Identity.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Humanizer.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Build.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Build.Framework.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Build.Tasks.Core.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Build.Utilities.Core.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.CodeAnalysis.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Data.SqlClient.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Design.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Relational.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.AmbientMetadata.Application.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.Compliance.Abstractions.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.DependencyInjection.AutoActivation.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.DependencyModel.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.Http.Diagnostics.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.Http.Resilience.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.Resilience.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.ServiceDiscovery.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.ServiceDiscovery.Abstractions.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.Telemetry.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.Telemetry.Abstractions.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Identity.Client.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Identity.Client.Extensions.Msal.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.NET.StringTools.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.OpenApi.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.SqlServer.Server.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Mono.TextTemplating.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Newtonsoft.Json.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\OpenTelemetry.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\OpenTelemetry.Api.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\OpenTelemetry.Api.ProviderBuilderExtensions.dll
@@ -234,46 +307,6 @@ C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Polly.RateL
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\System.Configuration.ConfigurationManager.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\runtimes\win\lib\net9.0\Microsoft.Data.SqlClient.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ServiceDefaults.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Azure.Core.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Azure.Identity.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Humanizer.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Build.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Build.Framework.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Build.Tasks.Core.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Build.Utilities.Core.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.CodeAnalysis.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Data.SqlClient.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Design.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.AmbientMetadata.Application.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.Compliance.Abstractions.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.DependencyInjection.AutoActivation.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.DependencyModel.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.Http.Diagnostics.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.Resilience.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.Telemetry.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Extensions.Telemetry.Abstractions.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Identity.Client.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.Identity.Client.Extensions.Msal.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Microsoft.NET.StringTools.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Mono.TextTemplating.dll
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\Newtonsoft.Json.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\System.ClientModel.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\System.CodeDom.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\System.Composition.AttributedModel.dll
@@ -281,6 +314,7 @@ C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\System.Comp
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\System.Composition.Hosting.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\System.Composition.Runtime.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\System.Composition.TypedParts.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\System.Configuration.ConfigurationManager.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\System.Formats.Nrbf.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\System.Memory.Data.dll
@@ -368,9 +402,12 @@ C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\tr\Microsof
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\runtimes\unix\lib\net9.0\Microsoft.Data.SqlClient.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\runtimes\win\lib\net9.0\Microsoft.Data.SqlClient.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\runtimes\win\lib\net9.0\System.Windows.Extensions.dll
+C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ServiceDefaults.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ServiceDefaults.pdb
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\WorknestV2.ApiService.csproj.AssemblyReference.cache
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
@@ -393,7 +430,7 @@ C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\jsmodules\j
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\scopedcss\scopedcss.cache
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\scopedcss\bundle\WorknestV2.ApiService.styles.css
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\compressed\er0yaj3xtk-{0}-tchfgznwy8-tchfgznwy8.gz
-C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\compressed\9vnn9vjd5r-{0}-y91rnigwc4-y91rnigwc4.gz
+C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\compressed\9vnn9vjd5r-{0}-ujtqxhw83r-ujtqxhw83r.gz
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\compressed\h0xqudjjm6-{0}-v1vy2to33n-v1vy2to33n.gz
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\compressed\34i0t612n5-{0}-ysew0n4kjn-ysew0n4kjn.gz
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\staticwebassets.build.json
@@ -401,26 +438,9 @@ C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\staticwebas
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\staticwebassets.development.json
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\swae.build.ex.cache
+C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\Worknest.07D8D1D3.Up2Date
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\WorknestV2.ApiService.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\refint\WorknestV2.ApiService.dll
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\WorknestV2.ApiService.pdb
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\appsettings.Development.json
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\appsettings.json
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ApiService.staticwebassets.runtime.json
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ApiService.staticwebassets.endpoints.json
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ApiService.deps.json
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ApiService.runtimeconfig.json
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ApiService.runtimeconfig.dev.json
-C:\repos\New folder\worknest\WorknestV2.ApiService\bin\Debug\net10.0\WorknestV2.ApiService.pdb
-C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\Worknest.07D8D1D3.Up2Date
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\WorknestV2.ApiService.genruntimeconfig.cache
 C:\repos\New folder\worknest\WorknestV2.ApiService\obj\Debug\net10.0\ref\WorknestV2.ApiService.dll
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\appsettings.Development.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\appsettings.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ApiService.staticwebassets.runtime.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ApiService.staticwebassets.endpoints.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ApiService.deps.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ApiService.runtimeconfig.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ApiService.runtimeconfig.dev.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ApiService.dll
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ApiService.pdb

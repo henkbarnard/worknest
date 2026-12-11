@@ -39,6 +39,11 @@ public class Ticket
     public int ProjectId { get; set; }
 
     /// <summary>
+    /// Type of the ticket (Bug, Story, Task, ...); references TicketTypes
+    /// </summary>
+    public int TicketTypeId { get; set; }
+
+    /// <summary>
     /// User responsible/accountable for the ticket
     /// </summary>
     public string OwnerId { get; set; } = "";
@@ -123,6 +128,7 @@ public class Ticket
     // Navigation properties
     public Project? Project { get; set; }
     public Sprint? Sprint { get; set; }
+    public TicketType? TicketType { get; set; }
     public ApplicationUser? Owner { get; set; }
     public ApplicationUser? Assignee { get; set; }
     public ApplicationUser? Reporter { get; set; }

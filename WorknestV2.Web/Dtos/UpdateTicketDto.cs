@@ -18,5 +18,10 @@ public class UpdateTicketDto
     public string[] AcceptanceCriteria { get; set; }
     public string BusinessBenefit { get; set; }
     public DateTime? ReleaseDate { get; set; }
+
+    /// <summary>
+    /// Id of the item's type; null leaves it unchanged on update and means Task on create
+    /// </summary>
+    public int? TicketTypeId { get; set; }
     public byte[] RowVersion { get; set; }
 }

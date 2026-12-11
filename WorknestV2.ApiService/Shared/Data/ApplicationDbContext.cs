@@ -26,6 +26,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<TicketAuditLog> TicketAuditLogs => Set<TicketAuditLog>();
     public DbSet<TicketLink> TicketLinks => Set<TicketLink>();
     public DbSet<ProjectMember> ProjectMembers => Set<ProjectMember>();
+    public DbSet<TicketType> TicketTypes => Set<TicketType>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -40,6 +41,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         modelBuilder.ApplyConfiguration(new TicketAuditLogEntityConfiguration());
         modelBuilder.ApplyConfiguration(new TicketLinkEntityConfiguration());
         modelBuilder.ApplyConfiguration(new ProjectMemberEntityConfiguration());
+        modelBuilder.ApplyConfiguration(new TicketTypeEntityConfiguration());
 
         // Customize Identity tables if needed
         modelBuilder.Entity<ApplicationUser>().ToTable("AspNetUsers");

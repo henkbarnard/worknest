@@ -56,7 +56,10 @@
                         {
                             <div class="ticket-card">
                                 <div class="card-header">
-                                    <div><a href="@($"/tickets/{ticket.Id}")" class="ticket-key">@ticket.TicketKey</a></div>
+                                    <div class="card-key-row">
+                                        <TicketTypeIcon Type="@ticket.Type" />
+                                        <a href="@($"/tickets/{ticket.Id}")" class="ticket-key">@ticket.TicketKey</a>
+                                    </div>
                                     <a href="@($"/tickets/{ticket.Id}")">@ticket.Title</a>
                                 </div>
                                 <div class="card-body">
@@ -169,12 +172,12 @@
 
     private async Task DeleteTicket(int id)
     {
-        if (await JSRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this ticket?"))
+        if (await JSRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this backlog item?"))
         {
             var result = await TicketService.DeleteTicketAsync(id);
             if (!result.IsSuccess)
             {
-                errorMessage = $"Error deleting ticket: {result.Error}";
+                errorMessage = $"Error deleting backlog item: {result.Error}";
             }
 
             await LoadBoard();

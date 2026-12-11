@@ -6,6 +6,7 @@
 @inject ISprintService SprintService
 @inject IProjectService ProjectService
 @inject IUserService UserService
+@inject ITicketTypeService TicketTypeService
 @using WorknestV2.Web.Dtos
 @using WorknestV2.Web.Services
 
@@ -17,13 +18,13 @@
             {
                 <span class="ticket-key">@ticketKey</span>
             }
-            Edit Ticket
+            Edit Backlog Item
         </h1>
     }
     else
     {
-        <h1>Create Ticket</h1>
-        <p class="form-hint">The ticket ID (@(SelectedProjectCode ?? "CODE")-#) is assigned automatically from the project code when you save.</p>
+        <h1>Create Backlog Item</h1>
+        <p class="form-hint">The ID (@(SelectedProjectCode ?? "CODE")-#) is assigned automatically from the project code when you save.</p>
     }
 
     @if (isLoading)
@@ -39,15 +40,32 @@
             <DataAnnotationsValidator />
             <ValidationSummary />
 
-            <div class="form-group">
-                <label for="title">Title <span class="required">*</span></label>
-                <InputText id="title" class="form-control" @bind-Value="formModel.Title" placeholder="Ticket title" />
-                <ValidationMessage For="@(() => formModel.Title)" />
+            <div class="form-row form-row-type">
+                <div class="form-group">
+                    <label for="type">Type <span class="required">*</span></label>
+                    <div class="type-select">
+                        <TicketTypeIcon Type="@SelectedType" />
+                        <InputSelect id="type" class="form-control" @bind-Value="formModel.TicketTypeId">
+                            <option value="0">-- Select Type --</option>
+                            @foreach (var type in ticketTypes)
+                            {
+                                <option value="@type.Id">@type.Name</option>
+                            }
+                        </InputSelect>
+                    </div>
+                    <ValidationMessage For="@(() => formModel.TicketTypeId)" />
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Title <span class="required">*</span></label>
+                    <InputText id="title" class="form-control" @bind-Value="formModel.Title" placeholder="Backlog item title" />
+                    <ValidationMessage For="@(() => formModel.Title)" />
+                </div>
             </div>
 
             <div class="form-group">
                 <label for="description">Description</label>
-                <InputTextArea id="description" class="form-control" @bind-Value="formModel.Description" placeholder="Ticket description" rows="4" />
+                <InputTextArea id="description" class="form-control" @bind-Value="formModel.Description" placeholder="Backlog item description" rows="4" />
             </div>
 
             <div class="form-row">
@@ -196,9 +214,9 @@
 
             <div class="form-actions">
                 <button type="submit" class="btn-primary" disabled="@isSubmitting">
-                    @(isSubmitting ? "Saving..." : (Id == 0 ? "Create Ticket" : "Update Ticket"))
+                    @(isSubmitting ? "Saving..." : (Id == 0 ? "Create Backlog Item" : "Update Backlog Item"))
                 </button>
-                <a href="/tickets" class="btn-secondary">Cancel</a>
+                <a href="/backlog" class="btn-secondary">Cancel</a>
             </div>
         </EditForm>
     }
@@ -219,6 +237,7 @@
     private List<ProjectListItemDto> projects = new();
     private List<SprintListItemDto> sprints = new();
     private List<UserListItemDto> users = new();
+    private List<TicketTypeDto> ticketTypes = new();
     private bool isLoading = false;
     private bool isSubmitting = false;
     private string errorMessage = "";
@@ -236,6 +255,9 @@
     /// <summary>
     /// Code of the project picked in the form, used to preview the ticket ID on create.
     /// </summary>
+    private TicketTypeDto? SelectedType =>
+        ticketTypes.FirstOrDefault(t => t.Id == formModel.TicketTypeId);
+
     private string? SelectedProjectCode =>
         projects.FirstOrDefault(p => p.Id == formModel.ProjectId)?.Code;
 
@@ -246,6 +268,9 @@
         public string Title { get; set; } = "";
 
         public string Description { get; set; } = "";
+
+        [Range(1, int.MaxValue, ErrorMessage = "Type is required")]
+        public int TicketTypeId { get; set; }
 
         [Range(1, int.MaxValue, ErrorMessage = "Sprint is required")]
         public int SprintId { get; set; }
@@ -300,6 +325,16 @@
     /// </summary>
     private async Task LoadLookups()
     {
+        var typesResult = await TicketTypeService.ListTicketTypesAsync();
+        if (typesResult.IsSuccess)
+        {
+            ticketTypes = typesResult.Data?.ToList() ?? new();
+        }
+        else
+        {
+            errorMessage = $"Error loading types: {typesResult.Error}";
+        }
+
         var usersResult = await UserService.ListUsersAsync();
         if (usersResult.IsSuccess)
         {
@@ -343,13 +378,13 @@
             var result = await TicketService.GetTicketAsync(Id);
             if (!result.IsSuccess)
             {
-                errorMessage = $"Error loading ticket: {result.Error}";
+                errorMessage = $"Error loading backlog item: {result.Error}";
                 return;
             }
 
             if (result.Data is null)
             {
-                errorMessage = "Error loading ticket: The API returned no ticket data.";
+                errorMessage = "Error loading backlog item: The API returned no data.";
                 return;
             }
 
@@ -359,6 +394,7 @@
             {
                 Title = ticket.Title ?? "",
                 Description = ticket.Description ?? "",
+                TicketTypeId = ticket.TicketTypeId,
                 SprintId = ticket.SprintId,
                 ProjectId = ticket.ProjectId,
                 OwnerId = ticket.OwnerId ?? "",
@@ -376,7 +412,7 @@
         }
         catch (Exception ex)
         {
-            errorMessage = $"Error loading ticket: {ex.Message}";
+            errorMessage = $"Error loading backlog item: {ex.Message}";
         }
         finally
         {
@@ -409,12 +445,13 @@
                     StoryPoints = formModel.StoryPoints,
                     EnvironmentKey = NullIfEmpty(formModel.EnvironmentKey),
                     BusinessBenefit = NullIfEmpty(formModel.BusinessBenefit),
-                    ReleaseDate = formModel.ReleaseDate
+                    ReleaseDate = formModel.ReleaseDate,
+                    TicketTypeId = formModel.TicketTypeId
                 });
 
                 if (!result.IsSuccess)
                 {
-                    errorMessage = $"Error saving ticket: {result.Error}";
+                    errorMessage = $"Error saving backlog item: {result.Error}";
                     return;
                 }
             }
@@ -432,21 +469,22 @@
                     StoryPoints = formModel.StoryPoints,
                     EnvironmentKey = NullIfEmpty(formModel.EnvironmentKey),
                     BusinessBenefit = NullIfEmpty(formModel.BusinessBenefit),
-                    ReleaseDate = formModel.ReleaseDate
+                    ReleaseDate = formModel.ReleaseDate,
+                    TicketTypeId = formModel.TicketTypeId
                 });
 
                 if (!result.IsSuccess)
                 {
-                    errorMessage = $"Error saving ticket: {result.Error}";
+                    errorMessage = $"Error saving backlog item: {result.Error}";
                     return;
                 }
             }
 
-            Navigation.NavigateTo("/tickets");
+            Navigation.NavigateTo("/backlog");
         }
         catch (Exception ex)
         {
-            errorMessage = $"Error saving ticket: {ex.Message}";
+            errorMessage = $"Error saving backlog item: {ex.Message}";
         }
         finally
         {

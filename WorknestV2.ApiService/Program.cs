@@ -19,6 +19,7 @@ using WorknestV2.ApiService.Features.Tickets.Commands.UpdateTicket;
 using WorknestV2.ApiService.Features.Tickets.Queries.GetSprintBoard;
 using WorknestV2.ApiService.Features.Tickets.Queries.GetTicketById;
 using WorknestV2.ApiService.Features.Tickets.Queries.ListTickets;
+using WorknestV2.ApiService.Features.TicketTypes.Queries.ListTicketTypes;
 using WorknestV2.ApiService.Shared.Data;
 using WorknestV2.ApiService.Shared.Entities;
 
@@ -81,6 +82,7 @@ builder.Services.AddScoped<DeleteTicketHandler>();
 builder.Services.AddScoped<GetTicketByIdHandler>();
 builder.Services.AddScoped<ListTicketsHandler>();
 builder.Services.AddScoped<GetSprintBoardHandler>();
+builder.Services.AddScoped<ListTicketTypesHandler>();
 builder.Services.AddScoped<GetConfigurationHandler>();
 builder.Services.AddScoped<UpdateConfigurationHandler>();
 

@@ -20,6 +20,16 @@ public class TicketDto
     public string Description { get; set; }
     public int SprintId { get; set; }
     public int ProjectId { get; set; }
+
+    /// <summary>
+    /// Id of the item's type
+    /// </summary>
+    public int TicketTypeId { get; set; }
+
+    /// <summary>
+    /// Type of the item (name, icon and color)
+    /// </summary>
+    public TicketTypeDto? Type { get; set; }
     public string OwnerId { get; set; }
     public string OwnerDisplayName { get; set; }
     public string AssigneeId { get; set; }

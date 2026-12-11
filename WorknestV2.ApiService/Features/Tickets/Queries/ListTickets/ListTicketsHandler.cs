@@ -2,6 +2,7 @@ namespace WorknestV2.ApiService.Features.Tickets.Queries.ListTickets;
 
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Tickets.Dto;
+using WorknestV2.ApiService.Features.TicketTypes.Dto;
 using WorknestV2.ApiService.Shared.Data;
 using WorknestV2.ApiService.Shared.Results;
 
@@ -63,6 +64,7 @@ public class ListTicketsHandler
                 .Select(t => new TicketListItemDto(
                     Id: t.Id,
                     TicketKey: t.Project!.Code + "-" + t.Number,
+                    Type: new TicketTypeDto(t.TicketType!.Id, t.TicketType.Name, t.TicketType.Icon, t.TicketType.Color),
                     Title: t.Title,
                     StatusKey: t.StatusKey,
                     AssigneeDisplayName: t.Assignee != null ? t.Assignee.DisplayName : null,

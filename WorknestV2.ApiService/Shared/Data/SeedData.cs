@@ -20,6 +20,10 @@ public static class SeedData
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
         await dbContext.Database.EnsureCreatedAsync();
+
+        // Order matters: TicketKeySchemaUpgrade loads Ticket entities, which select the
+        // TicketTypeId column, so that column must exist before it runs.
+        await TicketTypeSchemaUpgrade.ApplyAsync(dbContext);
         await TicketKeySchemaUpgrade.ApplyAsync(dbContext);
 
         // Check if data already seeded
@@ -642,6 +646,20 @@ public static class SeedData
                 UpdatedAt = DateTime.UtcNow
             }
         };
+
+        // Give each sample ticket a type that fits its title
+        foreach (var ticket in tickets)
+        {
+            ticket.TicketTypeId = ticket.Title switch
+            {
+                var t when t.Contains("performance", StringComparison.OrdinalIgnoreCase) => TicketTypeSeed.ImprovementId,
+                var t when t.StartsWith("Fix", StringComparison.OrdinalIgnoreCase) => TicketTypeSeed.BugId,
+                var t when t.StartsWith("Add", StringComparison.OrdinalIgnoreCase) => TicketTypeSeed.NewFeatureId,
+                var t when t.StartsWith("Set up", StringComparison.OrdinalIgnoreCase) => TicketTypeSeed.TaskId,
+                var t when t.StartsWith("Design", StringComparison.OrdinalIgnoreCase) => TicketTypeSeed.TaskId,
+                _ => TicketTypeSeed.StoryId
+            };
+        }
 
         // Number tickets sequentially within each project (ECOM-1, ECOM-2, ...)
         foreach (var projectTickets in tickets.GroupBy(t => t.ProjectId))

@@ -65,6 +65,11 @@ public class TicketEntityConfiguration : IEntityTypeConfiguration<Ticket>
             .HasForeignKey(t => t.ProjectId)
             .OnDelete(DeleteBehavior.Cascade);
 
+        builder.HasOne(t => t.TicketType)
+            .WithMany(tt => tt.Tickets)
+            .HasForeignKey(t => t.TicketTypeId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         builder.HasOne(t => t.Owner)
             .WithMany(u => u.OwnedTickets)
             .HasForeignKey(t => t.OwnerId)
@@ -108,6 +113,7 @@ public class TicketEntityConfiguration : IEntityTypeConfiguration<Ticket>
         // Indexes
         builder.HasIndex(t => t.SprintId);
         builder.HasIndex(t => t.ProjectId);
+        builder.HasIndex(t => t.TicketTypeId);
         builder.HasIndex(t => t.OwnerId);
         builder.HasIndex(t => t.AssigneeId);
         builder.HasIndex(t => t.ReporterId);

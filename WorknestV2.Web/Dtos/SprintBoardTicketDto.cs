@@ -10,6 +10,11 @@ public class SprintBoardTicketDto
     /// Ticket identifier: project code and number, e.g. "ECOM-12"
     /// </summary>
     public string TicketKey { get; set; }
+
+    /// <summary>
+    /// Type of the item (name, icon and color)
+    /// </summary>
+    public TicketTypeDto? Type { get; set; }
     public string Title { get; set; }
     public string StatusKey { get; set; }
     public string AssigneeDisplayName { get; set; }

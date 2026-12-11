@@ -135,18 +135,40 @@ C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.AppHost\obj\Debug\net10.0\refint
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.AppHost\obj\Debug\net10.0\WorknestV2.AppHost.pdb
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.AppHost\obj\Debug\net10.0\WorknestV2.AppHost.genruntimeconfig.cache
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.AppHost\obj\Debug\net10.0\ref\WorknestV2.AppHost.dll
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.AppHost.exe
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.AppHost.deps.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.AppHost.runtimeconfig.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.AppHost.runtimeconfig.dev.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.AppHost.dll
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.AppHost.pdb
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\WorknestV2.AppHost.exe
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\WorknestV2.AppHost.deps.json
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\WorknestV2.AppHost.runtimeconfig.json
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\WorknestV2.AppHost.runtimeconfig.dev.json
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\WorknestV2.AppHost.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\WorknestV2.AppHost.pdb
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Aspire.Hosting.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Aspire.Hosting.AppHost.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Aspire.Hosting.Dotnet.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\HealthChecks.Uris.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Fractions.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Google.Protobuf.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Grpc.AspNetCore.Server.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Grpc.AspNetCore.Server.ClientFactory.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Grpc.Core.Api.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Grpc.Net.Client.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Grpc.Net.ClientFactory.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Grpc.Net.Common.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Hex1b.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\KubernetesClient.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\MessagePack.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\MessagePack.Annotations.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Microsoft.Extensions.AI.Abstractions.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Microsoft.NET.StringTools.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Microsoft.VisualStudio.Threading.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Microsoft.VisualStudio.Validation.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Microsoft.Win32.SystemEvents.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\ModelContextProtocol.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\ModelContextProtocol.Core.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Nerdbank.MessagePack.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Nerdbank.Streams.dll
@@ -154,31 +176,16 @@ C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Newtonsoft.Jso
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\OpenTelemetry.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\OpenTelemetry.Api.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\OpenTelemetry.Api.ProviderBuilderExtensions.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\OpenTelemetry.Exporter.OpenTelemetryProtocol.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\OpenTelemetry.Extensions.Hosting.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Polly.Core.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\PolyType.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\QRCoder.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Semver.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\StreamJsonRpc.dll
+C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\System.Drawing.Common.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\System.IO.Hashing.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\YamlDotNet.dll
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\WorknestV2.AppHost.exe
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\WorknestV2.AppHost.deps.json
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\WorknestV2.AppHost.runtimeconfig.json
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\WorknestV2.AppHost.runtimeconfig.dev.json
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Aspire.Hosting.AppHost.dll
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\HealthChecks.Uris.dll
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Grpc.AspNetCore.Server.ClientFactory.dll
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Grpc.Net.Client.dll
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Grpc.Net.ClientFactory.dll
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Hex1b.dll
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\MessagePack.dll
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\MessagePack.Annotations.dll
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Microsoft.NET.StringTools.dll
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\Microsoft.Win32.SystemEvents.dll
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\ModelContextProtocol.dll
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\OpenTelemetry.Exporter.OpenTelemetryProtocol.dll
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\QRCoder.dll
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\System.Drawing.Common.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\cs\Aspire.Hosting.resources.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\de\Aspire.Hosting.resources.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\es\Aspire.Hosting.resources.dll
@@ -271,5 +278,4 @@ C:\repos\New folder\worknest\WorknestV2.AppHost\obj\Debug\net10.0\WorknestV2.App
 C:\repos\New folder\worknest\WorknestV2.AppHost\obj\Debug\net10.0\refint\WorknestV2.AppHost.dll
 C:\repos\New folder\worknest\WorknestV2.AppHost\obj\Debug\net10.0\WorknestV2.AppHost.pdb
 C:\repos\New folder\worknest\WorknestV2.AppHost\obj\Debug\net10.0\WorknestV2.AppHost.genruntimeconfig.cache
-C:\repos\New folder\worknest\WorknestV2.AppHost\bin\Debug\net10.0\WorknestV2.AppHost.pdb
 C:\repos\New folder\worknest\WorknestV2.AppHost\obj\Debug\net10.0\ref\WorknestV2.AppHost.dll

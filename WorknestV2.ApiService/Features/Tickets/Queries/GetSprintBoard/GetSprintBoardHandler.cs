@@ -2,6 +2,7 @@ namespace WorknestV2.ApiService.Features.Tickets.Queries.GetSprintBoard;
 
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Tickets.Dto;
+using WorknestV2.ApiService.Features.TicketTypes.Dto;
 using WorknestV2.ApiService.Shared.Data;
 using WorknestV2.ApiService.Shared.Projects;
 using WorknestV2.ApiService.Shared.Results;
@@ -28,6 +29,8 @@ public class GetSprintBoardHandler
                 .Include(s => s.Project)
                 .Include(s => s.Tickets)
                 .ThenInclude(t => t.Assignee)
+                .Include(s => s.Tickets)
+                .ThenInclude(t => t.TicketType)
                 .FirstOrDefaultAsync(s => s.Id == request.SprintId && !s.DeletedAt.HasValue, cancellationToken);
 
             if (sprint == null)
@@ -54,6 +57,7 @@ public class GetSprintBoardHandler
                         .Select(t => new TicketBoardItemDto(
                             Id: t.Id,
                             TicketKey: TicketKey.Format(sprint.Project?.Code, t.Number),
+                            Type: TicketTypeMapper.ToDto(t.TicketType),
                             Title: t.Title,
                             AssigneeDisplayName: t.Assignee?.DisplayName,
                             StoryPoints: t.StoryPoints,

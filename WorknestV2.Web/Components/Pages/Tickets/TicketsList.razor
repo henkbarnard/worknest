@@ -1,3 +1,4 @@
+@page "/backlog"
 @page "/tickets"
 @rendermode InteractiveServer
 @inject NavigationManager Navigation
@@ -8,8 +9,8 @@
 
 <div class="tickets-container">
     <div class="tickets-header">
-        <h1>Tickets</h1>
-        <a href="/tickets/create" class="btn-primary"><span class="material-symbols-rounded" aria-hidden="true">add</span>New Ticket</a>
+        <h1>Backlog</h1>
+        <a href="/tickets/create" class="btn-primary"><span class="material-symbols-rounded" aria-hidden="true">add</span>New Backlog Item</a>
     </div>
 
     <div class="tickets-filters">
@@ -47,13 +48,13 @@
     {
         <div class="loading-spinner">
             <div class="spinner"></div>
-            <p>Loading tickets...</p>
+            <p>Loading backlog...</p>
         </div>
     }
     else if (tickets == null || tickets.Count == 0)
     {
         <div class="empty-state">
-            <p>No tickets found. <a href="/tickets/create">Create a new ticket</a></p>
+            <p>The backlog is empty. <a href="/tickets/create">Create a backlog item</a></p>
         </div>
     }
     else
@@ -74,6 +75,7 @@
             {
                 <div class="ticket-row">
                     <div class="ticket-id">
+                        <TicketTypeIcon Type="@ticket.Type" />
                         <a href="@($"/tickets/{ticket.Id}")" class="ticket-key">@ticket.TicketKey</a>
                     </div>
                     <div class="ticket-title">
@@ -151,12 +153,12 @@
             {
                 tickets = new List<TicketListItemDto>();
                 totalPages = 1;
-                errorMessage = $"Error loading tickets: {result.Error}";
+                errorMessage = $"Error loading the backlog: {result.Error}";
             }
         }
         catch (Exception ex)
         {
-            errorMessage = $"Error loading tickets: {ex.Message}";
+            errorMessage = $"Error loading the backlog: {ex.Message}";
         }
         finally
         {
@@ -190,12 +192,12 @@
 
     private async Task DeleteTicket(int id)
     {
-        if (await JSRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this ticket?"))
+        if (await JSRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this backlog item?"))
         {
             var result = await TicketService.DeleteTicketAsync(id);
             if (!result.IsSuccess)
             {
-                errorMessage = $"Error deleting ticket: {result.Error}";
+                errorMessage = $"Error deleting backlog item: {result.Error}";
             }
 
             await LoadTickets();

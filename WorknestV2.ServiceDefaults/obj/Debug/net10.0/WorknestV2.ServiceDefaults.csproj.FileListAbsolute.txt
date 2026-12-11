@@ -11,6 +11,18 @@ C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ServiceDefaults\obj\Debug\net10.
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ServiceDefaults\obj\Debug\net10.0\WorknestV2.ServiceDefaults.pdb
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ServiceDefaults\obj\Debug\net10.0\ref\WorknestV2.ServiceDefaults.dll
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.ServiceDefaults\obj\Debug\net10.0\Worknest.F4F2C288.Up2Date
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ServiceDefaults.deps.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ServiceDefaults.dll
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ServiceDefaults.pdb
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.ServiceDefaults.deps.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.ServiceDefaults.dll
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.ServiceDefaults.pdb
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\apibuild\WorknestV2.ServiceDefaults.deps.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\apibuild\WorknestV2.ServiceDefaults.dll
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\apibuild\WorknestV2.ServiceDefaults.pdb
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.ServiceDefaults.deps.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.ServiceDefaults.dll
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.ServiceDefaults.pdb
 C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\bin\Debug\net10.0\WorknestV2.ServiceDefaults.deps.json
 C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\bin\Debug\net10.0\WorknestV2.ServiceDefaults.dll
 C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\bin\Debug\net10.0\WorknestV2.ServiceDefaults.pdb
@@ -25,9 +37,3 @@ C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\refint
 C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\WorknestV2.ServiceDefaults.pdb
 C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\ref\WorknestV2.ServiceDefaults.dll
 C:\repos\New folder\worknest\WorknestV2.ServiceDefaults\obj\Debug\net10.0\Worknest.F4F2C288.Up2Date
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ServiceDefaults.deps.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ServiceDefaults.dll
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\api\WorknestV2.ServiceDefaults.pdb
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.ServiceDefaults.deps.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.ServiceDefaults.dll
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.ServiceDefaults.pdb

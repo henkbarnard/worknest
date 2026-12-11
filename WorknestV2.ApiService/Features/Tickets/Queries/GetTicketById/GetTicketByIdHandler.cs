@@ -3,6 +3,7 @@ namespace WorknestV2.ApiService.Features.Tickets.Queries.GetTicketById;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 using WorknestV2.ApiService.Features.Tickets.Dto;
+using WorknestV2.ApiService.Features.TicketTypes.Dto;
 using WorknestV2.ApiService.Shared.Data;
 using WorknestV2.ApiService.Shared.Projects;
 using WorknestV2.ApiService.Shared.Results;
@@ -27,6 +28,7 @@ public class GetTicketByIdHandler
         {
             var ticket = await _context.Tickets
                 .Include(t => t.Project)
+                .Include(t => t.TicketType)
                 .Include(t => t.Owner)
                 .Include(t => t.Assignee)
                 .Include(t => t.Reporter)
@@ -54,6 +56,8 @@ public class GetTicketByIdHandler
                 Description: ticket.Description,
                 SprintId: ticket.SprintId,
                 ProjectId: ticket.ProjectId,
+                TicketTypeId: ticket.TicketTypeId,
+                Type: TicketTypeMapper.ToDto(ticket.TicketType),
                 OwnerId: ticket.OwnerId,
                 OwnerDisplayName: ticket.Owner?.DisplayName,
                 AssigneeId: ticket.AssigneeId,

@@ -1,0 +1,31 @@
+@using WorknestV2.Web.Dtos
+
+@* Coloured icon for a backlog item type, optionally followed by the type name. *@
+@if (Type != null)
+{
+    <span class="type-indicator" title="@Type.Name">
+        <span class="material-symbols-rounded type-icon type-color-@Type.Color" aria-hidden="true">@Type.Icon</span>
+        @if (ShowName)
+        {
+            <span class="type-name">@Type.Name</span>
+        }
+        else
+        {
+            <span class="visually-hidden">@Type.Name</span>
+        }
+    </span>
+}
+
+@code {
+    /// <summary>
+    /// The type to show; nothing is rendered when null.
+    /// </summary>
+    [Parameter]
+    public TicketTypeDto? Type { get; set; }
+
+    /// <summary>
+    /// When true, the type name is shown next to the icon.
+    /// </summary>
+    [Parameter]
+    public bool ShowName { get; set; }
+}

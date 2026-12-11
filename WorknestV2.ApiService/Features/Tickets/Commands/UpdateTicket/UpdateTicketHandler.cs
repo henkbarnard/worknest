@@ -3,6 +3,7 @@ namespace WorknestV2.ApiService.Features.Tickets.Commands.UpdateTicket;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 using WorknestV2.ApiService.Features.Tickets.Dto;
+using WorknestV2.ApiService.Features.TicketTypes.Dto;
 using WorknestV2.ApiService.Shared.Data;
 using WorknestV2.ApiService.Shared.Projects;
 using WorknestV2.ApiService.Shared.Results;
@@ -27,6 +28,7 @@ public class UpdateTicketHandler
         {
             var ticket = await _context.Tickets
                 .Include(t => t.Project)
+                .Include(t => t.TicketType)
                 .FirstOrDefaultAsync(t => t.Id == request.Id && !t.DeletedAt.HasValue, cancellationToken);
 
             if (ticket == null)
@@ -39,6 +41,19 @@ public class UpdateTicketHandler
             {
                 _logger.LogWarning("Concurrency conflict for ticket {TicketId}", request.Id);
                 return Result<TicketDto>.Failure("This ticket has been modified by another user. Please refresh and try again.");
+            }
+
+            if (request.TicketTypeId.HasValue && request.TicketTypeId.Value != ticket.TicketTypeId)
+            {
+                var ticketType = await _context.TicketTypes.FindAsync(new object[] { request.TicketTypeId.Value }, cancellationToken);
+                if (ticketType == null)
+                {
+                    _logger.LogWarning("Ticket type {TicketTypeId} not found", request.TicketTypeId.Value);
+                    return Result<TicketDto>.Failure("Ticket type not found");
+                }
+
+                ticket.TicketTypeId = ticketType.Id;
+                ticket.TicketType = ticketType;
             }
 
             if (!string.IsNullOrEmpty(request.Title))
@@ -106,6 +121,8 @@ public class UpdateTicketHandler
             Description: ticket.Description,
             SprintId: ticket.SprintId,
             ProjectId: ticket.ProjectId,
+            TicketTypeId: ticket.TicketTypeId,
+            Type: TicketTypeMapper.ToDto(ticket.TicketType),
             OwnerId: ticket.OwnerId,
             OwnerDisplayName: null,
             AssigneeId: ticket.AssigneeId,

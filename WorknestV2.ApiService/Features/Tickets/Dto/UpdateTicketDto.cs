@@ -1,7 +1,7 @@
 namespace WorknestV2.ApiService.Features.Tickets.Dto;
 
 /// <summary>
-/// DTO for updating an existing Ticket
+/// DTO for updating an existing Ticket. Null fields (including TicketTypeId) are left unchanged.
 /// </summary>
 public record UpdateTicketDto(
     int Id,
@@ -17,5 +17,6 @@ public record UpdateTicketDto(
     string[]? AcceptanceCriteria = null,
     string? BusinessBenefit = null,
     DateTime? ReleaseDate = null,
-    byte[]? RowVersion = null
+    byte[]? RowVersion = null,
+    int? TicketTypeId = null
 );

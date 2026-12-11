@@ -3,6 +3,7 @@ namespace WorknestV2.ApiService.Features.Tickets.Commands.CreateTicket;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 using WorknestV2.ApiService.Features.Tickets.Dto;
+using WorknestV2.ApiService.Features.TicketTypes.Dto;
 using WorknestV2.ApiService.Shared.Data;
 using WorknestV2.ApiService.Shared.Entities;
 using WorknestV2.ApiService.Shared.Projects;
@@ -45,12 +46,22 @@ public class CreateTicketHandler
                 return Result<TicketDto>.Failure("Owner or Reporter not found");
             }
 
+            var ticketTypeId = request.TicketTypeId ?? TicketTypeSeed.TaskId;
+            var ticketType = await _context.TicketTypes.FindAsync(new object[] { ticketTypeId }, cancellationToken);
+            if (ticketType == null)
+            {
+                _logger.LogWarning("Ticket type {TicketTypeId} not found", ticketTypeId);
+                return Result<TicketDto>.Failure("Ticket type not found");
+            }
+
             var ticket = new Ticket
             {
                 Title = request.Title,
                 Description = request.Description,
                 SprintId = request.SprintId,
                 ProjectId = sprint.ProjectId,
+                TicketTypeId = ticketType.Id,
+                TicketType = ticketType,
                 OwnerId = request.OwnerId,
                 AssigneeId = request.AssigneeId,
                 ReporterId = request.ReporterId,
@@ -130,6 +141,8 @@ public class CreateTicketHandler
             Description: ticket.Description,
             SprintId: ticket.SprintId,
             ProjectId: ticket.ProjectId,
+            TicketTypeId: ticket.TicketTypeId,
+            Type: TicketTypeMapper.ToDto(ticket.TicketType),
             OwnerId: ticket.OwnerId,
             OwnerDisplayName: null,
             AssigneeId: ticket.AssigneeId,

@@ -122,6 +122,25 @@ C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\compressed
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\compressed\ijcosqq7ao-{0}-s31r15oce1-s31r15oce1.gz
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\WorknestV2.Web.sourcelink.json
 C:\Users\hrb\source\repos\WorkNestV2\WorknestV2.Web\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\appsettings.Development.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\appsettings.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.staticwebassets.runtime.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.staticwebassets.endpoints.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.deps.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.runtimeconfig.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.runtimeconfig.dev.json
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.dll
+C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.pdb
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\appsettings.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\appsettings.Development.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.Web.staticwebassets.runtime.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.Web.staticwebassets.endpoints.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.Web.exe
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.Web.deps.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.Web.runtimeconfig.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.Web.runtimeconfig.dev.json
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.Web.dll
+C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.Web.pdb
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\appsettings.Development.json
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\appsettings.json
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.staticwebassets.runtime.json
@@ -178,7 +197,9 @@ C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\jsmodules\jsmodule
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\scopedcss\scopedcss.cache
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\scopedcss\bundle\WorknestV2.Web.styles.css
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\gluiohp6nn-{0}-tchfgznwy8-tchfgznwy8.gz
-C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\ijcosqq7ao-{0}-z643qgt6rp-z643qgt6rp.gz
+C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\ijcosqq7ao-{0}-1i1d2fgbvn-1i1d2fgbvn.gz
+C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\em0buurdb7-{0}-47247j4phc-47247j4phc.gz
+C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\lawgea7qlb-{0}-91wcyf8inj-91wcyf8inj.gz
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\dos72iny9p-{0}-v1vy2to33n-v1vy2to33n.gz
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\q8y10hw4m7-{0}-ysew0n4kjn-ysew0n4kjn.gz
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\85apulo4id-{0}-whefm3rrpu-whefm3rrpu.gz
@@ -194,14 +215,3 @@ C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\refint\WorknestV2.
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\WorknestV2.Web.pdb
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\WorknestV2.Web.genruntimeconfig.cache
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\ref\WorknestV2.Web.dll
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\appsettings.Development.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\appsettings.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.staticwebassets.runtime.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.staticwebassets.endpoints.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.deps.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.runtimeconfig.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.runtimeconfig.dev.json
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.dll
-C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.pdb
-C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\lawgea7qlb-{0}-91wcyf8inj-91wcyf8inj.gz
-C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\em0buurdb7-{0}-rf6hxu7rn8-rf6hxu7rn8.gz
