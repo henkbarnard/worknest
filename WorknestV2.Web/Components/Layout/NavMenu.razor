@@ -1,44 +1,22 @@
-﻿<script type="module" src="@Assets["Components/Layout/NavMenu.razor.js"]"></script>
+﻿<input type="checkbox" id="app-nav-toggle" class="app-nav-toggle" aria-label="Toggle navigation menu" />
+<label for="app-nav-toggle" class="icon-button app-nav-toggle-button" title="Menu">
+    <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+</label>
 
-<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">WorknestV2</a>
-    </div>
-</div>
-
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
-
-<div id="nav-scrollable" class="nav-scrollable">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
-        <hr class="nav-divider" />
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="tickets">
-                <span class="bi bi-card-checklist" aria-hidden="true"></span> Tickets
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="sprint-board">
-                <span class="bi bi-kanban" aria-hidden="true"></span> Sprint Board
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="sprints">
-                <span class="bi bi-collection" aria-hidden="true"></span> Sprints
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="projects">
-                <span class="bi bi-folder" aria-hidden="true"></span> Projects
-            </NavLink>
-        </div>
-    </nav>
-</div>
+<nav class="app-nav">
+    <NavLink class="app-nav-link" href="" Match="NavLinkMatch.All">
+        <span class="material-symbols-rounded" aria-hidden="true">home</span> Home
+    </NavLink>
+    <NavLink class="app-nav-link" href="tickets">
+        <span class="material-symbols-rounded" aria-hidden="true">confirmation_number</span> Tickets
+    </NavLink>
+    <NavLink class="app-nav-link" href="sprint-board">
+        <span class="material-symbols-rounded" aria-hidden="true">view_kanban</span> Sprint Board
+    </NavLink>
+    <NavLink class="app-nav-link" href="sprints">
+        <span class="material-symbols-rounded" aria-hidden="true">event_repeat</span> Sprints
+    </NavLink>
+    <NavLink class="app-nav-link" href="projects">
+        <span class="material-symbols-rounded" aria-hidden="true">folder</span> Projects
+    </NavLink>
+</nav>

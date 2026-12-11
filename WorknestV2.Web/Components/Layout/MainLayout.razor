@@ -1,18 +1,21 @@
 ﻿@inherits LayoutComponentBase
 
-<div class="page">
-    <div class="sidebar">
+<div class="app-shell">
+    <header class="app-bar">
+        <a class="app-brand" href="">
+            <span class="material-symbols-rounded app-brand-icon" aria-hidden="true">hive</span>
+            <span>WorkNest</span>
+        </a>
+
         <NavMenu />
-    </div>
 
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>
+        <button type="button" class="icon-button theme-toggle" data-theme-toggle title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+            <span class="material-symbols-rounded" aria-hidden="true" data-theme-icon>dark_mode</span>
+        </button>
+    </header>
 
-        <article class="content px-4">
-            @Body
-        </article>
+    <main class="app-content">
+        @Body
     </main>
 </div>
 

@@ -26,9 +26,9 @@
         <div class="ticket-detail-header">
             <h1>@ticket.Title</h1>
             <div class="detail-actions">
-                <a href="@($"/tickets/{ticket.Id}/edit")" class="btn-primary">Edit</a>
-                <button class="btn-danger" @onclick="DeleteAndGoBack">Delete</button>
-                <a href="/tickets" class="btn-secondary">Back</a>
+                <a href="@($"/tickets/{ticket.Id}/edit")" class="btn-primary"><span class="material-symbols-rounded" aria-hidden="true">edit</span>Edit</a>
+                <button class="btn-danger" @onclick="DeleteAndGoBack"><span class="material-symbols-rounded" aria-hidden="true">delete</span>Delete</button>
+                <a href="/tickets" class="btn-secondary"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>Back</a>
             </div>
         </div>
 
