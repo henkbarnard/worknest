@@ -1,8 +1,10 @@
 namespace WorknestV2.ApiService.Features.Projects.Commands.CreateProject;
 
+using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Projects.Dto;
 using WorknestV2.ApiService.Shared.Data;
 using WorknestV2.ApiService.Shared.Entities;
+using WorknestV2.ApiService.Shared.Projects;
 using WorknestV2.ApiService.Shared.Results;
 
 /// <summary>
@@ -23,9 +25,31 @@ public class CreateProjectHandler
     {
         try
         {
+            string code;
+            if (string.IsNullOrWhiteSpace(request.Code))
+            {
+                var takenCodes = await _context.Projects
+                    .Select(p => p.Code)
+                    .ToListAsync(cancellationToken);
+                code = ProjectCode.MakeUnique(
+                    ProjectCode.FromName(request.Name),
+                    takenCodes.ToHashSet(StringComparer.OrdinalIgnoreCase));
+            }
+            else
+            {
+                code = ProjectCode.Normalize(request.Code);
+                if (!ProjectCode.IsValid(code))
+                    return Result<ProjectDto>.Failure(ProjectCode.FormatError);
+
+                // Codes stay reserved by archived projects too, so their ticket identifiers stay unambiguous.
+                if (await _context.Projects.AnyAsync(p => p.Code == code, cancellationToken))
+                    return Result<ProjectDto>.Failure($"Project code '{code}' is already in use");
+            }
+
             var project = new Project
             {
                 Name = request.Name,
+                Code = code,
                 Description = request.Description,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
@@ -50,6 +74,7 @@ public class CreateProjectHandler
         return new ProjectDto(
             Id: project.Id,
             Name: project.Name,
+            Code: project.Code,
             Description: project.Description,
             OwnerDisplayName: "System",
             SprintCount: 0,

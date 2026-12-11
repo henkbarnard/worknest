@@ -24,7 +24,7 @@
     else
     {
         <div class="ticket-detail-header">
-            <h1>@ticket.Title</h1>
+            <h1><span class="ticket-key">@ticket.TicketKey</span>@ticket.Title</h1>
             <div class="detail-actions">
                 <a href="@($"/tickets/{ticket.Id}/edit")" class="btn-primary"><span class="material-symbols-rounded" aria-hidden="true">edit</span>Edit</a>
                 <button class="btn-danger" @onclick="DeleteAndGoBack"><span class="material-symbols-rounded" aria-hidden="true">delete</span>Delete</button>
@@ -35,8 +35,8 @@
         <div class="ticket-detail-content">
             <div class="detail-section">
                 <div class="detail-row">
-                    <div class="detail-label">ID:</div>
-                    <div class="detail-value">@ticket.Id</div>
+                    <div class="detail-label">Ticket ID:</div>
+                    <div class="detail-value"><span class="ticket-key">@ticket.TicketKey</span></div>
                 </div>
 
                 <div class="detail-row">

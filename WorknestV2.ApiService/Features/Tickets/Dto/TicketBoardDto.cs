@@ -21,8 +21,10 @@ public record TicketLaneDto(
 /// <summary>
 /// Ticket card for board display
 /// </summary>
+/// <param name="TicketKey">Ticket identifier: project code and number, e.g. "ECOM-12"</param>
 public record TicketBoardItemDto(
     int Id,
+    string TicketKey,
     string Title,
     string? AssigneeDisplayName,
     int? StoryPoints,

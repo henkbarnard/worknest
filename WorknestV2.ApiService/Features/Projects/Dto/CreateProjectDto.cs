@@ -1,10 +1,11 @@
 namespace WorknestV2.ApiService.Features.Projects.Dto;
 
 /// <summary>
-/// DTO for creating a new Project
+/// DTO for creating a new Project. Code is optional; one is generated from the name when omitted.
 /// </summary>
 public record CreateProjectDto(
     string Name,
+    string? Code,
     string? Description,
     string[] StoryPointScale = default!,
     string[] Statuses = default!,
@@ -15,6 +16,7 @@ public record CreateProjectDto(
 {
     public CreateProjectDto() : this(
         Name: "",
+        Code: null,
         Description: null,
         StoryPointScale: ["1", "2", "3", "5", "8"],
         Statuses: ["To Do", "In Progress", "In Review", "Done"],

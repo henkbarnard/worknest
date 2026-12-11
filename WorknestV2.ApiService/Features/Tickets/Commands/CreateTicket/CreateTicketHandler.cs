@@ -5,6 +5,7 @@ using System.Text.Json;
 using WorknestV2.ApiService.Features.Tickets.Dto;
 using WorknestV2.ApiService.Shared.Data;
 using WorknestV2.ApiService.Shared.Entities;
+using WorknestV2.ApiService.Shared.Projects;
 using WorknestV2.ApiService.Shared.Results;
 
 /// <summary>
@@ -69,11 +70,29 @@ public class CreateTicketHandler
             };
 
             _context.Tickets.Add(ticket);
-            await _context.SaveChangesAsync(cancellationToken);
 
-            _logger.LogInformation("Ticket {TicketId} created successfully", ticket.Id);
+            // Take the next number in the project. The unique (ProjectId, Number) index rejects a
+            // number another request claimed at the same time; then pick the next one and retry.
+            const int maxAttempts = 3;
+            for (var attempt = 1; ; attempt++)
+            {
+                ticket.Number = await GetNextTicketNumber(sprint.ProjectId, cancellationToken);
+                try
+                {
+                    await _context.SaveChangesAsync(cancellationToken);
+                    break;
+                }
+                catch (DbUpdateException ex) when (attempt < maxAttempts)
+                {
+                    _logger.LogWarning(ex, "Ticket number {Number} in project {ProjectId} was taken, retrying",
+                        ticket.Number, sprint.ProjectId);
+                }
+            }
 
-            return Result<TicketDto>.Success(await MapToDto(ticket, cancellationToken));
+            var ticketKey = TicketKey.Format(sprint.Project?.Code, ticket.Number);
+            _logger.LogInformation("Ticket {TicketId} ({TicketKey}) created successfully", ticket.Id, ticketKey);
+
+            return Result<TicketDto>.Success(await MapToDto(ticket, ticketKey, cancellationToken));
         }
         catch (Exception ex)
         {
@@ -82,7 +101,19 @@ public class CreateTicketHandler
         }
     }
 
-    private async Task<TicketDto> MapToDto(Ticket ticket, CancellationToken cancellationToken)
+    /// <summary>
+    /// Returns one more than the highest ticket number used in the project, archived tickets included,
+    /// so numbers are never reused.
+    /// </summary>
+    private async Task<int> GetNextTicketNumber(int projectId, CancellationToken cancellationToken)
+    {
+        var highest = await _context.Tickets
+            .Where(t => t.ProjectId == projectId)
+            .MaxAsync(t => (int?)t.Number, cancellationToken);
+        return (highest ?? 0) + 1;
+    }
+
+    private async Task<TicketDto> MapToDto(Ticket ticket, string ticketKey, CancellationToken cancellationToken)
     {
         var commentCount = await _context.TicketComments
             .CountAsync(c => c.TicketId == ticket.Id && !c.DeletedAt.HasValue, cancellationToken);
@@ -93,6 +124,8 @@ public class CreateTicketHandler
 
         return new TicketDto(
             Id: ticket.Id,
+            Number: ticket.Number,
+            TicketKey: ticketKey,
             Title: ticket.Title,
             Description: ticket.Description,
             SprintId: ticket.SprintId,

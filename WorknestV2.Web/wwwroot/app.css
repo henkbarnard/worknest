@@ -753,7 +753,7 @@ textarea.form-control {
 }
 
 .ticket-row {
-    grid-template-columns: 2fr 1fr 1fr 0.5fr 1fr;
+    grid-template-columns: 0.75fr 2fr 1fr 1fr 0.5fr 1fr;
 }
 
 .sprint-row {
@@ -807,6 +807,55 @@ textarea.form-control {
     display: flex;
     gap: 0.25rem;
     margin-left: -0.75rem;
+}
+
+/* ---------- Ticket identifiers & project codes ---------- */
+.ticket-key,
+.project-code {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 0.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+a.ticket-key:hover {
+    background-color: var(--md-primary);
+    color: var(--md-on-primary);
+    text-decoration: none;
+}
+
+.ticket-detail-header .ticket-key,
+.ticket-form-container h1 .ticket-key {
+    height: 28px;
+    margin-right: 0.5rem;
+    font-size: 0.9375rem;
+}
+
+.ticket-card .card-header .ticket-key {
+    margin-bottom: 0.375rem;
+}
+
+.project-card .card-header .project-code {
+    margin-bottom: 0.375rem;
+}
+
+.form-hint {
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--md-on-surface-variant);
+}
+
+.input-uppercase {
+    text-transform: uppercase;
 }
 
 /* ---------- Project cards ---------- */

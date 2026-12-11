@@ -7,6 +7,10 @@ public class ProjectDto
 {
     public int Id { get; set; }
     public string Name { get; set; }
+    /// <summary>
+    /// Project code, the prefix of the project's ticket identifiers (e.g. "ECOM")
+    /// </summary>
+    public string Code { get; set; }
     public string Description { get; set; }
     public string OwnerDisplayName { get; set; }
     public int SprintCount { get; set; }

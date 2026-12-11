@@ -61,6 +61,7 @@
         <div class="tickets-list">
             <div class="tickets-table-header">
                 <div class="ticket-row">
+                    <div class="ticket-id">ID</div>
                     <div class="ticket-title">Title</div>
                     <div class="ticket-assignee">Assignee</div>
                     <div class="ticket-status">Status</div>
@@ -72,6 +73,9 @@
             @foreach (var ticket in tickets)
             {
                 <div class="ticket-row">
+                    <div class="ticket-id">
+                        <a href="@($"/tickets/{ticket.Id}")" class="ticket-key">@ticket.TicketKey</a>
+                    </div>
                     <div class="ticket-title">
                         <a href="@($"/tickets/{ticket.Id}")">@ticket.Title</a>
                     </div>

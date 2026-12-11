@@ -30,6 +30,19 @@
             </div>
 
             <div class="form-group">
+                <label for="code">Project Code <span class="required">*</span></label>
+                <InputText id="code" class="form-control input-uppercase" @bind-Value="formModel.Code" placeholder="e.g. ECOM" maxlength="10" />
+                <ValidationMessage For="@(() => formModel.Code)" />
+                <div class="form-hint">
+                    Used to build ticket IDs, e.g. <span class="ticket-key">@(string.IsNullOrWhiteSpace(formModel.Code) ? "CODE" : formModel.Code.Trim().ToUpperInvariant())-1</span>.
+                    @if (Id != 0)
+                    {
+                        <text> Changing it renames the IDs of all existing tickets in this project.</text>
+                    }
+                </div>
+            </div>
+
+            <div class="form-group">
                 <label for="description">Description</label>
                 <InputTextArea id="description" class="form-control" @bind-Value="formModel.Description" placeholder="Project description" rows="4" />
             </div>
@@ -81,6 +94,14 @@
         [StringLength(255, MinimumLength = 1, ErrorMessage = "Name must be between 1 and 255 characters")]
         public string Name { get; set; } = "";
 
+        /// <summary>
+        /// Prefix of the project's ticket IDs. Lower-case input is accepted and upper-cased on save.
+        /// </summary>
+        [Required(ErrorMessage = "Project code is required")]
+        [RegularExpression("^\\s*[A-Za-z][A-Za-z0-9]{1,9}\\s*$",
+            ErrorMessage = "Project code must be 2-10 characters, letters and digits only, and start with a letter")]
+        public string Code { get; set; } = "";
+
         public string Description { get; set; } = "";
 
         /// <summary>
@@ -129,6 +150,7 @@
             formModel = new ProjectFormModel
             {
                 Name = result.Data.Name ?? "",
+                Code = result.Data.Code ?? "",
                 Description = result.Data.Description ?? ""
             };
         }
@@ -160,6 +182,7 @@
                 var result = await ProjectService.CreateProjectAsync(new CreateProjectDto
                 {
                     Name = formModel.Name,
+                    Code = formModel.Code.Trim().ToUpperInvariant(),
                     Description = formModel.Description,
                     OwnerId = formModel.OwnerId
                 });
@@ -175,6 +198,7 @@
                 var result = await ProjectService.UpdateProjectAsync(Id, new UpdateProjectDto
                 {
                     Name = formModel.Name,
+                    Code = formModel.Code.Trim().ToUpperInvariant(),
                     Description = formModel.Description
                 });
 

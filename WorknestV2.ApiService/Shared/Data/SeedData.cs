@@ -20,6 +20,7 @@ public static class SeedData
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
         await dbContext.Database.EnsureCreatedAsync();
+        await TicketKeySchemaUpgrade.ApplyAsync(dbContext);
 
         // Check if data already seeded
         if (dbContext.Projects.Any())
@@ -82,6 +83,7 @@ public static class SeedData
             new Project
             {
                 Name = "E-Commerce Platform",
+                Code = "ECOM",
                 Description = "Complete redesign of the online retail platform with modern UI/UX, payment integration, and mobile responsiveness",
                 OwnerId = "user-1",
                 CreatedAt = DateTime.UtcNow,
@@ -90,6 +92,7 @@ public static class SeedData
             new Project
             {
                 Name = "CRM System",
+                Code = "CRM",
                 Description = "Customer relationship management system for sales and support teams with pipeline management and reporting",
                 OwnerId = "user-2",
                 CreatedAt = DateTime.UtcNow,
@@ -98,6 +101,7 @@ public static class SeedData
             new Project
             {
                 Name = "Analytics Dashboard",
+                Code = "ANLY",
                 Description = "Real-time analytics and business intelligence platform with interactive visualizations and custom reports",
                 OwnerId = "user-3",
                 CreatedAt = DateTime.UtcNow,
@@ -638,6 +642,16 @@ public static class SeedData
                 UpdatedAt = DateTime.UtcNow
             }
         };
+
+        // Number tickets sequentially within each project (ECOM-1, ECOM-2, ...)
+        foreach (var projectTickets in tickets.GroupBy(t => t.ProjectId))
+        {
+            var number = 1;
+            foreach (var ticket in projectTickets.OrderBy(t => t.CreatedAt))
+            {
+                ticket.Number = number++;
+            }
+        }
 
         dbContext.Tickets.AddRange(tickets);
         await dbContext.SaveChangesAsync();

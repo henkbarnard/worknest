@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 using WorknestV2.ApiService.Features.Tickets.Dto;
 using WorknestV2.ApiService.Shared.Data;
+using WorknestV2.ApiService.Shared.Projects;
 using WorknestV2.ApiService.Shared.Results;
 
 /// <summary>
@@ -25,6 +26,7 @@ public class UpdateTicketHandler
         try
         {
             var ticket = await _context.Tickets
+                .Include(t => t.Project)
                 .FirstOrDefaultAsync(t => t.Id == request.Id && !t.DeletedAt.HasValue, cancellationToken);
 
             if (ticket == null)
@@ -98,6 +100,8 @@ public class UpdateTicketHandler
 
         return new TicketDto(
             Id: ticket.Id,
+            Number: ticket.Number,
+            TicketKey: TicketKey.Format(ticket.Project?.Code, ticket.Number),
             Title: ticket.Title,
             Description: ticket.Description,
             SprintId: ticket.SprintId,

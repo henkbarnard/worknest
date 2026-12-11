@@ -13,6 +13,12 @@ public class Ticket
     public int Id { get; set; }
 
     /// <summary>
+    /// Sequential number of the ticket within its project, starting at 1.
+    /// Combined with the project code it forms the ticket identifier (e.g. "ECOM-12").
+    /// </summary>
+    public int Number { get; set; }
+
+    /// <summary>
     /// Brief title/summary of the ticket
     /// </summary>
     public string Title { get; set; } = "";

@@ -3,8 +3,12 @@ namespace WorknestV2.ApiService.Features.Tickets.Dto;
 /// <summary>
 /// DTO for returning full Ticket details
 /// </summary>
+/// <param name="Number">Sequential number of the ticket within its project</param>
+/// <param name="TicketKey">Ticket identifier: project code and number, e.g. "ECOM-12"</param>
 public record TicketDto(
     int Id,
+    int Number,
+    string TicketKey,
     string Title,
     string? Description,
     int SprintId,

@@ -10,7 +10,21 @@
 @using WorknestV2.Web.Services
 
 <div class="ticket-form-container">
-    <h1>@(Id == 0 ? "Create Ticket" : "Edit Ticket")</h1>
+    @if (isEdit)
+    {
+        <h1>
+            @if (!string.IsNullOrEmpty(ticketKey))
+            {
+                <span class="ticket-key">@ticketKey</span>
+            }
+            Edit Ticket
+        </h1>
+    }
+    else
+    {
+        <h1>Create Ticket</h1>
+        <p class="form-hint">The ticket ID (@(SelectedProjectCode ?? "CODE")-#) is assigned automatically from the project code when you save.</p>
+    }
 
     @if (isLoading)
     {
@@ -214,6 +228,17 @@
     /// </summary>
     private bool isEdit => Id != 0;
 
+    /// <summary>
+    /// Identifier of the ticket being edited (e.g. "ECOM-12"); empty when creating.
+    /// </summary>
+    private string ticketKey = "";
+
+    /// <summary>
+    /// Code of the project picked in the form, used to preview the ticket ID on create.
+    /// </summary>
+    private string? SelectedProjectCode =>
+        projects.FirstOrDefault(p => p.Id == formModel.ProjectId)?.Code;
+
     public class TicketFormModel
     {
         [Required(ErrorMessage = "Title is required")]
@@ -266,6 +291,7 @@
         else
         {
             formModel = new TicketFormModel();
+            ticketKey = "";
         }
     }
 
@@ -328,6 +354,7 @@
             }
 
             var ticket = result.Data;
+            ticketKey = ticket.TicketKey ?? "";
             formModel = new TicketFormModel
             {
                 Title = ticket.Title ?? "",

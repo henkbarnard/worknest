@@ -114,5 +114,6 @@ public class TicketEntityConfiguration : IEntityTypeConfiguration<Ticket>
         builder.HasIndex(t => t.StatusKey);
         builder.HasIndex(t => t.DeletedAt);
         builder.HasIndex(t => new { t.ProjectId, t.StatusKey });
+        builder.HasIndex(t => new { t.ProjectId, t.Number }).IsUnique();
     }
 }

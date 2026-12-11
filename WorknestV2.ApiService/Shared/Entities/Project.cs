@@ -18,6 +18,12 @@ public class Project
     public string Name { get; set; } = "";
 
     /// <summary>
+    /// Short, unique, upper-case project code (e.g. "ECOM"). Used as the prefix of
+    /// ticket identifiers such as "ECOM-12".
+    /// </summary>
+    public string Code { get; set; } = "";
+
+    /// <summary>
     /// Detailed project description
     /// </summary>
     public string? Description { get; set; }

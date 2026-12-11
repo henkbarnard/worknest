@@ -203,5 +203,5 @@ C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV
 C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.runtimeconfig.dev.json
 C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.dll
 C:\Users\barna\AppData\Local\Temp\claude\s\082733612838\scratchpad\web\WorknestV2.Web.pdb
-C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\em0buurdb7-{0}-218zyykfy3-218zyykfy3.gz
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\lawgea7qlb-{0}-91wcyf8inj-91wcyf8inj.gz
+C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\em0buurdb7-{0}-rf6hxu7rn8-rf6hxu7rn8.gz

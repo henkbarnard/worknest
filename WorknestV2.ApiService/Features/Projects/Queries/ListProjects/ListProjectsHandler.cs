@@ -40,6 +40,7 @@ public class ListProjectsHandler
                 .Select(p => new ProjectDto(
                     Id: p.Id,
                     Name: p.Name,
+                    Code: p.Code,
                     Description: p.Description,
                     OwnerDisplayName: "System",
                     SprintCount: 0,

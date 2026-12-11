@@ -3,6 +3,7 @@ namespace WorknestV2.ApiService.Features.Projects.Commands.UpdateProject;
 using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Projects.Dto;
 using WorknestV2.ApiService.Shared.Data;
+using WorknestV2.ApiService.Shared.Projects;
 using WorknestV2.ApiService.Shared.Results;
 
 /// <summary>
@@ -37,6 +38,18 @@ public class UpdateProjectHandler
             if (request.Description != null)
                 project.Description = request.Description;
 
+            if (!string.IsNullOrWhiteSpace(request.Code))
+            {
+                var code = ProjectCode.Normalize(request.Code);
+                if (!ProjectCode.IsValid(code))
+                    return Result<ProjectDto>.Failure(ProjectCode.FormatError);
+
+                if (await _context.Projects.AnyAsync(p => p.Code == code && p.Id != project.Id, cancellationToken))
+                    return Result<ProjectDto>.Failure($"Project code '{code}' is already in use");
+
+                project.Code = code;
+            }
+
             project.UpdatedAt = DateTime.UtcNow;
 
             await _context.SaveChangesAsync(cancellationToken);
@@ -57,6 +70,7 @@ public class UpdateProjectHandler
         return new ProjectDto(
             Id: project.Id,
             Name: project.Name,
+            Code: project.Code,
             Description: project.Description,
             OwnerDisplayName: "System",
             SprintCount: 0,

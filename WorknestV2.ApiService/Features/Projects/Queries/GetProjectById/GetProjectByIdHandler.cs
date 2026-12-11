@@ -35,6 +35,7 @@ public class GetProjectByIdHandler
             var dto = new ProjectDto(
                 Id: project.Id,
                 Name: project.Name,
+                Code: project.Code,
                 Description: project.Description,
                 OwnerDisplayName: "System",
                 SprintCount: 0,

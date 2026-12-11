@@ -46,6 +46,7 @@ public class ListTicketsHandler
 
             if (!string.IsNullOrEmpty(request.SearchTerm))
                 query = query.Where(t =>
+                    (t.Project!.Code + "-" + t.Number).Contains(request.SearchTerm) ||
                     t.Title.Contains(request.SearchTerm) ||
                     t.Description != null && t.Description.Contains(request.SearchTerm));
 
@@ -61,6 +62,7 @@ public class ListTicketsHandler
                 .Take(pageSize)
                 .Select(t => new TicketListItemDto(
                     Id: t.Id,
+                    TicketKey: t.Project!.Code + "-" + t.Number,
                     Title: t.Title,
                     StatusKey: t.StatusKey,
                     AssigneeDisplayName: t.Assignee != null ? t.Assignee.DisplayName : null,

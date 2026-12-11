@@ -3,6 +3,7 @@ namespace WorknestV2.ApiService.Shared.Data.Configurations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using WorknestV2.ApiService.Shared.Entities;
+using WorknestV2.ApiService.Shared.Projects;
 
 /// <summary>
 /// EF Core configuration for Project entity
@@ -16,6 +17,10 @@ public class ProjectEntityConfiguration : IEntityTypeConfiguration<Project>
         builder.Property(p => p.Name)
             .IsRequired()
             .HasMaxLength(255);
+
+        builder.Property(p => p.Code)
+            .IsRequired()
+            .HasMaxLength(ProjectCode.MaxLength);
 
         builder.Property(p => p.Description)
             .HasMaxLength(2000);
@@ -48,6 +53,7 @@ public class ProjectEntityConfiguration : IEntityTypeConfiguration<Project>
             .OnDelete(DeleteBehavior.Cascade);
 
         // Indexes
+        builder.HasIndex(p => p.Code).IsUnique();
         builder.HasIndex(p => p.OwnerId);
         builder.HasIndex(p => p.DeletedAt);
     }

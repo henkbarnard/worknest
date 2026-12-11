@@ -6,6 +6,16 @@ namespace WorknestV2.Web.Dtos;
 public class TicketDto
 {
     public int Id { get; set; }
+
+    /// <summary>
+    /// Sequential number of the ticket within its project
+    /// </summary>
+    public int Number { get; set; }
+
+    /// <summary>
+    /// Ticket identifier: project code and number, e.g. "ECOM-12"
+    /// </summary>
+    public string TicketKey { get; set; }
     public string Title { get; set; }
     public string Description { get; set; }
     public int SprintId { get; set; }

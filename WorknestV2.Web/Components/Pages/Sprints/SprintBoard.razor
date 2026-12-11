@@ -56,6 +56,7 @@
                         {
                             <div class="ticket-card">
                                 <div class="card-header">
+                                    <div><a href="@($"/tickets/{ticket.Id}")" class="ticket-key">@ticket.TicketKey</a></div>
                                     <a href="@($"/tickets/{ticket.Id}")">@ticket.Title</a>
                                 </div>
                                 <div class="card-body">
