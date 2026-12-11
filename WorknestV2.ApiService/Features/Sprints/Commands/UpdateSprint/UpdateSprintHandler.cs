@@ -24,7 +24,7 @@ public class UpdateSprintHandler
         try
         {
             var sprint = await _context.Sprints
-                .FirstOrDefaultAsync(s => s.Id == request.Id && !s.IsDeleted, cancellationToken);
+                .FirstOrDefaultAsync(s => s.Id == request.Id, cancellationToken);
 
             if (sprint == null)
             {

@@ -51,7 +51,7 @@ public class SprintService : ISprintService
     {
         try
         {
-            var response = await _httpClient.GetAsync($"api/sprints?projectId={projectId}&pageNumber={pageNumber}&pageSize={pageSize}");
+            var response = await _httpClient.GetAsync($"api/sprints/project/{projectId}?pageNumber={pageNumber}&pageSize={pageSize}");
             if (response.IsSuccessStatusCode)
             {
                 var result = await response.Content.ReadFromJsonAsync<PaginatedResultDto<SprintListItemDto>>();

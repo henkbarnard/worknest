@@ -29,7 +29,7 @@ public class GetTicketByIdHandler
                 .Include(t => t.Assignee)
                 .Include(t => t.Reporter)
                 .Include(t => t.Developer)
-                .FirstOrDefaultAsync(t => t.Id == request.TicketId && !t.IsDeleted, cancellationToken);
+                .FirstOrDefaultAsync(t => t.Id == request.TicketId, cancellationToken);
 
             if (ticket == null)
             {
@@ -38,7 +38,7 @@ public class GetTicketByIdHandler
             }
 
             var commentCount = await _context.TicketComments
-                .CountAsync(c => c.TicketId == ticket.Id && !c.IsDeleted, cancellationToken);
+                .CountAsync(c => c.TicketId == ticket.Id, cancellationToken);
 
             var acceptanceCriteria = ticket.AcceptanceCriteriaJson != null
                 ? JsonSerializer.Deserialize<string[]>(ticket.AcceptanceCriteriaJson)

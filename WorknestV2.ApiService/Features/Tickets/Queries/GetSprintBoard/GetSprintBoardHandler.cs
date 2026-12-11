@@ -26,7 +26,7 @@ public class GetSprintBoardHandler
             var sprint = await _context.Sprints
                 .Include(s => s.Tickets)
                 .ThenInclude(t => t.Assignee)
-                .FirstOrDefaultAsync(s => s.Id == request.SprintId && !s.IsDeleted, cancellationToken);
+                .FirstOrDefaultAsync(s => s.Id == request.SprintId && !s.DeletedAt.HasValue, cancellationToken);
 
             if (sprint == null)
             {
@@ -45,7 +45,7 @@ public class GetSprintBoardHandler
                 .Select(status =>
                 {
                     var ticketsInStatus = sprint.Tickets
-                        .Where(t => t.StatusKey == status && !t.IsDeleted)
+                        .Where(t => t.StatusKey == status && !t.DeletedAt.HasValue)
                         .ToList();
 
                     var items = ticketsInStatus

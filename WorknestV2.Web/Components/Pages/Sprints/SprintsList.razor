@@ -1,6 +1,10 @@
 @page "/sprints"
 @rendermode InteractiveServer
 @inject IJSRuntime JSRuntime
+@inject IProjectService ProjectService
+@inject ISprintService SprintService
+@using WorknestV2.Web.Dtos
+@using WorknestV2.Web.Services
 
 <div class="sprints-container">
     <div class="sprints-header">
@@ -69,17 +73,6 @@
     private bool isLoading = false;
     private string errorMessage = "";
 
-    public class SprintListItemDto
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string Status { get; set; }
-        public int DurationDays { get; set; }
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
-        public int TicketCount { get; set; }
-    }
-
     protected override async Task OnInitializedAsync()
     {
         await LoadSprints();
@@ -92,8 +85,31 @@
 
         try
         {
-            // TODO: Replace with actual API call once HttpClient is configured
-            sprints = new List<SprintListItemDto>();
+            // The sprints API is scoped per project, so collect sprints from every project.
+            var projectsResult = await ProjectService.ListProjectsAsync();
+            if (!projectsResult.IsSuccess)
+            {
+                errorMessage = $"Error loading sprints: {projectsResult.Error}";
+                return;
+            }
+
+            var allSprints = new List<SprintListItemDto>();
+            foreach (var project in projectsResult.Data ?? [])
+            {
+                var sprintsResult = await SprintService.ListSprintsAsync(project.Id, 1, 100);
+                if (!sprintsResult.IsSuccess)
+                {
+                    errorMessage = $"Error loading sprints: {sprintsResult.Error}";
+                    return;
+                }
+
+                if (sprintsResult.Data?.Items != null)
+                {
+                    allSprints.AddRange(sprintsResult.Data.Items);
+                }
+            }
+
+            sprints = allSprints;
         }
         catch (Exception ex)
         {
@@ -109,7 +125,12 @@
     {
         if (await JSRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this sprint?"))
         {
-            // TODO: Call API to delete sprint
+            var result = await SprintService.DeleteSprintAsync(id);
+            if (!result.IsSuccess)
+            {
+                errorMessage = $"Error deleting sprint: {result.Error}";
+            }
+
             await LoadSprints();
         }
     }

@@ -27,7 +27,7 @@ public class ListSprintsHandler
         {
             var query = _context.Sprints
                 .Include(s => s.Tickets)
-                .Where(s => s.ProjectId == request.ProjectId && !s.IsDeleted);
+                .Where(s => s.ProjectId == request.ProjectId && !s.DeletedAt.HasValue);
 
             var totalCount = await query.CountAsync(cancellationToken);
 
@@ -48,7 +48,7 @@ public class ListSprintsHandler
                     StartDate: s.StartDate,
                     EndDate: s.EndDate,
                     Status: s.Status.ToString(),
-                    TicketCount: s.Tickets.Count(t => !t.IsDeleted),
+                    TicketCount: s.Tickets.Count(t => !t.DeletedAt.HasValue),
                     CreatedAt: s.CreatedAt,
                     UpdatedAt: s.UpdatedAt,
                     RowVersion: s.RowVersion

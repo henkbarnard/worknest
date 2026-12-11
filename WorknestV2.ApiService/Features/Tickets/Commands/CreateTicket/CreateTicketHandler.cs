@@ -27,7 +27,7 @@ public class CreateTicketHandler
         {
             var sprint = await _context.Sprints
                 .Include(s => s.Project)
-                .FirstOrDefaultAsync(s => s.Id == request.SprintId && !s.IsDeleted, cancellationToken);
+                .FirstOrDefaultAsync(s => s.Id == request.SprintId, cancellationToken);
 
             if (sprint == null)
             {
@@ -85,7 +85,7 @@ public class CreateTicketHandler
     private async Task<TicketDto> MapToDto(Ticket ticket, CancellationToken cancellationToken)
     {
         var commentCount = await _context.TicketComments
-            .CountAsync(c => c.TicketId == ticket.Id && !c.IsDeleted, cancellationToken);
+            .CountAsync(c => c.TicketId == ticket.Id && !c.DeletedAt.HasValue, cancellationToken);
 
         var acceptanceCriteria = ticket.AcceptanceCriteriaJson != null
             ? JsonSerializer.Deserialize<string[]>(ticket.AcceptanceCriteriaJson)

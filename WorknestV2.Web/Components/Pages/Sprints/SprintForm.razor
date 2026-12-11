@@ -2,6 +2,10 @@
 @page "/sprints/{id:int}/edit"
 @rendermode InteractiveServer
 @inject NavigationManager Navigation
+@inject ISprintService SprintService
+@inject IProjectService ProjectService
+@using WorknestV2.Web.Dtos
+@using WorknestV2.Web.Services
 
 <div class="sprint-form-container">
     <h1>@(Id == 0 ? "Create Sprint" : "Edit Sprint")</h1>
@@ -35,8 +39,10 @@
                     <label for="project">Project <span class="required">*</span></label>
                     <InputSelect id="project" class="form-control" @bind-Value="formModel.ProjectId">
                         <option value="">-- Select Project --</option>
-                        <option value="1">Project 1</option>
-                        <option value="2">Project 2</option>
+                        @foreach (var project in projects)
+                        {
+                            <option value="@project.Id">@project.Name</option>
+                        }
                     </InputSelect>
                     <ValidationMessage For="@(() => formModel.ProjectId)" />
                 </div>
@@ -95,6 +101,7 @@
     public int Id { get; set; }
 
     private SprintFormModel formModel = new();
+    private List<ProjectListItemDto> projects = new();
     private bool isLoading = false;
     private bool isSubmitting = false;
     private string errorMessage = "";
@@ -125,6 +132,16 @@
 
     protected override async Task OnInitializedAsync()
     {
+        var projectsResult = await ProjectService.ListProjectsAsync();
+        if (projectsResult.IsSuccess)
+        {
+            projects = projectsResult.Data?.ToList() ?? new();
+        }
+        else
+        {
+            errorMessage = $"Error loading projects: {projectsResult.Error}";
+        }
+
         if (Id != 0)
         {
             await LoadSprint();
@@ -138,8 +155,24 @@
 
         try
         {
-            // TODO: Replace with actual API call once HttpClient is configured
-            formModel = new SprintFormModel();
+            var result = await SprintService.GetSprintAsync(Id);
+            if (!result.IsSuccess)
+            {
+                errorMessage = $"Error loading sprint: {result.Error}";
+                return;
+            }
+
+            var sprint = result.Data;
+            formModel = new SprintFormModel
+            {
+                Name = sprint.Name ?? "",
+                Description = sprint.Description ?? "",
+                ProjectId = sprint.ProjectId,
+                DurationDays = sprint.DurationDays,
+                StartDate = sprint.StartDate,
+                EndDate = sprint.EndDate,
+                Status = string.IsNullOrEmpty(sprint.Status) ? "Planned" : sprint.Status
+            };
         }
         catch (Exception ex)
         {
@@ -158,13 +191,43 @@
 
         try
         {
+            var startDate = formModel.StartDate ?? DateTime.Today;
+
             if (Id == 0)
             {
-                // TODO: Call API to create sprint
+                var result = await SprintService.CreateSprintAsync(new CreateSprintDto
+                {
+                    Name = formModel.Name,
+                    Description = formModel.Description,
+                    ProjectId = formModel.ProjectId,
+                    DurationInDays = formModel.DurationDays,
+                    StartDate = startDate,
+                    Status = formModel.Status
+                });
+
+                if (!result.IsSuccess)
+                {
+                    errorMessage = $"Error saving sprint: {result.Error}";
+                    return;
+                }
             }
             else
             {
-                // TODO: Call API to update sprint
+                var result = await SprintService.UpdateSprintAsync(Id, new UpdateSprintDto
+                {
+                    Name = formModel.Name,
+                    Description = formModel.Description,
+                    ProjectId = formModel.ProjectId,
+                    DurationInDays = formModel.DurationDays,
+                    StartDate = startDate,
+                    Status = formModel.Status
+                });
+
+                if (!result.IsSuccess)
+                {
+                    errorMessage = $"Error saving sprint: {result.Error}";
+                    return;
+                }
             }
 
             Navigation.NavigateTo("/sprints");

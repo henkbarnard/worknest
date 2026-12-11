@@ -42,11 +42,6 @@ public class Project
     /// </summary>
     public DateTime? DeletedAt { get; set; }
 
-    /// <summary>
-    /// Whether the project is archived
-    /// </summary>
-    public bool IsDeleted => DeletedAt.HasValue;
-
     // Concurrency token for optimistic locking
     [Timestamp]
     public byte[] RowVersion { get; set; } = [];

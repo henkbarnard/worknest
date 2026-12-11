@@ -1,6 +1,11 @@
 @page "/sprint-board"
 @rendermode InteractiveServer
 @inject IJSRuntime JSRuntime
+@inject ITicketService TicketService
+@inject ISprintService SprintService
+@inject IProjectService ProjectService
+@using WorknestV2.Web.Dtos
+@using WorknestV2.Web.Services
 
 <div class="sprint-board-container">
     <div class="sprint-board-header">
@@ -9,8 +14,10 @@
             <label for="sprintSelect">Sprint:</label>
             <select id="sprintSelect" @onchange="ChangeSprint">
                 <option value="">-- Select Sprint --</option>
-                <option value="1">Sprint 1</option>
-                <option value="2">Sprint 2</option>
+                @foreach (var sprint in sprints)
+                {
+                    <option value="@sprint.Id" selected="@(sprint.Id.ToString() == selectedSprintId)">@sprint.Name</option>
+                }
             </select>
         </div>
     </div>
@@ -28,132 +35,48 @@
             <p>Please select a sprint to view the board.</p>
         </div>
     }
+    else if (board == null || board.Lanes.Count == 0)
+    {
+        <div class="empty-state">
+            <p>No board data found for this sprint.</p>
+        </div>
+    }
     else
     {
         <div class="kanban-board">
-            <div class="kanban-lane">
-                <div class="lane-header">
-                    <h2>To Do</h2>
-                    <span class="lane-count">@GetLaneCount("todo")</span>
-                </div>
-                <div class="lane-cards">
-                    @foreach (var ticket in GetTicketsByStatus("todo"))
-                    {
-                        <div class="ticket-card">
-                            <div class="card-header">
-                                <a href="@($"/tickets/{ticket.Id}")">@ticket.Title</a>
-                            </div>
-                            <div class="card-body">
-                                <div class="card-row">
-                                    <span class="label">Assignee:</span>
-                                    <span class="value">@(ticket.AssigneeDisplayName ?? "Unassigned")</span>
+            @foreach (var lane in board.Lanes)
+            {
+                <div class="kanban-lane">
+                    <div class="lane-header">
+                        <h2>@lane.StatusKey</h2>
+                        <span class="lane-count">@lane.Count</span>
+                    </div>
+                    <div class="lane-cards">
+                        @foreach (var ticket in lane.Tickets)
+                        {
+                            <div class="ticket-card">
+                                <div class="card-header">
+                                    <a href="@($"/tickets/{ticket.Id}")">@ticket.Title</a>
                                 </div>
-                                <div class="card-row">
-                                    <span class="label">Points:</span>
-                                    <span class="value">@(ticket.StoryPoints ?? 0)</span>
+                                <div class="card-body">
+                                    <div class="card-row">
+                                        <span class="label">Assignee:</span>
+                                        <span class="value">@(ticket.AssigneeDisplayName ?? "Unassigned")</span>
+                                    </div>
+                                    <div class="card-row">
+                                        <span class="label">Points:</span>
+                                        <span class="value">@(ticket.StoryPoints ?? 0)</span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="card-footer">
-                                <a href="@($"/tickets/{ticket.Id}/edit")" class="btn-link btn-sm">Edit</a>
-                                <button class="btn-link btn-sm btn-delete" @onclick="@(() => DeleteTicket(ticket.Id))">Delete</button>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </div>
-
-            <div class="kanban-lane">
-                <div class="lane-header">
-                    <h2>In Progress</h2>
-                    <span class="lane-count">@GetLaneCount("in-progress")</span>
-                </div>
-                <div class="lane-cards">
-                    @foreach (var ticket in GetTicketsByStatus("in-progress"))
-                    {
-                        <div class="ticket-card">
-                            <div class="card-header">
-                                <a href="@($"/tickets/{ticket.Id}")">@ticket.Title</a>
-                            </div>
-                            <div class="card-body">
-                                <div class="card-row">
-                                    <span class="label">Assignee:</span>
-                                    <span class="value">@(ticket.AssigneeDisplayName ?? "Unassigned")</span>
-                                </div>
-                                <div class="card-row">
-                                    <span class="label">Points:</span>
-                                    <span class="value">@(ticket.StoryPoints ?? 0)</span>
+                                <div class="card-footer">
+                                    <a href="@($"/tickets/{ticket.Id}/edit")" class="btn-link btn-sm">Edit</a>
+                                    <button class="btn-link btn-sm btn-delete" @onclick="@(() => DeleteTicket(ticket.Id))">Delete</button>
                                 </div>
                             </div>
-                            <div class="card-footer">
-                                <a href="@($"/tickets/{ticket.Id}/edit")" class="btn-link btn-sm">Edit</a>
-                                <button class="btn-link btn-sm btn-delete" @onclick="@(() => DeleteTicket(ticket.Id))">Delete</button>
-                            </div>
-                        </div>
-                    }
+                        }
+                    </div>
                 </div>
-            </div>
-
-            <div class="kanban-lane">
-                <div class="lane-header">
-                    <h2>In Review</h2>
-                    <span class="lane-count">@GetLaneCount("in-review")</span>
-                </div>
-                <div class="lane-cards">
-                    @foreach (var ticket in GetTicketsByStatus("in-review"))
-                    {
-                        <div class="ticket-card">
-                            <div class="card-header">
-                                <a href="@($"/tickets/{ticket.Id}")">@ticket.Title</a>
-                            </div>
-                            <div class="card-body">
-                                <div class="card-row">
-                                    <span class="label">Assignee:</span>
-                                    <span class="value">@(ticket.AssigneeDisplayName ?? "Unassigned")</span>
-                                </div>
-                                <div class="card-row">
-                                    <span class="label">Points:</span>
-                                    <span class="value">@(ticket.StoryPoints ?? 0)</span>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <a href="@($"/tickets/{ticket.Id}/edit")" class="btn-link btn-sm">Edit</a>
-                                <button class="btn-link btn-sm btn-delete" @onclick="@(() => DeleteTicket(ticket.Id))">Delete</button>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </div>
-
-            <div class="kanban-lane">
-                <div class="lane-header">
-                    <h2>Done</h2>
-                    <span class="lane-count">@GetLaneCount("done")</span>
-                </div>
-                <div class="lane-cards">
-                    @foreach (var ticket in GetTicketsByStatus("done"))
-                    {
-                        <div class="ticket-card">
-                            <div class="card-header">
-                                <a href="@($"/tickets/{ticket.Id}")">@ticket.Title</a>
-                            </div>
-                            <div class="card-body">
-                                <div class="card-row">
-                                    <span class="label">Assignee:</span>
-                                    <span class="value">@(ticket.AssigneeDisplayName ?? "Unassigned")</span>
-                                </div>
-                                <div class="card-row">
-                                    <span class="label">Points:</span>
-                                    <span class="value">@(ticket.StoryPoints ?? 0)</span>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <a href="@($"/tickets/{ticket.Id}/edit")" class="btn-link btn-sm">Edit</a>
-                                <button class="btn-link btn-sm btn-delete" @onclick="@(() => DeleteTicket(ticket.Id))">Delete</button>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </div>
+            }
         </div>
     }
 
@@ -166,18 +89,40 @@
 </div>
 
 @code {
-    private List<SprintBoardTicketDto> tickets = new();
+    private List<SprintListItemDto> sprints = new();
+    private TicketBoardDto? board;
     private string selectedSprintId = "";
     private bool isLoading = false;
     private string errorMessage = "";
 
-    public class SprintBoardTicketDto
+    protected override async Task OnInitializedAsync()
     {
-        public int Id { get; set; }
-        public string Title { get; set; }
-        public string StatusKey { get; set; }
-        public string AssigneeDisplayName { get; set; }
-        public int? StoryPoints { get; set; }
+        await LoadSprints();
+    }
+
+    /// <summary>
+    /// Loads the sprints of every project for the sprint selector.
+    /// </summary>
+    private async Task LoadSprints()
+    {
+        var projectsResult = await ProjectService.ListProjectsAsync();
+        if (!projectsResult.IsSuccess)
+        {
+            errorMessage = $"Error loading sprints: {projectsResult.Error}";
+            return;
+        }
+
+        var allSprints = new List<SprintListItemDto>();
+        foreach (var project in projectsResult.Data ?? [])
+        {
+            var sprintsResult = await SprintService.ListSprintsAsync(project.Id, 1, 100);
+            if (sprintsResult.IsSuccess && sprintsResult.Data?.Items != null)
+            {
+                allSprints.AddRange(sprintsResult.Data.Items);
+            }
+        }
+
+        sprints = allSprints;
     }
 
     private async Task ChangeSprint(ChangeEventArgs e)
@@ -189,7 +134,7 @@
         }
         else
         {
-            tickets.Clear();
+            board = null;
         }
     }
 
@@ -200,8 +145,16 @@
 
         try
         {
-            // TODO: Replace with actual API call once HttpClient is configured
-            tickets = new List<SprintBoardTicketDto>();
+            var result = await TicketService.GetSprintBoardAsync(int.Parse(selectedSprintId));
+            if (result.IsSuccess)
+            {
+                board = result.Data;
+            }
+            else
+            {
+                board = null;
+                errorMessage = $"Error loading board: {result.Error}";
+            }
         }
         catch (Exception ex)
         {
@@ -213,21 +166,16 @@
         }
     }
 
-    private List<SprintBoardTicketDto> GetTicketsByStatus(string status)
-    {
-        return tickets.Where(t => t.StatusKey?.ToLower() == status.ToLower()).ToList();
-    }
-
-    private int GetLaneCount(string status)
-    {
-        return GetTicketsByStatus(status).Count;
-    }
-
     private async Task DeleteTicket(int id)
     {
         if (await JSRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this ticket?"))
         {
-            // TODO: Call API to delete ticket
+            var result = await TicketService.DeleteTicketAsync(id);
+            if (!result.IsSuccess)
+            {
+                errorMessage = $"Error deleting ticket: {result.Error}";
+            }
+
             await LoadBoard();
         }
     }

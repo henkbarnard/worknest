@@ -2,6 +2,9 @@
 @rendermode InteractiveServer
 @inject NavigationManager Navigation
 @inject IJSRuntime JSRuntime
+@inject ISprintService SprintService
+@using WorknestV2.Web.Dtos
+@using WorknestV2.Web.Services
 
 <div class="sprint-detail-container">
     @if (isLoading)
@@ -107,21 +110,6 @@
     private bool isLoading = false;
     private string errorMessage = "";
 
-    public class SprintDto
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string Description { get; set; }
-        public int ProjectId { get; set; }
-        public int DurationDays { get; set; }
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
-        public string Status { get; set; }
-        public int TicketCount { get; set; }
-        public DateTime CreatedAt { get; set; }
-        public DateTime UpdatedAt { get; set; }
-    }
-
     protected override async Task OnInitializedAsync()
     {
         await LoadSprint();
@@ -134,8 +122,16 @@
 
         try
         {
-            // TODO: Replace with actual API call once HttpClient is configured
-            sprint = null;
+            var result = await SprintService.GetSprintAsync(Id);
+            if (result.IsSuccess)
+            {
+                sprint = result.Data;
+            }
+            else
+            {
+                sprint = null;
+                errorMessage = $"Error loading sprint: {result.Error}";
+            }
         }
         catch (Exception ex)
         {
@@ -151,8 +147,15 @@
     {
         if (await JSRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this sprint?"))
         {
-            // TODO: Call API to delete sprint
-            Navigation.NavigateTo("/sprints");
+            var result = await SprintService.DeleteSprintAsync(Id);
+            if (result.IsSuccess)
+            {
+                Navigation.NavigateTo("/sprints");
+            }
+            else
+            {
+                errorMessage = $"Error deleting sprint: {result.Error}";
+            }
         }
     }
 

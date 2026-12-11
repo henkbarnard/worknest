@@ -32,11 +32,6 @@ public class ApplicationUser : IdentityUser
     /// </summary>
     public DateTime? DeletedAt { get; set; }
 
-    /// <summary>
-    /// Whether the user is archived
-    /// </summary>
-    public bool IsDeleted => DeletedAt.HasValue;
-
     // Navigation properties
     public ICollection<Ticket> OwnedTickets { get; set; } = [];
     public ICollection<Ticket> AssignedTickets { get; set; } = [];

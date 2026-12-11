@@ -23,7 +23,7 @@ public class DeleteTicketHandler
         try
         {
             var ticket = await _context.Tickets
-                .FirstOrDefaultAsync(t => t.Id == request.TicketId && !t.IsDeleted, cancellationToken);
+                .FirstOrDefaultAsync(t => t.Id == request.TicketId, cancellationToken);
 
             if (ticket == null)
             {

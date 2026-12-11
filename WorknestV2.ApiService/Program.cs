@@ -4,6 +4,7 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 using WorknestV2.ApiService.Features.Configuration.Commands.UpdateConfiguration;
 using WorknestV2.ApiService.Features.Configuration.Queries.GetConfiguration;
 using WorknestV2.ApiService.Features.Projects.Commands.CreateProject;
+using WorknestV2.ApiService.Features.Projects.Commands.DeleteProject;
 using WorknestV2.ApiService.Features.Projects.Commands.UpdateProject;
 using WorknestV2.ApiService.Features.Projects.Queries.GetProjectById;
 using WorknestV2.ApiService.Features.Projects.Queries.ListProjects;
@@ -66,6 +67,7 @@ builder.Services.AddHealthChecks()
 // Add feature handlers
 builder.Services.AddScoped<CreateProjectHandler>();
 builder.Services.AddScoped<UpdateProjectHandler>();
+builder.Services.AddScoped<DeleteProjectHandler>();
 builder.Services.AddScoped<GetProjectByIdHandler>();
 builder.Services.AddScoped<ListProjectsHandler>();
 builder.Services.AddScoped<CreateSprintHandler>();

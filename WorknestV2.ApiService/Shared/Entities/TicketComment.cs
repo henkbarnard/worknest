@@ -40,11 +40,6 @@ public class TicketComment
     /// </summary>
     public DateTime? DeletedAt { get; set; }
 
-    /// <summary>
-    /// Whether the comment is archived
-    /// </summary>
-    public bool IsDeleted => DeletedAt.HasValue;
-
     // Navigation properties
     public Ticket? Ticket { get; set; }
     public ApplicationUser? Author { get; set; }

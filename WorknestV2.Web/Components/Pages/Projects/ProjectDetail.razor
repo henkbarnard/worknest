@@ -2,6 +2,9 @@
 @rendermode InteractiveServer
 @inject NavigationManager Navigation
 @inject IJSRuntime JSRuntime
+@inject IProjectService ProjectService
+@using WorknestV2.Web.Dtos
+@using WorknestV2.Web.Services
 
 <div class="project-detail-container">
     @if (isLoading)
@@ -90,18 +93,6 @@
     private bool isLoading = false;
     private string errorMessage = "";
 
-    public class ProjectDto
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string Description { get; set; }
-        public string OwnerDisplayName { get; set; }
-        public int SprintCount { get; set; }
-        public int TicketCount { get; set; }
-        public DateTime CreatedAt { get; set; }
-        public DateTime UpdatedAt { get; set; }
-    }
-
     protected override async Task OnInitializedAsync()
     {
         await LoadProject();
@@ -114,8 +105,16 @@
 
         try
         {
-            // TODO: Replace with actual API call once HttpClient is configured
-            project = null;
+            var result = await ProjectService.GetProjectAsync(Id);
+            if (result.IsSuccess)
+            {
+                project = result.Data;
+            }
+            else
+            {
+                project = null;
+                errorMessage = $"Error loading project: {result.Error}";
+            }
         }
         catch (Exception ex)
         {
@@ -131,8 +130,15 @@
     {
         if (await JSRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this project?"))
         {
-            // TODO: Call API to delete project
-            Navigation.NavigateTo("/projects");
+            var result = await ProjectService.DeleteProjectAsync(Id);
+            if (result.IsSuccess)
+            {
+                Navigation.NavigateTo("/projects");
+            }
+            else
+            {
+                errorMessage = $"Error deleting project: {result.Error}";
+            }
         }
     }
 }

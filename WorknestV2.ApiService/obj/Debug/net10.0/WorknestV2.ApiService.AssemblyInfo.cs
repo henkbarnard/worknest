@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WorknestV2.ApiService")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+04b75698a6fb67146c31ab3ec667ad48297f1f2e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ee382c669cd37d8126c162b267ea6ba17642ac52")]
 [assembly: System.Reflection.AssemblyProductAttribute("WorknestV2.ApiService")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WorknestV2.ApiService")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

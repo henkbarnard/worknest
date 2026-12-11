@@ -110,11 +110,6 @@ public class Ticket
     /// </summary>
     public DateTime? DeletedAt { get; set; }
 
-    /// <summary>
-    /// Whether the ticket is archived
-    /// </summary>
-    public bool IsDeleted => DeletedAt.HasValue;
-
     // Concurrency token for optimistic locking
     [Timestamp]
     public byte[] RowVersion { get; set; } = [];

@@ -8,7 +8,7 @@ public class CreateSprintDto
     public string Name { get; set; }
     public string Description { get; set; }
     public int ProjectId { get; set; }
-    public int DurationDays { get; set; }
+    public int DurationInDays { get; set; }
     public DateTime StartDate { get; set; }
     public string Status { get; set; }
 }

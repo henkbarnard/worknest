@@ -9,6 +9,7 @@ public class CreateTicketDto
     public string Description { get; set; }
     public int SprintId { get; set; }
     public int ProjectId { get; set; }
+    public string OwnerId { get; set; }
     public string AssigneeId { get; set; }
     public string ReporterId { get; set; }
     public string DeveloperId { get; set; }

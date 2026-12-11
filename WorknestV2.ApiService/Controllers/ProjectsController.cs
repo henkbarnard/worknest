@@ -2,6 +2,7 @@ namespace WorknestV2.ApiService.Controllers;
 
 using Microsoft.AspNetCore.Mvc;
 using WorknestV2.ApiService.Features.Projects.Commands.CreateProject;
+using WorknestV2.ApiService.Features.Projects.Commands.DeleteProject;
 using WorknestV2.ApiService.Features.Projects.Commands.UpdateProject;
 using WorknestV2.ApiService.Features.Projects.Dto;
 using WorknestV2.ApiService.Features.Projects.Queries.GetProjectById;
@@ -19,17 +20,20 @@ public class ProjectsController : ControllerBase
     private readonly GetProjectByIdHandler _getProjectByIdHandler;
     private readonly ListProjectsHandler _listProjectsHandler;
     private readonly UpdateProjectHandler _updateProjectHandler;
+    private readonly DeleteProjectHandler _deleteProjectHandler;
 
     public ProjectsController(
         CreateProjectHandler createProjectHandler,
         GetProjectByIdHandler getProjectByIdHandler,
         ListProjectsHandler listProjectsHandler,
-        UpdateProjectHandler updateProjectHandler)
+        UpdateProjectHandler updateProjectHandler,
+        DeleteProjectHandler deleteProjectHandler)
     {
         _createProjectHandler = createProjectHandler;
         _getProjectByIdHandler = getProjectByIdHandler;
         _listProjectsHandler = listProjectsHandler;
         _updateProjectHandler = updateProjectHandler;
+        _deleteProjectHandler = deleteProjectHandler;
     }
 
     /// <summary>
@@ -82,5 +86,15 @@ public class ProjectsController : ControllerBase
         var updatedCommand = command with { Id = id };
         var result = await _updateProjectHandler.Handle(updatedCommand, cancellationToken);
         return result.IsSuccess ? Ok(result.Data) : BadRequest(result.ErrorMessage);
+    }
+
+    /// <summary>
+    /// Delete (archive) a project
+    /// </summary>
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteProject(int id, CancellationToken cancellationToken)
+    {
+        var result = await _deleteProjectHandler.Handle(new DeleteProjectCommand(id), cancellationToken);
+        return result.IsSuccess ? NoContent() : NotFound(result.ErrorMessage);
     }
 }

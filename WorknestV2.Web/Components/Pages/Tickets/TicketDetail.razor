@@ -165,7 +165,7 @@
     private bool isLoading = false;
     private string errorMessage = "";
 
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnParametersSetAsync()
     {
         await LoadTicket();
     }
@@ -207,8 +207,15 @@
     {
         if (await JSRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this ticket?"))
         {
-            // TODO: Call API to delete ticket
-            Navigation.NavigateTo("/tickets");
+            var result = await TicketService.DeleteTicketAsync(Id);
+            if (result.IsSuccess)
+            {
+                Navigation.NavigateTo("/tickets");
+            }
+            else
+            {
+                errorMessage = $"Error deleting ticket: {result.Error}";
+            }
         }
     }
 
@@ -216,9 +223,9 @@
     {
         return status?.ToLower() switch
         {
-            "todo" => "status-todo",
-            "in-progress" => "status-in-progress",
-            "in-review" => "status-in-review",
+            "to do" => "status-todo",
+            "in progress" => "status-in-progress",
+            "in review" => "status-in-review",
             "done" => "status-done",
             _ => ""
         };

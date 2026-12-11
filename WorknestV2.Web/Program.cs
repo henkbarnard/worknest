@@ -23,6 +23,11 @@ builder.Services.AddHttpClient<IUserService, UserService>(client =>
         client.BaseAddress = new("https+http://apiservice");
     });
 
+builder.Services.AddHttpClient<ISprintService, SprintService>(client =>
+    {
+        client.BaseAddress = new("https+http://apiservice");
+    });
+
 builder.Services.AddHttpClient<ITicketService, TicketService>(client =>
     {
         client.BaseAddress = new("https+http://apiservice");

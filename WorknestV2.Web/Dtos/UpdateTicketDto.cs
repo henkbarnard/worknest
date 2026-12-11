@@ -9,6 +9,7 @@ public class UpdateTicketDto
     public string Description { get; set; }
     public int SprintId { get; set; }
     public string AssigneeId { get; set; }
+    public string DeveloperId { get; set; }
     public string StatusKey { get; set; }
     public string PriorityKey { get; set; }
     public string SeverityKey { get; set; }

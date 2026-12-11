@@ -25,7 +25,7 @@ public class CreateSprintHandler
         try
         {
             var project = await _context.Projects
-                .FirstOrDefaultAsync(p => p.Id == request.ProjectId && !p.IsDeleted, cancellationToken);
+                .FirstOrDefaultAsync(p => p.Id == request.ProjectId, cancellationToken);
 
             if (project == null)
             {

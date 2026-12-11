@@ -2,6 +2,12 @@
 @page "/tickets/{id:int}/edit"
 @rendermode InteractiveServer
 @inject NavigationManager Navigation
+@inject ITicketService TicketService
+@inject ISprintService SprintService
+@inject IProjectService ProjectService
+@inject IUserService UserService
+@using WorknestV2.Web.Dtos
+@using WorknestV2.Web.Services
 
 <div class="ticket-form-container">
     <h1>@(Id == 0 ? "Create Ticket" : "Edit Ticket")</h1>
@@ -33,20 +39,24 @@
             <div class="form-row">
                 <div class="form-group">
                     <label for="sprint">Sprint <span class="required">*</span></label>
-                    <InputSelect id="sprint" class="form-control" @bind-Value="formModel.SprintId">
-                        <option value="">-- Select Sprint --</option>
-                        <option value="1">Sprint 1</option>
-                        <option value="2">Sprint 2</option>
+                    <InputSelect id="sprint" class="form-control" @bind-Value="formModel.SprintId" disabled="@isEdit">
+                        <option value="0">-- Select Sprint --</option>
+                        @foreach (var sprint in sprints)
+                        {
+                            <option value="@sprint.Id">@sprint.Name</option>
+                        }
                     </InputSelect>
                     <ValidationMessage For="@(() => formModel.SprintId)" />
                 </div>
 
                 <div class="form-group">
                     <label for="project">Project</label>
-                    <InputSelect id="project" class="form-control" @bind-Value="formModel.ProjectId">
-                        <option value="">-- Select Project --</option>
-                        <option value="1">Project 1</option>
-                        <option value="2">Project 2</option>
+                    <InputSelect id="project" class="form-control" @bind-Value="formModel.ProjectId" disabled="@isEdit">
+                        <option value="0">-- Select Project --</option>
+                        @foreach (var project in projects)
+                        {
+                            <option value="@project.Id">@project.Name</option>
+                        }
                     </InputSelect>
                 </div>
             </div>
@@ -54,20 +64,24 @@
             <div class="form-row">
                 <div class="form-group">
                     <label for="owner">Owner <span class="required">*</span></label>
-                    <InputSelect id="owner" class="form-control" @bind-Value="formModel.OwnerId">
+                    <InputSelect id="owner" class="form-control" @bind-Value="formModel.OwnerId" disabled="@isEdit">
                         <option value="">-- Select Owner --</option>
-                        <option value="user1">John Doe</option>
-                        <option value="user2">Jane Smith</option>
+                        @foreach (var user in users)
+                        {
+                            <option value="@user.Id">@user.DisplayName</option>
+                        }
                     </InputSelect>
                     <ValidationMessage For="@(() => formModel.OwnerId)" />
                 </div>
 
                 <div class="form-group">
                     <label for="reporter">Reporter <span class="required">*</span></label>
-                    <InputSelect id="reporter" class="form-control" @bind-Value="formModel.ReporterId">
+                    <InputSelect id="reporter" class="form-control" @bind-Value="formModel.ReporterId" disabled="@isEdit">
                         <option value="">-- Select Reporter --</option>
-                        <option value="user1">John Doe</option>
-                        <option value="user2">Jane Smith</option>
+                        @foreach (var user in users)
+                        {
+                            <option value="@user.Id">@user.DisplayName</option>
+                        }
                     </InputSelect>
                     <ValidationMessage For="@(() => formModel.ReporterId)" />
                 </div>
@@ -78,8 +92,10 @@
                     <label for="assignee">Assignee</label>
                     <InputSelect id="assignee" class="form-control" @bind-Value="formModel.AssigneeId">
                         <option value="">-- Select Assignee --</option>
-                        <option value="user1">John Doe</option>
-                        <option value="user2">Jane Smith</option>
+                        @foreach (var user in users)
+                        {
+                            <option value="@user.Id">@user.DisplayName</option>
+                        }
                     </InputSelect>
                 </div>
 
@@ -87,8 +103,10 @@
                     <label for="developer">Developer</label>
                     <InputSelect id="developer" class="form-control" @bind-Value="formModel.DeveloperId">
                         <option value="">-- Select Developer --</option>
-                        <option value="user1">John Doe</option>
-                        <option value="user2">Jane Smith</option>
+                        @foreach (var user in users)
+                        {
+                            <option value="@user.Id">@user.DisplayName</option>
+                        }
                     </InputSelect>
                 </div>
             </div>
@@ -98,10 +116,10 @@
                     <label for="status">Status</label>
                     <InputSelect id="status" class="form-control" @bind-Value="formModel.StatusKey">
                         <option value="">-- Select Status --</option>
-                        <option value="todo">To Do</option>
-                        <option value="in-progress">In Progress</option>
-                        <option value="in-review">In Review</option>
-                        <option value="done">Done</option>
+                        <option value="To Do">To Do</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="In Review">In Review</option>
+                        <option value="Done">Done</option>
                     </InputSelect>
                 </div>
 
@@ -184,9 +202,17 @@
     public int Id { get; set; }
 
     private TicketFormModel formModel = new();
+    private List<ProjectListItemDto> projects = new();
+    private List<SprintListItemDto> sprints = new();
+    private List<UserListItemDto> users = new();
     private bool isLoading = false;
     private bool isSubmitting = false;
     private string errorMessage = "";
+
+    /// <summary>
+    /// True when editing an existing ticket. The API does not allow changing sprint, project, owner or reporter on update, so those fields are disabled.
+    /// </summary>
+    private bool isEdit => Id != 0;
 
     public class TicketFormModel
     {
@@ -196,7 +222,7 @@
 
         public string Description { get; set; } = "";
 
-        [Required(ErrorMessage = "Sprint is required")]
+        [Range(1, int.MaxValue, ErrorMessage = "Sprint is required")]
         public int SprintId { get; set; }
 
         public int ProjectId { get; set; }
@@ -228,10 +254,57 @@
 
     protected override async Task OnInitializedAsync()
     {
+        await LoadLookups();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
         if (Id != 0)
         {
             await LoadTicket();
         }
+        else
+        {
+            formModel = new TicketFormModel();
+        }
+    }
+
+    /// <summary>
+    /// Loads the projects, sprints and users used by the dropdowns.
+    /// </summary>
+    private async Task LoadLookups()
+    {
+        var usersResult = await UserService.ListUsersAsync();
+        if (usersResult.IsSuccess)
+        {
+            users = usersResult.Data?.ToList() ?? new();
+        }
+        else
+        {
+            errorMessage = $"Error loading users: {usersResult.Error}";
+        }
+
+        var projectsResult = await ProjectService.ListProjectsAsync();
+        if (!projectsResult.IsSuccess)
+        {
+            errorMessage = $"Error loading projects: {projectsResult.Error}";
+            return;
+        }
+
+        projects = projectsResult.Data?.ToList() ?? new();
+
+        // The sprints API is scoped per project, so collect sprints from every project.
+        var allSprints = new List<SprintListItemDto>();
+        foreach (var project in projects)
+        {
+            var sprintsResult = await SprintService.ListSprintsAsync(project.Id, 1, 100);
+            if (sprintsResult.IsSuccess && sprintsResult.Data?.Items != null)
+            {
+                allSprints.AddRange(sprintsResult.Data.Items);
+            }
+        }
+
+        sprints = allSprints;
     }
 
     private async Task LoadTicket()
@@ -241,8 +314,38 @@
 
         try
         {
-            // TODO: Replace with actual API call once HttpClient is configured
-            formModel = new TicketFormModel();
+            var result = await TicketService.GetTicketAsync(Id);
+            if (!result.IsSuccess)
+            {
+                errorMessage = $"Error loading ticket: {result.Error}";
+                return;
+            }
+
+            if (result.Data is null)
+            {
+                errorMessage = "Error loading ticket: The API returned no ticket data.";
+                return;
+            }
+
+            var ticket = result.Data;
+            formModel = new TicketFormModel
+            {
+                Title = ticket.Title ?? "",
+                Description = ticket.Description ?? "",
+                SprintId = ticket.SprintId,
+                ProjectId = ticket.ProjectId,
+                OwnerId = ticket.OwnerId ?? "",
+                ReporterId = ticket.ReporterId ?? "",
+                AssigneeId = ticket.AssigneeId ?? "",
+                DeveloperId = ticket.DeveloperId ?? "",
+                StatusKey = ticket.StatusKey ?? "",
+                PriorityKey = ticket.PriorityKey ?? "",
+                SeverityKey = ticket.SeverityKey ?? "",
+                StoryPoints = ticket.StoryPoints,
+                EnvironmentKey = ticket.EnvironmentKey ?? "",
+                BusinessBenefit = ticket.BusinessBenefit ?? "",
+                ReleaseDate = ticket.ReleaseDate
+            };
         }
         catch (Exception ex)
         {
@@ -263,11 +366,53 @@
         {
             if (Id == 0)
             {
-                // TODO: Call API to create ticket
+                var result = await TicketService.CreateTicketAsync(new CreateTicketDto
+                {
+                    Title = formModel.Title,
+                    Description = NullIfEmpty(formModel.Description),
+                    SprintId = formModel.SprintId,
+                    ProjectId = formModel.ProjectId,
+                    OwnerId = formModel.OwnerId,
+                    AssigneeId = NullIfEmpty(formModel.AssigneeId),
+                    ReporterId = formModel.ReporterId,
+                    DeveloperId = NullIfEmpty(formModel.DeveloperId),
+                    StatusKey = NullIfEmpty(formModel.StatusKey),
+                    PriorityKey = NullIfEmpty(formModel.PriorityKey),
+                    SeverityKey = NullIfEmpty(formModel.SeverityKey),
+                    StoryPoints = formModel.StoryPoints,
+                    EnvironmentKey = NullIfEmpty(formModel.EnvironmentKey),
+                    BusinessBenefit = NullIfEmpty(formModel.BusinessBenefit),
+                    ReleaseDate = formModel.ReleaseDate
+                });
+
+                if (!result.IsSuccess)
+                {
+                    errorMessage = $"Error saving ticket: {result.Error}";
+                    return;
+                }
             }
             else
             {
-                // TODO: Call API to update ticket
+                var result = await TicketService.UpdateTicketAsync(Id, new UpdateTicketDto
+                {
+                    Title = formModel.Title,
+                    Description = NullIfEmpty(formModel.Description),
+                    AssigneeId = NullIfEmpty(formModel.AssigneeId),
+                    DeveloperId = NullIfEmpty(formModel.DeveloperId),
+                    StatusKey = NullIfEmpty(formModel.StatusKey),
+                    PriorityKey = NullIfEmpty(formModel.PriorityKey),
+                    SeverityKey = NullIfEmpty(formModel.SeverityKey),
+                    StoryPoints = formModel.StoryPoints,
+                    EnvironmentKey = NullIfEmpty(formModel.EnvironmentKey),
+                    BusinessBenefit = NullIfEmpty(formModel.BusinessBenefit),
+                    ReleaseDate = formModel.ReleaseDate
+                });
+
+                if (!result.IsSuccess)
+                {
+                    errorMessage = $"Error saving ticket: {result.Error}";
+                    return;
+                }
             }
 
             Navigation.NavigateTo("/tickets");
@@ -281,4 +426,9 @@
             isSubmitting = false;
         }
     }
+
+    /// <summary>
+    /// Converts empty form values to null so optional API fields are not sent as empty strings.
+    /// </summary>
+    private static string? NullIfEmpty(string? value) => string.IsNullOrWhiteSpace(value) ? null : value;
 }

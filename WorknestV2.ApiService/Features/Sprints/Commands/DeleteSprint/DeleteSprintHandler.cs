@@ -23,7 +23,7 @@ public class DeleteSprintHandler
         try
         {
             var sprint = await _context.Sprints
-                .FirstOrDefaultAsync(s => s.Id == request.SprintId && !s.IsDeleted, cancellationToken);
+                .FirstOrDefaultAsync(s => s.Id == request.SprintId, cancellationToken);
 
             if (sprint == null)
             {

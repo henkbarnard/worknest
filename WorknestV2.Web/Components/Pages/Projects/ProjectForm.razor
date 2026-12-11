@@ -34,17 +34,19 @@
                 <InputTextArea id="description" class="form-control" @bind-Value="formModel.Description" placeholder="Project description" rows="4" />
             </div>
 
-            <div class="form-group">
-                <label for="owner">Owner <span class="required">*</span></label>
-                <InputSelect id="owner" class="form-control" @bind-Value="formModel.OwnerId">
-                    <option value="">-- Select an owner --</option>
-                    @foreach (var user in users)
-                    {
-                        <option value="@user.Id">@user.DisplayName</option>
-                    }
-                </InputSelect>
-                <ValidationMessage For="@(() => formModel.OwnerId)" />
-            </div>
+            @if (Id == 0)
+            {
+                <div class="form-group">
+                    <label for="owner">Owner <span class="required">*</span></label>
+                    <InputSelect id="owner" class="form-control" @bind-Value="formModel.OwnerId">
+                        <option value="">-- Select an owner --</option>
+                        @foreach (var user in users)
+                        {
+                            <option value="@user.Id">@user.DisplayName</option>
+                        }
+                    </InputSelect>
+                </div>
+            }
 
             <div class="form-actions">
                 <button type="submit" class="btn-primary" disabled="@isSubmitting">
@@ -81,7 +83,9 @@
 
         public string Description { get; set; } = "";
 
-        [Required(ErrorMessage = "Owner is required")]
+        /// <summary>
+        /// Required on create only; the API does not allow changing the owner on update.
+        /// </summary>
         public string OwnerId { get; set; } = "";
     }
 
@@ -115,8 +119,18 @@
 
         try
         {
-            // TODO: Replace with actual API call once HttpClient is configured
-            formModel = new ProjectFormModel();
+            var result = await ProjectService.GetProjectAsync(Id);
+            if (!result.IsSuccess)
+            {
+                errorMessage = $"Error loading project: {result.Error}";
+                return;
+            }
+
+            formModel = new ProjectFormModel
+            {
+                Name = result.Data.Name ?? "",
+                Description = result.Data.Description ?? ""
+            };
         }
         catch (Exception ex)
         {
@@ -137,6 +151,12 @@
         {
             if (Id == 0)
             {
+                if (string.IsNullOrEmpty(formModel.OwnerId))
+                {
+                    errorMessage = "Owner is required";
+                    return;
+                }
+
                 var result = await ProjectService.CreateProjectAsync(new CreateProjectDto
                 {
                     Name = formModel.Name,

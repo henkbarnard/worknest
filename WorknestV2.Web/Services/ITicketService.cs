@@ -13,7 +13,7 @@ public interface ITicketService
     Task<Result<TicketDto>> CreateTicketAsync(CreateTicketDto dto);
     Task<Result<TicketDto>> UpdateTicketAsync(int id, UpdateTicketDto dto);
     Task<Result> DeleteTicketAsync(int id);
-    Task<Result<Dictionary<string, List<SprintBoardTicketDto>>>> GetSprintBoardAsync(int sprintId);
+    Task<Result<TicketBoardDto>> GetSprintBoardAsync(int sprintId);
 }
 
 /// <summary>
@@ -60,7 +60,7 @@ public class TicketService : ITicketService
             var query = $"/api/tickets?pageNumber={pageNumber}&pageSize={pageSize}";
             if (!string.IsNullOrEmpty(filterStatus))
             {
-                query += $"&status={Uri.EscapeDataString(filterStatus)}";
+                query += $"&statusKey={Uri.EscapeDataString(filterStatus)}";
             }
 
             var response = await _httpClient.GetAsync(query);
@@ -148,24 +148,24 @@ public class TicketService : ITicketService
         }
     }
 
-    public async Task<Result<Dictionary<string, List<SprintBoardTicketDto>>>> GetSprintBoardAsync(int sprintId)
+    public async Task<Result<TicketBoardDto>> GetSprintBoardAsync(int sprintId)
     {
         try
         {
-            var response = await _httpClient.GetAsync($"/api/sprints/{sprintId}/board");
+            var response = await _httpClient.GetAsync($"/api/tickets/board/sprint/{sprintId}");
             if (response.IsSuccessStatusCode)
             {
-                var boardData = await response.Content.ReadFromJsonAsync<Dictionary<string, List<SprintBoardTicketDto>>>();
-                return Result<Dictionary<string, List<SprintBoardTicketDto>>>.Success(boardData);
+                var boardData = await response.Content.ReadFromJsonAsync<TicketBoardDto>();
+                return Result<TicketBoardDto>.Success(boardData);
             }
             else
             {
-                return Result<Dictionary<string, List<SprintBoardTicketDto>>>.Failure("Failed to retrieve sprint board");
+                return Result<TicketBoardDto>.Failure("Failed to retrieve sprint board");
             }
         }
         catch (Exception ex)
         {
-            return Result<Dictionary<string, List<SprintBoardTicketDto>>>.Failure($"Error: {ex.Message}");
+            return Result<TicketBoardDto>.Failure($"Error: {ex.Message}");
         }
     }
 }

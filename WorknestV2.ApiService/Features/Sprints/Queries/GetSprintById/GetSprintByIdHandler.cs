@@ -25,7 +25,7 @@ public class GetSprintByIdHandler
         {
             var sprint = await _context.Sprints
                 .Include(s => s.Tickets)
-                .FirstOrDefaultAsync(s => s.Id == request.SprintId && !s.IsDeleted, cancellationToken);
+                .FirstOrDefaultAsync(s => s.Id == request.SprintId, cancellationToken);
 
             if (sprint == null)
             {
@@ -33,7 +33,7 @@ public class GetSprintByIdHandler
                 return Result<SprintDto>.Failure("Sprint not found");
             }
 
-            var ticketCount = sprint.Tickets.Count(t => !t.IsDeleted);
+            var ticketCount = sprint.Tickets.Count(t => !t.DeletedAt.HasValue);
 
             var dto = new SprintDto(
                 Id: sprint.Id,
