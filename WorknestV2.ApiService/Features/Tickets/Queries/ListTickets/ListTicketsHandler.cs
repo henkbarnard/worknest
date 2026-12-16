@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Features.Tickets.Dto;
 using WorknestV2.ApiService.Features.TicketTypes.Dto;
 using WorknestV2.ApiService.Shared.Data;
+using WorknestV2.ApiService.Shared.Entities;
 using WorknestV2.ApiService.Shared.Results;
 
 /// <summary>
@@ -51,14 +52,21 @@ public class ListTicketsHandler
                     t.Title.Contains(request.SearchTerm) ||
                     t.Description != null && t.Description.Contains(request.SearchTerm));
 
+            if (request.TicketTypeId.HasValue)
+                query = query.Where(t => t.TicketTypeId == request.TicketTypeId.Value);
+
             var totalCount = await query.CountAsync(cancellationToken);
 
             var pageNumber = Math.Max(request.PageNumber, 1);
             var pageSize = Math.Max(request.PageSize, 1);
             var skip = (pageNumber - 1) * pageSize;
 
-            var items = await query
-                .OrderByDescending(t => t.CreatedAt)
+            var sortBy = request.SortBy?.ToLowerInvariant();
+            var descending = request.SortDirection is { } direction
+                ? direction.Equals("desc", StringComparison.OrdinalIgnoreCase)
+                : sortBy is null or "created";
+
+            var items = await ApplySort(query, sortBy, descending)
                 .Skip(skip)
                 .Take(pageSize)
                 .Select(t => new TicketListItemDto(
@@ -90,5 +98,27 @@ public class ListTicketsHandler
             _logger.LogError(ex, "Error listing tickets");
             return Result<PaginatedResultDto<TicketListItemDto>>.Failure("An error occurred while retrieving tickets");
         }
+    }
+
+    /// <summary>
+    /// Orders tickets by a whitelisted column. Unknown names fall back to creation date, and
+    /// Id is always the final tie-breaker so paging stays stable.
+    /// </summary>
+    private static IOrderedQueryable<Ticket> ApplySort(IQueryable<Ticket> query, string? sortBy, bool descending)
+    {
+        var ordered = sortBy switch
+        {
+            "key" => descending
+                ? query.OrderByDescending(t => t.Project!.Code).ThenByDescending(t => t.Number)
+                : query.OrderBy(t => t.Project!.Code).ThenBy(t => t.Number),
+            "title" => descending ? query.OrderByDescending(t => t.Title) : query.OrderBy(t => t.Title),
+            "type" => descending ? query.OrderByDescending(t => t.TicketType!.SortOrder) : query.OrderBy(t => t.TicketType!.SortOrder),
+            "status" => descending ? query.OrderByDescending(t => t.StatusKey) : query.OrderBy(t => t.StatusKey),
+            "assignee" => descending ? query.OrderByDescending(t => t.Assignee!.DisplayName) : query.OrderBy(t => t.Assignee!.DisplayName),
+            "points" => descending ? query.OrderByDescending(t => t.StoryPoints) : query.OrderBy(t => t.StoryPoints),
+            _ => descending ? query.OrderByDescending(t => t.CreatedAt) : query.OrderBy(t => t.CreatedAt),
+        };
+
+        return ordered.ThenBy(t => t.Id);
     }
 }

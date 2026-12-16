@@ -141,23 +141,11 @@ C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\Work
 C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.Web.runtimeconfig.dev.json
 C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.Web.dll
 C:\Users\barna\AppData\Local\Temp\claude\s\493194446977\scratchpad\slnbuild\WorknestV2.Web.pdb
-C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\appsettings.Development.json
-C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\appsettings.json
-C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.staticwebassets.runtime.json
-C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.staticwebassets.endpoints.json
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.exe
-C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.deps.json
-C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.runtimeconfig.json
-C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.runtimeconfig.dev.json
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.dll
-C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.pdb
-C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Microsoft.Extensions.AmbientMetadata.Application.dll
-C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Microsoft.Extensions.Compliance.Abstractions.dll
-C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Microsoft.Extensions.DependencyInjection.AutoActivation.dll
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Microsoft.Extensions.Http.Diagnostics.dll
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Microsoft.Extensions.Http.Resilience.dll
-C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Microsoft.Extensions.Resilience.dll
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Microsoft.Extensions.ServiceDiscovery.dll
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Microsoft.Extensions.ServiceDiscovery.Abstractions.dll
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Microsoft.Extensions.Telemetry.dll
@@ -174,6 +162,10 @@ C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Polly.Core.dll
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Polly.Extensions.dll
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Polly.RateLimiting.dll
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.ServiceDefaults.dll
+C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Microsoft.Extensions.AmbientMetadata.Application.dll
+C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Microsoft.Extensions.Compliance.Abstractions.dll
+C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Microsoft.Extensions.DependencyInjection.AutoActivation.dll
+C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\Microsoft.Extensions.Resilience.dll
 C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.ServiceDefaults.pdb
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\EmbeddedAttribute.cs
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\ValidatableTypeAttribute.cs
@@ -197,8 +189,8 @@ C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\jsmodules\jsmodule
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\scopedcss\scopedcss.cache
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\scopedcss\bundle\WorknestV2.Web.styles.css
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\gluiohp6nn-{0}-tchfgznwy8-tchfgznwy8.gz
-C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\ijcosqq7ao-{0}-1i1d2fgbvn-1i1d2fgbvn.gz
-C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\em0buurdb7-{0}-47247j4phc-47247j4phc.gz
+C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\ijcosqq7ao-{0}-5n3g7jwivz-5n3g7jwivz.gz
+C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\em0buurdb7-{0}-3e73ceh2yh-3e73ceh2yh.gz
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\lawgea7qlb-{0}-91wcyf8inj-91wcyf8inj.gz
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\dos72iny9p-{0}-v1vy2to33n-v1vy2to33n.gz
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\compressed\q8y10hw4m7-{0}-ysew0n4kjn-ysew0n4kjn.gz
@@ -209,9 +201,17 @@ C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\staticwebassets.bu
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\staticwebassets.development.json
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\swae.build.ex.cache
-C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\Worknest.7F415C6B.Up2Date
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\WorknestV2.Web.dll
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\refint\WorknestV2.Web.dll
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\WorknestV2.Web.pdb
+C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\appsettings.Development.json
+C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\appsettings.json
+C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.staticwebassets.runtime.json
+C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.staticwebassets.endpoints.json
+C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.deps.json
+C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.runtimeconfig.json
+C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.runtimeconfig.dev.json
+C:\repos\New folder\worknest\WorknestV2.Web\bin\Debug\net10.0\WorknestV2.Web.pdb
+C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\Worknest.7F415C6B.Up2Date
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\WorknestV2.Web.genruntimeconfig.cache
 C:\repos\New folder\worknest\WorknestV2.Web\obj\Debug\net10.0\ref\WorknestV2.Web.dll

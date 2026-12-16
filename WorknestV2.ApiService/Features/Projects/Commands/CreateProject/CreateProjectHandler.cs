@@ -25,6 +25,14 @@ public class CreateProjectHandler
     {
         try
         {
+            if (string.IsNullOrWhiteSpace(request.OwnerId))
+                return Result<ProjectDto>.Failure("Owner is required");
+
+            var ownerExists = await _context.Users
+                .AnyAsync(u => u.Id == request.OwnerId, cancellationToken);
+            if (!ownerExists)
+                return Result<ProjectDto>.Failure("Owner not found");
+
             string code;
             if (string.IsNullOrWhiteSpace(request.Code))
             {
@@ -51,6 +59,7 @@ public class CreateProjectHandler
                 Name = request.Name,
                 Code = code,
                 Description = request.Description,
+                OwnerId = request.OwnerId!,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };

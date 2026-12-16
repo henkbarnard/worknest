@@ -6,6 +6,7 @@ using WorknestV2.ApiService.Features.Tickets.Commands.DeleteTicket;
 using WorknestV2.ApiService.Features.Tickets.Commands.UpdateTicket;
 using WorknestV2.ApiService.Features.Tickets.Dto;
 using WorknestV2.ApiService.Features.Tickets.Queries.GetSprintBoard;
+using WorknestV2.ApiService.Features.Tickets.Queries.GetTicketFilterOptions;
 using WorknestV2.ApiService.Features.Tickets.Queries.GetTicketById;
 using WorknestV2.ApiService.Features.Tickets.Queries.ListTickets;
 using WorknestV2.ApiService.Shared.Results;
@@ -23,6 +24,7 @@ public class TicketsController : ControllerBase
     private readonly UpdateTicketHandler _updateTicketHandler;
     private readonly DeleteTicketHandler _deleteTicketHandler;
     private readonly GetSprintBoardHandler _getSprintBoardHandler;
+    private readonly GetTicketFilterOptionsHandler _getTicketFilterOptionsHandler;
 
     public TicketsController(
         CreateTicketHandler createTicketHandler,
@@ -30,7 +32,8 @@ public class TicketsController : ControllerBase
         ListTicketsHandler listTicketsHandler,
         UpdateTicketHandler updateTicketHandler,
         DeleteTicketHandler deleteTicketHandler,
-        GetSprintBoardHandler getSprintBoardHandler)
+        GetSprintBoardHandler getSprintBoardHandler,
+        GetTicketFilterOptionsHandler getTicketFilterOptionsHandler)
     {
         _createTicketHandler = createTicketHandler;
         _getTicketByIdHandler = getTicketByIdHandler;
@@ -38,6 +41,7 @@ public class TicketsController : ControllerBase
         _updateTicketHandler = updateTicketHandler;
         _deleteTicketHandler = deleteTicketHandler;
         _getSprintBoardHandler = getSprintBoardHandler;
+        _getTicketFilterOptionsHandler = getTicketFilterOptionsHandler;
     }
 
     /// <summary>
@@ -77,9 +81,12 @@ public class TicketsController : ControllerBase
         [FromQuery] string? assigneeId = null,
         [FromQuery] string? ownerId = null,
         [FromQuery] string? searchTerm = null,
+        [FromQuery] int? ticketTypeId = null,
+        [FromQuery] string? sortBy = null,
+        [FromQuery] string? sortDirection = null,
         CancellationToken cancellationToken = default)
     {
-        var query = new ListTicketsQuery(pageNumber, pageSize, sprintId, projectId, statusKey, assigneeId, ownerId, searchTerm);
+        var query = new ListTicketsQuery(pageNumber, pageSize, sprintId, projectId, statusKey, assigneeId, ownerId, searchTerm, ticketTypeId, sortBy, sortDirection);
         var result = await _listTicketsHandler.Handle(query, cancellationToken);
         return result.IsSuccess ? Ok(result.Data) : BadRequest(result.ErrorMessage);
     }
@@ -111,6 +118,16 @@ public class TicketsController : ControllerBase
     /// <summary>
     /// Get sprint board (Kanban view with swim lanes)
     /// </summary>
+    /// <summary>
+    /// Get the sprints, statuses, users and ticket types used to fill the backlog filter dropdowns
+    /// </summary>
+    [HttpGet("filter-options")]
+    public async Task<ActionResult<TicketFilterOptionsDto>> GetFilterOptions(CancellationToken cancellationToken)
+    {
+        var result = await _getTicketFilterOptionsHandler.Handle(new GetTicketFilterOptionsQuery(), cancellationToken);
+        return result.IsSuccess ? Ok(result.Data) : BadRequest(result.ErrorMessage);
+    }
+
     [HttpGet("board/sprint/{sprintId}")]
     public async Task<ActionResult<TicketBoardDto>> GetSprintBoard(int sprintId, CancellationToken cancellationToken)
     {

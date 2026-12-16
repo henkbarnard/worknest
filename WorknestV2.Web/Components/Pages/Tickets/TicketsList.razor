@@ -16,32 +16,49 @@
     <div class="tickets-filters">
         <div class="filter-group">
             <label for="sprintFilter">Sprint:</label>
-            <select id="sprintFilter" @onchange="@((ChangeEventArgs e) => { selectedSprintFilter = e.Value?.ToString() ?? ""; ApplyFilters(); })">
+            <select id="sprintFilter" @onchange="OnSprintChanged">
                 <option value="">All Sprints</option>
-                <option value="1">Sprint 1</option>
-                <option value="2">Sprint 2</option>
+                @foreach (var sprint in options.Sprints)
+                {
+                    <option value="@sprint.Id" selected="@(selectedSprintId == sprint.Id.ToString())">@sprint.ProjectCode - @sprint.Name</option>
+                }
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="typeFilter">Type:</label>
+            <select id="typeFilter" @onchange="OnTypeChanged">
+                <option value="">All Types</option>
+                @foreach (var type in options.Types)
+                {
+                    <option value="@type.Id" selected="@(selectedTypeId == type.Id.ToString())">@type.Name</option>
+                }
             </select>
         </div>
 
         <div class="filter-group">
             <label for="statusFilter">Status:</label>
-            <select id="statusFilter" @onchange="@((ChangeEventArgs e) => { selectedStatusFilter = e.Value?.ToString() ?? ""; ApplyFilters(); })">
+            <select id="statusFilter" @onchange="OnStatusChanged">
                 <option value="">All Statuses</option>
-                <option value="To Do">To Do</option>
-                <option value="In Progress">In Progress</option>
-                <option value="In Review">In Review</option>
-                <option value="Done">Done</option>
+                @foreach (var status in options.Statuses)
+                {
+                    <option value="@status" selected="@(selectedStatusKey == status)">@status</option>
+                }
             </select>
         </div>
 
         <div class="filter-group">
             <label for="assigneeFilter">Assignee:</label>
-            <select id="assigneeFilter" @onchange="@((ChangeEventArgs e) => { selectedAssigneeFilter = e.Value?.ToString() ?? ""; ApplyFilters(); })">
+            <select id="assigneeFilter" @onchange="OnAssigneeChanged">
                 <option value="">All Users</option>
-                <option value="user1">John Doe</option>
-                <option value="user2">Jane Smith</option>
+                @foreach (var user in options.Users)
+                {
+                    <option value="@user.Id" selected="@(selectedAssigneeId == user.Id)">@user.DisplayName</option>
+                }
             </select>
         </div>
+
+        <button type="button" class="btn-secondary filter-clear" disabled="@(!HasActiveFilters)" @onclick="ClearFilters">Clear filters</button>
     </div>
 
     @if (isLoading)
@@ -53,20 +70,42 @@
     }
     else if (tickets == null || tickets.Count == 0)
     {
-        <div class="empty-state">
-            <p>The backlog is empty. <a href="/tickets/create">Create a backlog item</a></p>
-        </div>
+        @if (HasActiveFilters)
+        {
+            <div class="empty-state">
+                <p>No backlog items match the current filters. <a href="#" @onclick="ClearFilters" @onclick:preventDefault>Clear filters</a></p>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <p>The backlog is empty. <a href="/tickets/create">Create a backlog item</a></p>
+            </div>
+        }
     }
     else
     {
         <div class="tickets-list">
             <div class="tickets-table-header">
                 <div class="ticket-row">
-                    <div class="ticket-id">ID</div>
-                    <div class="ticket-title">Title</div>
-                    <div class="ticket-assignee">Assignee</div>
-                    <div class="ticket-status">Status</div>
-                    <div class="ticket-points">Points</div>
+                    <div class="ticket-id" aria-sort="@AriaSort("key")">
+                        <button type="button" class="sort-header @SortHeaderClass("key")" @onclick='() => ToggleSort("key")'>ID<span class="material-symbols-rounded sort-icon" aria-hidden="true">@SortIcon("key")</span></button>
+                    </div>
+                    <div class="ticket-title" aria-sort="@AriaSort("title")">
+                        <button type="button" class="sort-header @SortHeaderClass("title")" @onclick='() => ToggleSort("title")'>Title<span class="material-symbols-rounded sort-icon" aria-hidden="true">@SortIcon("title")</span></button>
+                    </div>
+                    <div class="ticket-type" aria-sort="@AriaSort("type")">
+                        <button type="button" class="sort-header @SortHeaderClass("type")" @onclick='() => ToggleSort("type")'>Type<span class="material-symbols-rounded sort-icon" aria-hidden="true">@SortIcon("type")</span></button>
+                    </div>
+                    <div class="ticket-assignee" aria-sort="@AriaSort("assignee")">
+                        <button type="button" class="sort-header @SortHeaderClass("assignee")" @onclick='() => ToggleSort("assignee")'>Assignee<span class="material-symbols-rounded sort-icon" aria-hidden="true">@SortIcon("assignee")</span></button>
+                    </div>
+                    <div class="ticket-status" aria-sort="@AriaSort("status")">
+                        <button type="button" class="sort-header @SortHeaderClass("status")" @onclick='() => ToggleSort("status")'>Status<span class="material-symbols-rounded sort-icon" aria-hidden="true">@SortIcon("status")</span></button>
+                    </div>
+                    <div class="ticket-points" aria-sort="@AriaSort("points")">
+                        <button type="button" class="sort-header @SortHeaderClass("points")" @onclick='() => ToggleSort("points")'>Points<span class="material-symbols-rounded sort-icon" aria-hidden="true">@SortIcon("points")</span></button>
+                    </div>
                     <div class="ticket-actions">Actions</div>
                 </div>
             </div>
@@ -75,11 +114,13 @@
             {
                 <div class="ticket-row">
                     <div class="ticket-id">
-                        <TicketTypeIcon Type="@ticket.Type" />
                         <a href="@($"/tickets/{ticket.Id}")" class="ticket-key">@ticket.TicketKey</a>
                     </div>
                     <div class="ticket-title">
                         <a href="@($"/tickets/{ticket.Id}")">@ticket.Title</a>
+                    </div>
+                    <div class="ticket-type">
+                        <TicketTypeIcon Type="@ticket.Type" ShowName="true" />
                     </div>
                     <div class="ticket-assignee">@ticket.AssigneeDisplayName</div>
                     <div class="ticket-status">
@@ -117,19 +158,49 @@
 
 @code {
     private List<TicketListItemDto> tickets = new();
+    private TicketFilterOptionsDto options = new();
     private int currentPage = 1;
     private int pageSize = 10;
     private int totalPages = 1;
     private bool isLoading = false;
     private string errorMessage = "";
 
-    private string selectedSprintFilter = "";
-    private string selectedStatusFilter = "";
-    private string selectedAssigneeFilter = "";
+    // Filter values as the dropdowns hold them ("" means "all").
+    private string selectedSprintId = "";
+    private string selectedTypeId = "";
+    private string selectedStatusKey = "";
+    private string selectedAssigneeId = "";
+
+    // Sort state. The grid starts newest-first, matching the API default.
+    private string sortBy = "created";
+    private bool sortDescending = true;
+
+    private bool HasActiveFilters =>
+        !string.IsNullOrEmpty(selectedSprintId) ||
+        !string.IsNullOrEmpty(selectedTypeId) ||
+        !string.IsNullOrEmpty(selectedStatusKey) ||
+        !string.IsNullOrEmpty(selectedAssigneeId);
 
     protected override async Task OnInitializedAsync()
     {
+        await LoadOptions();
         await LoadTickets();
+    }
+
+    /// <summary>
+    /// Loads the dropdown values from the database through the API.
+    /// </summary>
+    private async Task LoadOptions()
+    {
+        var result = await TicketService.GetFilterOptionsAsync();
+        if (result.IsSuccess)
+        {
+            options = result.Data ?? new TicketFilterOptionsDto();
+        }
+        else
+        {
+            errorMessage = $"Error loading filters: {result.Error}";
+        }
     }
 
     private async Task LoadTickets()
@@ -139,10 +210,19 @@
 
         try
         {
-            var result = await TicketService.ListTicketsAsync(
-                string.IsNullOrEmpty(selectedStatusFilter) ? null : selectedStatusFilter,
-                currentPage,
-                pageSize);
+            var request = new TicketListRequest
+            {
+                PageNumber = currentPage,
+                PageSize = pageSize,
+                SprintId = ParseId(selectedSprintId),
+                TicketTypeId = ParseId(selectedTypeId),
+                StatusKey = NullIfEmpty(selectedStatusKey),
+                AssigneeId = NullIfEmpty(selectedAssigneeId),
+                SortBy = sortBy,
+                SortDirection = sortDescending ? "desc" : "asc"
+            };
+
+            var result = await TicketService.ListTicketsAsync(request);
 
             if (result.IsSuccess)
             {
@@ -166,10 +246,86 @@
         }
     }
 
+    /// <summary>
+    /// Any filter change goes back to the first page.
+    /// </summary>
     private async Task ApplyFilters()
     {
         currentPage = 1;
         await LoadTickets();
+    }
+
+    private Task OnSprintChanged(ChangeEventArgs e)
+    {
+        selectedSprintId = e.Value?.ToString() ?? "";
+        return ApplyFilters();
+    }
+
+    private Task OnTypeChanged(ChangeEventArgs e)
+    {
+        selectedTypeId = e.Value?.ToString() ?? "";
+        return ApplyFilters();
+    }
+
+    private Task OnStatusChanged(ChangeEventArgs e)
+    {
+        selectedStatusKey = e.Value?.ToString() ?? "";
+        return ApplyFilters();
+    }
+
+    private Task OnAssigneeChanged(ChangeEventArgs e)
+    {
+        selectedAssigneeId = e.Value?.ToString() ?? "";
+        return ApplyFilters();
+    }
+
+    private Task ClearFilters()
+    {
+        selectedSprintId = "";
+        selectedTypeId = "";
+        selectedStatusKey = "";
+        selectedAssigneeId = "";
+        return ApplyFilters();
+    }
+
+    /// <summary>
+    /// Clicking a column header sorts ascending; clicking the same header again flips the direction.
+    /// </summary>
+    private async Task ToggleSort(string column)
+    {
+        if (sortBy == column)
+        {
+            sortDescending = !sortDescending;
+        }
+        else
+        {
+            sortBy = column;
+            sortDescending = false;
+        }
+
+        await ApplyFilters();
+    }
+
+    private string SortIcon(string column)
+    {
+        if (sortBy != column)
+        {
+            return "unfold_more";
+        }
+
+        return sortDescending ? "arrow_downward" : "arrow_upward";
+    }
+
+    private string SortHeaderClass(string column) => sortBy == column ? "is-sorted" : "";
+
+    private string? AriaSort(string column)
+    {
+        if (sortBy != column)
+        {
+            return null;
+        }
+
+        return sortDescending ? "descending" : "ascending";
     }
 
     private async Task NextPage()
@@ -203,6 +359,10 @@
             await LoadTickets();
         }
     }
+
+    private static int? ParseId(string value) => int.TryParse(value, out var id) ? id : null;
+
+    private static string? NullIfEmpty(string value) => string.IsNullOrEmpty(value) ? null : value;
 
     private string GetStatusClass(string status)
     {

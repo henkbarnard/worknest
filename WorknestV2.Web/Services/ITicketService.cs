@@ -9,7 +9,8 @@ namespace WorknestV2.Web.Services;
 public interface ITicketService
 {
     Task<Result<TicketDto>> GetTicketAsync(int id);
-    Task<Result<PaginatedResultDto<TicketListItemDto>>> ListTicketsAsync(string? filterStatus = null, int pageNumber = 1, int pageSize = 10);
+    Task<Result<PaginatedResultDto<TicketListItemDto>>> ListTicketsAsync(TicketListRequest request);
+    Task<Result<TicketFilterOptionsDto>> GetFilterOptionsAsync();
     Task<Result<TicketDto>> CreateTicketAsync(CreateTicketDto dto);
     Task<Result<TicketDto>> UpdateTicketAsync(int id, UpdateTicketDto dto);
     Task<Result> DeleteTicketAsync(int id);
@@ -53,17 +54,47 @@ public class TicketService : ITicketService
         }
     }
 
-    public async Task<Result<PaginatedResultDto<TicketListItemDto>>> ListTicketsAsync(string? filterStatus = null, int pageNumber = 1, int pageSize = 10)
+    public async Task<Result<PaginatedResultDto<TicketListItemDto>>> ListTicketsAsync(TicketListRequest request)
     {
         try
         {
-            var query = $"/api/tickets?pageNumber={pageNumber}&pageSize={pageSize}";
-            if (!string.IsNullOrEmpty(filterStatus))
+            var parameters = new List<string>
             {
-                query += $"&statusKey={Uri.EscapeDataString(filterStatus)}";
+                $"pageNumber={request.PageNumber}",
+                $"pageSize={request.PageSize}"
+            };
+
+            if (request.SprintId is { } sprintId)
+            {
+                parameters.Add($"sprintId={sprintId}");
             }
 
-            var response = await _httpClient.GetAsync(query);
+            if (!string.IsNullOrEmpty(request.StatusKey))
+            {
+                parameters.Add($"statusKey={Uri.EscapeDataString(request.StatusKey)}");
+            }
+
+            if (!string.IsNullOrEmpty(request.AssigneeId))
+            {
+                parameters.Add($"assigneeId={Uri.EscapeDataString(request.AssigneeId)}");
+            }
+
+            if (request.TicketTypeId is { } typeId)
+            {
+                parameters.Add($"ticketTypeId={typeId}");
+            }
+
+            if (!string.IsNullOrEmpty(request.SortBy))
+            {
+                parameters.Add($"sortBy={Uri.EscapeDataString(request.SortBy)}");
+            }
+
+            if (!string.IsNullOrEmpty(request.SortDirection))
+            {
+                parameters.Add($"sortDirection={Uri.EscapeDataString(request.SortDirection)}");
+            }
+
+            var response = await _httpClient.GetAsync("/api/tickets?" + string.Join("&", parameters));
             if (response.IsSuccessStatusCode)
             {
                 var result = await response.Content.ReadFromJsonAsync<PaginatedResultDto<TicketListItemDto>>();
@@ -77,6 +108,25 @@ public class TicketService : ITicketService
         catch (Exception ex)
         {
             return Result<PaginatedResultDto<TicketListItemDto>>.Failure($"Error: {ex.Message}");
+        }
+    }
+
+    public async Task<Result<TicketFilterOptionsDto>> GetFilterOptionsAsync()
+    {
+        try
+        {
+            var response = await _httpClient.GetAsync("/api/tickets/filter-options");
+            if (response.IsSuccessStatusCode)
+            {
+                var options = await response.Content.ReadFromJsonAsync<TicketFilterOptionsDto>();
+                return Result<TicketFilterOptionsDto>.Success(options ?? new TicketFilterOptionsDto());
+            }
+
+            return Result<TicketFilterOptionsDto>.Failure("Failed to retrieve filter options");
+        }
+        catch (Exception ex)
+        {
+            return Result<TicketFilterOptionsDto>.Failure($"Error: {ex.Message}");
         }
     }
 
