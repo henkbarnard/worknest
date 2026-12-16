@@ -56,6 +56,54 @@ public class UpdateTicketHandler
                 ticket.TicketType = ticketType;
             }
 
+            var originalProjectId = ticket.ProjectId;
+
+            if (request.SprintId.HasValue && request.SprintId.Value != ticket.SprintId)
+            {
+                var sprint = await _context.Sprints
+                    .Include(s => s.Project)
+                    .FirstOrDefaultAsync(s => s.Id == request.SprintId.Value && !s.DeletedAt.HasValue, cancellationToken);
+                if (sprint == null)
+                {
+                    _logger.LogWarning("Sprint {SprintId} not found", request.SprintId.Value);
+                    return Result<TicketDto>.Failure("Sprint not found");
+                }
+
+                ticket.SprintId = sprint.Id;
+                ticket.Sprint = sprint;
+                ticket.ProjectId = sprint.ProjectId;
+                ticket.Project = sprint.Project;
+            }
+
+            // A ticket's project always follows its sprint, so a project change must come with a sprint in that project.
+            if (request.ProjectId.HasValue && request.ProjectId.Value != ticket.ProjectId)
+            {
+                _logger.LogWarning("Project {ProjectId} does not match the sprint of ticket {TicketId}", request.ProjectId.Value, request.Id);
+                return Result<TicketDto>.Failure("The selected sprint does not belong to the selected project. Pick a sprint in that project.");
+            }
+
+            if (!string.IsNullOrEmpty(request.OwnerId) && request.OwnerId != ticket.OwnerId)
+            {
+                if (await _context.Users.FindAsync(new object[] { request.OwnerId }, cancellationToken) == null)
+                {
+                    _logger.LogWarning("Owner {OwnerId} not found", request.OwnerId);
+                    return Result<TicketDto>.Failure("Owner not found");
+                }
+
+                ticket.OwnerId = request.OwnerId;
+            }
+
+            if (!string.IsNullOrEmpty(request.ReporterId) && request.ReporterId != ticket.ReporterId)
+            {
+                if (await _context.Users.FindAsync(new object[] { request.ReporterId }, cancellationToken) == null)
+                {
+                    _logger.LogWarning("Reporter {ReporterId} not found", request.ReporterId);
+                    return Result<TicketDto>.Failure("Reporter not found");
+                }
+
+                ticket.ReporterId = request.ReporterId;
+            }
+
             if (!string.IsNullOrEmpty(request.Title))
                 ticket.Title = request.Title;
             if (request.Description != null)
@@ -83,14 +131,34 @@ public class UpdateTicketHandler
 
             ticket.UpdatedAt = DateTime.UtcNow;
 
-            try
+            var movedProject = ticket.ProjectId != originalProjectId;
+
+            // Ticket numbers are unique per project, so a ticket moved to another project takes the next
+            // number there. The unique (ProjectId, Number) index rejects a number another request claimed
+            // at the same time; then pick the next one and retry.
+            const int maxAttempts = 3;
+            for (var attempt = 1; ; attempt++)
             {
-                await _context.SaveChangesAsync(cancellationToken);
-            }
-            catch (DbUpdateConcurrencyException ex)
-            {
-                _logger.LogWarning(ex, "Concurrency exception updating ticket {TicketId}", request.Id);
-                return Result<TicketDto>.Failure("This ticket has been modified by another user. Please refresh and try again.");
+                if (movedProject)
+                {
+                    ticket.Number = await GetNextTicketNumber(ticket.ProjectId, cancellationToken);
+                }
+
+                try
+                {
+                    await _context.SaveChangesAsync(cancellationToken);
+                    break;
+                }
+                catch (DbUpdateConcurrencyException ex)
+                {
+                    _logger.LogWarning(ex, "Concurrency exception updating ticket {TicketId}", request.Id);
+                    return Result<TicketDto>.Failure("This ticket has been modified by another user. Please refresh and try again.");
+                }
+                catch (DbUpdateException ex) when (movedProject && attempt < maxAttempts)
+                {
+                    _logger.LogWarning(ex, "Ticket number {Number} in project {ProjectId} was taken, retrying",
+                        ticket.Number, ticket.ProjectId);
+                }
             }
 
             _logger.LogInformation("Ticket {TicketId} updated successfully", ticket.Id);
@@ -102,6 +170,18 @@ public class UpdateTicketHandler
             _logger.LogError(ex, "Error updating ticket {TicketId}", request.Id);
             return Result<TicketDto>.Failure("An error occurred while updating the ticket");
         }
+    }
+
+    /// <summary>
+    /// Returns one more than the highest ticket number used in the project, archived tickets included,
+    /// so numbers are never reused.
+    /// </summary>
+    private async Task<int> GetNextTicketNumber(int projectId, CancellationToken cancellationToken)
+    {
+        var highest = await _context.Tickets
+            .Where(t => t.ProjectId == projectId)
+            .MaxAsync(t => (int?)t.Number, cancellationToken);
+        return (highest ?? 0) + 1;
     }
 
     private async Task<TicketDto> MapToDto(Shared.Entities.Ticket ticket, CancellationToken cancellationToken)

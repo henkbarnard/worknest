@@ -4,16 +4,16 @@ using Microsoft.EntityFrameworkCore;
 using WorknestV2.ApiService.Shared.Projects;
 
 /// <summary>
-/// Brings a database created before ticket identifiers existed up to date.
-/// The app creates its schema with EnsureCreated (no migrations), which never alters
-/// existing tables, so this adds the Projects.Code and Tickets.Number columns, fills them
-/// for existing rows and adds their unique indexes. Every step is idempotent and is a
-/// no-op on a database that already has them.
+/// Brings a database created by the old EnsureCreated startup, before ticket identifiers
+/// existed, up to the InitialCreate migration: adds the Projects.Code and Tickets.Number
+/// columns, fills them for existing rows and adds their unique indexes. Only
+/// <see cref="LegacyDatabaseBaseline"/> calls this; new schema changes go in migrations.
+/// Every step is idempotent and is a no-op on a database that already has them.
 /// </summary>
 public static class TicketKeySchemaUpgrade
 {
     /// <summary>
-    /// Applies the upgrade. Call after EnsureCreated and before seeding.
+    /// Applies the upgrade. Call after <see cref="TicketTypeSchemaUpgrade"/>.
     /// </summary>
     public static async Task ApplyAsync(ApplicationDbContext dbContext)
     {
@@ -29,6 +29,7 @@ public static class TicketKeySchemaUpgrade
 
         await BackfillProjectCodesAsync(dbContext);
         await BackfillTicketNumbersAsync(dbContext);
+        await DropDefaultsAsync(dbContext);
 
         await dbContext.Database.ExecuteSqlRawAsync("""
             IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Projects_Code' AND object_id = OBJECT_ID('dbo.Projects'))
@@ -42,11 +43,30 @@ public static class TicketKeySchemaUpgrade
     }
 
     /// <summary>
-    /// Gives every project without a code one derived from its name.
+    /// Gives every project without a code one derived from its name. Reads and writes
+    /// with plain SQL rather than through the entity model, so it keeps working after
+    /// later migrations add columns that this older schema does not have yet.
     /// </summary>
     private static async Task BackfillProjectCodesAsync(ApplicationDbContext dbContext)
     {
-        var projects = await dbContext.Projects.OrderBy(p => p.Id).ToListAsync();
+        var projects = new List<(int Id, string Name, string Code)>();
+        var connection = dbContext.Database.GetDbConnection();
+        await dbContext.Database.OpenConnectionAsync();
+        try
+        {
+            await using var command = connection.CreateCommand();
+            command.CommandText = "SELECT Id, Name, Code FROM dbo.Projects ORDER BY Id";
+            await using var reader = await command.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                projects.Add((reader.GetInt32(0), reader.GetString(1), reader.GetString(2)));
+            }
+        }
+        finally
+        {
+            await dbContext.Database.CloseConnectionAsync();
+        }
+
         var missing = projects.Where(p => string.IsNullOrEmpty(p.Code)).ToList();
         if (missing.Count == 0)
             return;
@@ -58,35 +78,40 @@ public static class TicketKeySchemaUpgrade
 
         foreach (var project in missing)
         {
-            project.Code = ProjectCode.MakeUnique(ProjectCode.FromName(project.Name), taken);
-            taken.Add(project.Code);
+            var code = ProjectCode.MakeUnique(ProjectCode.FromName(project.Name), taken);
+            taken.Add(code);
+            await dbContext.Database.ExecuteSqlInterpolatedAsync(
+                $"UPDATE dbo.Projects SET Code = {code} WHERE Id = {project.Id}");
         }
-
-        await dbContext.SaveChangesAsync();
     }
 
     /// <summary>
     /// Numbers every unnumbered ticket within its project, oldest first, after any
-    /// numbers already in use.
+    /// numbers already in use. Plain SQL for the same reason as the project codes.
     /// </summary>
-    private static async Task BackfillTicketNumbersAsync(ApplicationDbContext dbContext)
-    {
-        var tickets = await dbContext.Tickets.ToListAsync();
-        if (!tickets.Any(t => t.Number == 0))
-            return;
+    private static Task BackfillTicketNumbersAsync(ApplicationDbContext dbContext) =>
+        dbContext.Database.ExecuteSqlRawAsync("""
+            UPDATE t
+            SET Number = x.NewNumber
+            FROM dbo.Tickets t
+            JOIN (
+                SELECT u.Id,
+                       ISNULL((SELECT MAX(n.Number) FROM dbo.Tickets n WHERE n.ProjectId = u.ProjectId), 0)
+                           + ROW_NUMBER() OVER (PARTITION BY u.ProjectId ORDER BY u.CreatedAt, u.Id) AS NewNumber
+                FROM dbo.Tickets u
+                WHERE u.Number = 0
+            ) x ON x.Id = t.Id;
+            """);
 
-        foreach (var projectTickets in tickets.GroupBy(t => t.ProjectId))
-        {
-            var next = projectTickets.Max(t => t.Number) + 1;
-            foreach (var ticket in projectTickets
-                .Where(t => t.Number == 0)
-                .OrderBy(t => t.CreatedAt)
-                .ThenBy(t => t.Id))
-            {
-                ticket.Number = next++;
-            }
-        }
-
-        await dbContext.SaveChangesAsync();
-    }
+    /// <summary>
+    /// Drops the temporary column defaults added above, so the table matches one
+    /// created by the InitialCreate migration.
+    /// </summary>
+    private static Task DropDefaultsAsync(ApplicationDbContext dbContext) =>
+        dbContext.Database.ExecuteSqlRawAsync("""
+            IF OBJECT_ID('dbo.DF_Projects_Code', 'D') IS NOT NULL
+                ALTER TABLE dbo.Projects DROP CONSTRAINT DF_Projects_Code;
+            IF OBJECT_ID('dbo.DF_Tickets_Number', 'D') IS NOT NULL
+                ALTER TABLE dbo.Tickets DROP CONSTRAINT DF_Tickets_Number;
+            """);
 }
