@@ -19,12 +19,11 @@ public static class SeedData
         var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
-        await dbContext.Database.EnsureCreatedAsync();
-
-        // Order matters: TicketKeySchemaUpgrade loads Ticket entities, which select the
-        // TicketTypeId column, so that column must exist before it runs.
-        await TicketTypeSchemaUpgrade.ApplyAsync(dbContext);
-        await TicketKeySchemaUpgrade.ApplyAsync(dbContext);
+        // Databases created before the app used migrations get marked as already having
+        // InitialCreate; then every pending migration is applied (creating the database
+        // if it does not exist yet).
+        await LegacyDatabaseBaseline.ApplyAsync(dbContext);
+        await dbContext.Database.MigrateAsync();
 
         // Check if data already seeded
         if (dbContext.Projects.Any())

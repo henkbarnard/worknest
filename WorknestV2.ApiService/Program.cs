@@ -38,7 +38,7 @@ builder.Services.AddSwaggerGen();
 
 // Add database context
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
-    ?? "Data Source=localhost\\SQLEXPRESS;Initial Catalog=Workspace;Integrated Security=SSPI;Encrypt=false;TrustServerCertificate=false;";
+    ?? ApplicationDbContextFactory.DefaultConnectionString;
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 

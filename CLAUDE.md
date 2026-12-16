@@ -42,10 +42,11 @@ Three runtime pieces, wired in `WorknestV2.AppHost/AppHost.cs`:
 - DTOs are **duplicated**, not shared: the API's live in `Features/{Entity}/Dto/`, the Web's copies in `WorknestV2.Web/Dtos/`. A contract change must be made in both places. Some commands are bound directly from the request body (e.g. `CreateTicketCommand`).
 - Adding a feature therefore also means: a controller action, handler registration in API `Program.cs`, Web DTO copies, and a Web service method (plus `AddHttpClient` registration for a new service).
 
-### Database schema (no EF migrations)
+### Database schema (EF Core migrations)
 
-- On API startup `SeedData.InitializeAsync` runs `Database.EnsureCreatedAsync()`, then the idempotent raw-SQL upgraders `TicketTypeSchemaUpgrade` and `TicketKeySchemaUpgrade` (in that order; the second depends on the first), then seeds sample data only if `Projects` is empty.
-- `EnsureCreated` never alters existing tables. When changing the schema of an existing entity, add an idempotent upgrade step in the same style (`IF COL_LENGTH(...) IS NULL ALTER TABLE ...`) and call it from `SeedData.InitializeAsync`, or existing developer databases will break. `migration.sql` / `migrationlog.txt` are leftovers from an abandoned migrations attempt.
+- The schema is managed by EF Core migrations in `WorknestV2.ApiService/Shared/Data/Migrations/`. On API startup `SeedData.InitializeAsync` runs `LegacyDatabaseBaseline.ApplyAsync`, then `Database.MigrateAsync()` (which also creates the database if missing), then seeds sample data only if `Projects` is empty.
+- To change the schema: edit the entity/configuration, then from `WorknestV2.ApiService` run `dotnet ef migrations add <Name> --output-dir Shared/Data/Migrations --namespace WorknestV2.ApiService.Shared.Data.Migrations` (install the tool with `dotnet tool install --global dotnet-ef`). Restart the API or run `dotnet ef database update` to apply. `ApplicationDbContextFactory` lets the tools build the context without starting the host. Check with `dotnet ef migrations has-pending-model-changes`.
+- `LegacyDatabaseBaseline` handles developer databases created by the old `EnsureCreated` startup: if `AspNetUsers` exists but `InitialCreate` is not in `__EFMigrationsHistory`, it runs the old idempotent upgraders (`TicketTypeSchemaUpgrade`, then `TicketKeySchemaUpgrade`) to reach the `InitialCreate` shape and records `InitialCreate` as applied. Do not add new schema changes to those upgraders; add a migration.
 - Entity mappings live in `Shared/Data/Configurations/*EntityConfiguration.cs`. Project, Sprint and Ticket use `RowVersion` concurrency tokens and soft delete (`DeletedAt`).
 - Ticket types have fixed ids from `TicketTypeSeed` (seeded via `HasData`); `TicketTypeSeed.TaskId` is the default type.
 - Ticket identifiers like `ECOM-12` = project `Code` + per-project ticket `Number` (`Shared/Projects/TicketKey.cs`, `ProjectCode.cs`). Project codes are unique forever, including for soft-deleted projects.
@@ -56,4 +57,3 @@ Three runtime pieces, wired in `WorknestV2.AppHost/AppHost.cs`:
 - The UI theme is a Material 3-style **light/dark** design (`--md-*` tokens in `app.css`, toggled by `wwwroot/js/theme.js` with the initial theme set inline in `App.razor`), not a dark-only theme.
 - There is no `LandingLayout` and no authentication/`[Authorize]` in the Web app yet; only `MainLayout` exists. Identity is configured in the API for the user store only.
 - Web service files currently keep the interface and implementation together (e.g. `ProjectService.cs`), despite the one-type-per-file rule.
-- `SEED_DATA_SUMMARY.md` mentions `MigrateAsync`; the code uses `EnsureCreatedAsync` as described above.

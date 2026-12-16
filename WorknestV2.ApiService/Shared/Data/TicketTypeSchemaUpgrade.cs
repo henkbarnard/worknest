@@ -3,16 +3,16 @@ namespace WorknestV2.ApiService.Shared.Data;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
-/// Brings a database created before ticket types existed up to date. The app creates its
-/// schema with EnsureCreated (no migrations), which never changes existing tables, so this
-/// creates the TicketTypes table, inserts any missing built-in types from
-/// <see cref="TicketTypeSeed"/>, and adds Tickets.TicketTypeId with its foreign key.
-/// Existing tickets get the Task type. Every step is idempotent.
+/// Brings a database created by the old EnsureCreated startup, before ticket types existed,
+/// up to the InitialCreate migration: creates the TicketTypes table, inserts any missing
+/// built-in types from <see cref="TicketTypeSeed"/>, and adds Tickets.TicketTypeId with its
+/// foreign key. Existing tickets get the Task type. Only <see cref="LegacyDatabaseBaseline"/>
+/// calls this; new schema changes go in migrations. Every step is idempotent.
 /// </summary>
 public static class TicketTypeSchemaUpgrade
 {
     /// <summary>
-    /// Applies the upgrade. Call after EnsureCreated and before seeding.
+    /// Applies the upgrade. Call before <see cref="TicketKeySchemaUpgrade"/>.
     /// </summary>
     public static async Task ApplyAsync(ApplicationDbContext dbContext)
     {
@@ -55,6 +55,12 @@ public static class TicketTypeSchemaUpgrade
         await dbContext.Database.ExecuteSqlRawAsync("""
             IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Tickets_TicketTypeId' AND object_id = OBJECT_ID('dbo.Tickets'))
                 CREATE INDEX IX_Tickets_TicketTypeId ON dbo.Tickets (TicketTypeId);
+            """);
+
+        // The default was only needed to fill existing rows; a migrated database has none.
+        await dbContext.Database.ExecuteSqlRawAsync("""
+            IF OBJECT_ID('dbo.DF_Tickets_TicketTypeId', 'D') IS NOT NULL
+                ALTER TABLE dbo.Tickets DROP CONSTRAINT DF_Tickets_TicketTypeId;
             """);
     }
 }
