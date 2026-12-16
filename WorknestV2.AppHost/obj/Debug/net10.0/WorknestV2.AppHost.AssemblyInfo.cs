@@ -11,21 +11,13 @@ using System;
 using System.Reflection;
 
 [assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("f39e2a55-8619-4259-bbc3-7de7ed269d82")]
-[assembly: System.Reflection.AssemblyMetadata("dcpclipath", ("C:\\Users\\barna\\.aspire\\versions\\17.0.1_81f56a6b6c58135826723e0e84426b2c42efcfe6-0" +
-    "299c426f5304fc4\\dcp\\dcp.exe"))]
-[assembly: System.Reflection.AssemblyMetadata("dcpextensionpaths", ("C:\\Users\\barna\\.aspire\\versions\\17.0.1_81f56a6b6c58135826723e0e84426b2c42efcfe6-0" +
-    "299c426f5304fc4\\dcp\\ext\\"))]
 [assembly: System.Reflection.AssemblyMetadata("apphostprojectpath", "C:\\repos\\New folder\\worknest\\WorknestV2.AppHost")]
 [assembly: System.Reflection.AssemblyMetadata("apphostprojectname", "WorknestV2.AppHost.csproj")]
-[assembly: System.Reflection.AssemblyMetadata("aspiredashboardpath", ("C:\\Users\\barna\\.aspire\\versions\\17.0.1_81f56a6b6c58135826723e0e84426b2c42efcfe6-0" +
-    "299c426f5304fc4\\dashboard\\Aspire.Dashboard.exe"))]
-[assembly: System.Reflection.AssemblyMetadata("aspireterminalhostpath", ("C:\\Users\\barna\\.aspire\\versions\\17.0.1_81f56a6b6c58135826723e0e84426b2c42efcfe6-0" +
-    "299c426f5304fc4\\terminalhost\\Aspire.TerminalHost.exe"))]
 [assembly: System.Reflection.AssemblyMetadataAttribute("apphostprojectbaseintermediateoutputpath", "C:\\repos\\New folder\\worknest\\WorknestV2.AppHost\\obj\\")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("WorknestV2.AppHost")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4e89b9a30bfa3753a5376aba2e436d07e120b352")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e6ca4988d895f17d2c88b0505d2b605ec37c7aad")]
 [assembly: System.Reflection.AssemblyProductAttribute("WorknestV2.AppHost")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WorknestV2.AppHost")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
