@@ -71,9 +71,9 @@
             <div class="form-row">
                 <div class="form-group">
                     <label for="sprint">Sprint <span class="required">*</span></label>
-                    <InputSelect id="sprint" class="form-control" @bind-Value="formModel.SprintId" disabled="@isEdit">
+                    <InputSelect id="sprint" class="form-control" @bind-Value="formModel.SprintId" @bind-Value:after="OnSprintChanged">
                         <option value="0">-- Select Sprint --</option>
-                        @foreach (var sprint in sprints)
+                        @foreach (var sprint in SprintsForSelectedProject)
                         {
                             <option value="@sprint.Id">@sprint.Name</option>
                         }
@@ -83,20 +83,24 @@
 
                 <div class="form-group">
                     <label for="project">Project</label>
-                    <InputSelect id="project" class="form-control" @bind-Value="formModel.ProjectId" disabled="@isEdit">
+                    <InputSelect id="project" class="form-control" @bind-Value="formModel.ProjectId" @bind-Value:after="OnProjectChanged">
                         <option value="0">-- Select Project --</option>
                         @foreach (var project in projects)
                         {
                             <option value="@project.Id">@project.Name</option>
                         }
                     </InputSelect>
+                    @if (isEdit && formModel.ProjectId != 0 && formModel.ProjectId != originalProjectId)
+                    {
+                        <p class="form-hint">Moving to another project gives this item a new ID (@(SelectedProjectCode ?? "CODE")-#) when you save.</p>
+                    }
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="owner">Owner <span class="required">*</span></label>
-                    <InputSelect id="owner" class="form-control" @bind-Value="formModel.OwnerId" disabled="@isEdit">
+                    <InputSelect id="owner" class="form-control" @bind-Value="formModel.OwnerId">
                         <option value="">-- Select Owner --</option>
                         @foreach (var user in users)
                         {
@@ -108,7 +112,7 @@
 
                 <div class="form-group">
                     <label for="reporter">Reporter <span class="required">*</span></label>
-                    <InputSelect id="reporter" class="form-control" @bind-Value="formModel.ReporterId" disabled="@isEdit">
+                    <InputSelect id="reporter" class="form-control" @bind-Value="formModel.ReporterId">
                         <option value="">-- Select Reporter --</option>
                         @foreach (var user in users)
                         {
@@ -236,6 +240,11 @@
     private TicketFormModel formModel = new();
     private List<ProjectListItemDto> projects = new();
     private List<SprintListItemDto> sprints = new();
+
+    /// <summary>
+    /// Project id of each loaded sprint, keyed by sprint id.
+    /// </summary>
+    private Dictionary<int, int> sprintProjectIds = new();
     private List<UserListItemDto> users = new();
     private List<TicketTypeDto> ticketTypes = new();
     private bool isLoading = false;
@@ -243,23 +252,58 @@
     private string errorMessage = "";
 
     /// <summary>
-    /// True when editing an existing ticket. The API does not allow changing sprint, project, owner or reporter on update, so those fields are disabled.
+    /// True when editing an existing ticket.
     /// </summary>
     private bool isEdit => Id != 0;
+
+    /// <summary>
+    /// Project the ticket was in when loaded, used to warn that moving it changes its ID.
+    /// </summary>
+    private int originalProjectId;
 
     /// <summary>
     /// Identifier of the ticket being edited (e.g. "ECOM-12"); empty when creating.
     /// </summary>
     private string ticketKey = "";
 
-    /// <summary>
-    /// Code of the project picked in the form, used to preview the ticket ID on create.
-    /// </summary>
     private TicketTypeDto? SelectedType =>
         ticketTypes.FirstOrDefault(t => t.Id == formModel.TicketTypeId);
 
+    /// <summary>
+    /// Code of the project picked in the form, used to preview the ticket ID.
+    /// </summary>
     private string? SelectedProjectCode =>
         projects.FirstOrDefault(p => p.Id == formModel.ProjectId)?.Code;
+
+    /// <summary>
+    /// Sprints offered in the sprint dropdown: those of the selected project, or all sprints when no project is picked.
+    /// </summary>
+    private IEnumerable<SprintListItemDto> SprintsForSelectedProject =>
+        formModel.ProjectId == 0
+            ? sprints
+            : sprints.Where(s => sprintProjectIds.GetValueOrDefault(s.Id) == formModel.ProjectId);
+
+    /// <summary>
+    /// Clears the sprint when it does not belong to the newly picked project, since a ticket's project follows its sprint.
+    /// </summary>
+    private void OnProjectChanged()
+    {
+        if (formModel.SprintId != 0 && sprintProjectIds.GetValueOrDefault(formModel.SprintId) != formModel.ProjectId)
+        {
+            formModel.SprintId = 0;
+        }
+    }
+
+    /// <summary>
+    /// Sets the project to the picked sprint's project.
+    /// </summary>
+    private void OnSprintChanged()
+    {
+        if (sprintProjectIds.TryGetValue(formModel.SprintId, out var projectId))
+        {
+            formModel.ProjectId = projectId;
+        }
+    }
 
     public class TicketFormModel
     {
@@ -356,16 +400,22 @@
 
         // The sprints API is scoped per project, so collect sprints from every project.
         var allSprints = new List<SprintListItemDto>();
+        var projectIds = new Dictionary<int, int>();
         foreach (var project in projects)
         {
             var sprintsResult = await SprintService.ListSprintsAsync(project.Id, 1, 100);
             if (sprintsResult.IsSuccess && sprintsResult.Data?.Items != null)
             {
                 allSprints.AddRange(sprintsResult.Data.Items);
+                foreach (var sprint in sprintsResult.Data.Items)
+                {
+                    projectIds[sprint.Id] = project.Id;
+                }
             }
         }
 
         sprints = allSprints;
+        sprintProjectIds = projectIds;
     }
 
     private async Task LoadTicket()
@@ -390,6 +440,7 @@
 
             var ticket = result.Data;
             ticketKey = ticket.TicketKey ?? "";
+            originalProjectId = ticket.ProjectId;
             formModel = new TicketFormModel
             {
                 Title = ticket.Title ?? "",
@@ -461,6 +512,10 @@
                 {
                     Title = formModel.Title,
                     Description = NullIfEmpty(formModel.Description),
+                    SprintId = formModel.SprintId,
+                    ProjectId = formModel.ProjectId == 0 ? null : formModel.ProjectId,
+                    OwnerId = NullIfEmpty(formModel.OwnerId),
+                    ReporterId = NullIfEmpty(formModel.ReporterId),
                     AssigneeId = NullIfEmpty(formModel.AssigneeId),
                     DeveloperId = NullIfEmpty(formModel.DeveloperId),
                     StatusKey = NullIfEmpty(formModel.StatusKey),
