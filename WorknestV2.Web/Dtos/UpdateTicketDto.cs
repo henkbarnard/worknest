@@ -7,7 +7,27 @@ public class UpdateTicketDto
 {
     public string Title { get; set; }
     public string Description { get; set; }
-    public int SprintId { get; set; }
+
+    /// <summary>
+    /// Sprint to move the item to; null leaves it unchanged. The item's project follows the sprint.
+    /// </summary>
+    public int? SprintId { get; set; }
+
+    /// <summary>
+    /// Project the item should be in; null leaves it unchanged. Must match the sprint's project.
+    /// Moving to another project gives the item a new key in that project.
+    /// </summary>
+    public int? ProjectId { get; set; }
+
+    /// <summary>
+    /// Id of the owning user; null leaves it unchanged
+    /// </summary>
+    public string OwnerId { get; set; }
+
+    /// <summary>
+    /// Id of the reporting user; null leaves it unchanged
+    /// </summary>
+    public string ReporterId { get; set; }
     public string AssigneeId { get; set; }
     public string DeveloperId { get; set; }
     public string StatusKey { get; set; }
